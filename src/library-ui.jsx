@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './icons.jsx';
+import StudioIcon from './studio-icon.jsx';
 import { DialogShell } from './file-browser.jsx';
 import { parseSummaryMarkup } from './summary-format.js';
 import DocumentDetailPanel from './library-detail.jsx';
@@ -1026,7 +1027,7 @@ export function LibraryWorkspace({
       />
       <header className="pdfs-kb-toolbar">
         <div className="pdfs-brand">
-          <span className="pdfs-brand-mark"><Icon name="file" size={18} /></span>
+          <span className="pdfs-brand-mark"><StudioIcon size={31} /></span>
           <span className="pdfs-brand-name">文献知识库</span>
         </div>
         <div className="pdfs-kb-library-identity">

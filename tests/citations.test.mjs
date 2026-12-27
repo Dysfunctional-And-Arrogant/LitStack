@@ -139,6 +139,83 @@ test('citation parsers handle RIS, PubMed NBIB and PubMed XML', () => {
   assert.throws(() => parseCitationText('not a reference file', 'unknown.txt'), /无法识别/);
 });
 
+test('citation parsers accept BibTeX, EndNote and Web of Science exports', () => {
+  const bibtex = `@article{chen2022,
+    title = {Engineered {AAVs} for delivery},
+    author = {Chen, Xinhong and Kumar, Sripriya Ravindra},
+    journal = {Neuron},
+    year = {2022},
+    volume = {110},
+    number = {22},
+    pages = {2242--2257},
+    doi = {10.1016/j.neuron.2022.05.003},
+    abstract = {An exported abstract.},
+    url = {https://doi.org/10.1016/j.neuron.2022.05.003}
+  }`;
+  const bib = parseCitationText(bibtex, 'export.bib');
+  assert.equal(bib.length, 1);
+  assert.equal(bib[0].format, 'bibtex');
+  assert.equal(bib[0].title, 'Engineered AAVs for delivery');
+  assert.equal(bib[0].authors, 'Chen, Xinhong; Kumar, Sripriya Ravindra');
+  assert.equal(bib[0].journal, 'Neuron');
+  assert.equal(bib[0].publicationDate, '2022');
+  assert.equal(bib[0].pages, '2242-2257');
+  assert.equal(bib[0].doi, '10.1016/j.neuron.2022.05.003');
+  assert.equal(bib[0].abstract, 'An exported abstract.');
+
+  const endnote = `%0 Journal Article
+%T An EndNote export title
+%A Chen, Xinhong
+%A Kumar, Sripriya Ravindra
+%J Neuron
+%D 2022
+%R 10.1016/j.neuron.2022.05.003
+%M 35643078
+%V 110
+%N 22
+%P 2242-2257
+%X First part.
+%U https://pubmed.ncbi.nlm.nih.gov/35643078/
+`;
+  const enw = parseCitationText(endnote, 'export.enw');
+  assert.equal(enw.length, 1);
+  assert.equal(enw[0].format, 'endnote');
+  assert.equal(enw[0].title, 'An EndNote export title');
+  assert.equal(enw[0].authors, 'Chen, Xinhong; Kumar, Sripriya Ravindra');
+  assert.equal(enw[0].journal, 'Neuron');
+  assert.equal(enw[0].doi, '10.1016/j.neuron.2022.05.003');
+  assert.equal(enw[0].pmid, '35643078');
+  assert.equal(enw[0].pages, '2242-2257');
+  assert.equal(enw[0].abstract, 'First part.');
+
+  const wos = `PT J
+AU Chen, Xinhong
+AU Kumar, Sripriya Ravindra
+TI A Web of Science export title
+SO Neuron
+PY 2022
+DI 10.1016/j.neuron.2022.05.003
+VL 110
+IS 22
+BP 2242
+EP 2257
+AB Web of Science abstract.
+ER
+`;
+  const isi = parseCitationText(wos, 'export.ciw');
+  assert.equal(isi.length, 1);
+  assert.equal(isi[0].format, 'wos');
+  assert.equal(isi[0].title, 'A Web of Science export title');
+  assert.equal(isi[0].authors, 'Chen, Xinhong; Kumar, Sripriya Ravindra');
+  assert.equal(isi[0].journal, 'Neuron');
+  assert.equal(isi[0].publicationDate, '2022');
+  assert.equal(isi[0].volume, '110');
+  assert.equal(isi[0].issue, '22');
+  assert.equal(isi[0].pages, '2242-2257');
+  assert.equal(isi[0].doi, '10.1016/j.neuron.2022.05.003');
+  assert.equal(isi[0].abstract, 'Web of Science abstract.');
+});
+
 test('PubMed lookup matches DOI or a close title and refuses an unrelated title hit', async () => {
   const byDoi = pubmedFetch();
   const found = await lookupPubMedMetadata(

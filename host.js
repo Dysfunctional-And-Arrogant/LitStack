@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import * as libraries from './library.js';
 import { convertOfficeToPdf } from './office-convert.js';
 import { parseMultipartFormData, signPdfWithP12 } from './sign-pdf.js';
+import { takeExternalOpenRequest } from './external-open.js';
 import {
   getRagStatus, selectRagCandidates, indexRagDocument, searchRagFullText, buildRagContext, RAG_DEFAULT_LIMIT,
 } from './rag.js';
@@ -747,7 +748,7 @@ async function summarizeDocument(context, body) {
 const MAX_LIBRARY_BODY_BYTES = 64 * 1024;
 const MAX_CITATION_BODY_BYTES = 8 * 1024 * 1024;
 const MAX_MARKDOWN_BODY_BYTES = 16 * 1024 * 1024;
-const CITATION_EXTENSIONS = new Set(['.ris', '.nbib', '.nb', '.xml', '.txt']);
+const CITATION_EXTENSIONS = new Set(['.ris', '.nbib', '.nb', '.bib', '.enw', '.ciw', '.isi', '.xml', '.txt']);
 const LIBRARY_BODY_MESSAGES = {
   tooLargeCode: 'LIBRARY_REQUEST_TOO_LARGE',
   tooLargeMessage: '知识库请求的内容过大。',
@@ -1353,6 +1354,17 @@ async function dispatch(req, res, context = {}) {
   if (action === '/meta') {
     if (method !== 'GET') throw new HttpError(405, 'METHOD_NOT_ALLOWED', '此接口只接受 GET。');
     sendJson(res, 200, { ok: true, ...(await getMeta()) });
+    return;
+  }
+  if (action === '/external-open/next') {
+    if (method !== 'GET') throw new HttpError(405, 'METHOD_NOT_ALLOWED', '此接口只接受 GET。');
+    const request = await takeExternalOpenRequest();
+    if (!request) {
+      res.writeHead(204, { 'cache-control': 'no-store' });
+      res.end();
+      return;
+    }
+    sendJson(res, 200, { ok: true, request });
     return;
   }
   if (action === '/browse') {

@@ -7,6 +7,7 @@ import {
   hasAgentConversationContext,
   buildAgentGroupRagMessage,
 } from './host.js';
+import { scheduleWindowsFileAssociations } from './scripts/windows/associations.mjs';
 
 export const name = 'dsh-pdf-studio';
 
@@ -106,5 +107,10 @@ export function apply(ctx) {
     }, { prepend: true });
   } catch (error) {
     console.error('[dsh-pdf-studio] pre-step injection failed:', error);
+  }
+  try {
+    scheduleWindowsFileAssociations();
+  } catch (error) {
+    console.warn('[dsh-pdf-studio] Windows file association setup failed:', error?.message || error);
   }
 }

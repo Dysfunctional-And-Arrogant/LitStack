@@ -5637,10 +5637,10 @@ __export(main_exports, {
   default: () => main_default
 });
 module.exports = __toCommonJS(main_exports);
-var import_react13 = __toESM(require("react"), 1);
+var import_react14 = __toESM(require("react"), 1);
 
 // src/app.jsx
-var import_react12 = __toESM(require("react"), 1);
+var import_react13 = __toESM(require("react"), 1);
 
 // src/icons.jsx
 var import_react = __toESM(require("react"), 1);
@@ -5751,8 +5751,44 @@ function Icon({ name: name6, size = 16, strokeWidth = 1.8, className, ...rest })
 }
 var icons_default = Icon;
 
-// src/page-stage.jsx
+// src/studio-icon.jsx
 var import_react2 = __toESM(require("react"), 1);
+function StudioIcon({ size = 24, className = "" }) {
+  const px3 = Number(size) || 24;
+  return /* @__PURE__ */ import_react2.default.createElement(
+    "svg",
+    {
+      xmlns: "http://www.w3.org/2000/svg",
+      viewBox: "0 0 512 512",
+      width: px3,
+      height: px3,
+      className,
+      "aria-hidden": "true",
+      focusable: "false"
+    },
+    /* @__PURE__ */ import_react2.default.createElement("rect", { width: "512", height: "512", rx: "114", fill: "#F5F3EF" }),
+    /* @__PURE__ */ import_react2.default.createElement("g", { transform: "translate(-1 69) scale(.74)" }, /* @__PURE__ */ import_react2.default.createElement(
+      "path",
+      {
+        d: "M170 66H342Q366 66 366 90V442L256 370L146 442V90Q146 66 170 66Z",
+        fill: "none",
+        stroke: "#242C2A",
+        strokeWidth: "18",
+        strokeLinejoin: "round"
+      }
+    )),
+    /* @__PURE__ */ import_react2.default.createElement("g", { transform: "translate(141 29) scale(.74)" }, /* @__PURE__ */ import_react2.default.createElement(
+      "path",
+      {
+        d: "M170 66H342Q366 66 366 90V442L256 370L146 442V90Q146 66 170 66Z",
+        fill: "#242C2A"
+      }
+    ))
+  );
+}
+
+// src/page-stage.jsx
+var import_react3 = __toESM(require("react"), 1);
 
 // src/geometry.js
 var idCounter = 0;
@@ -6859,12 +6895,12 @@ function eventPoint(event, canvas, viewport) {
 function roundPoint(point) {
   return { x: Math.round(point.x * 100) / 100, y: Math.round(point.y * 100) / 100 };
 }
-var PageThumb = import_react2.default.memo(function PageThumb2({ pdfDoc, page, pageNumber, active, onSelect }) {
-  const holderRef = (0, import_react2.useRef)(null);
-  const canvasRef = (0, import_react2.useRef)(null);
-  const [visible, setVisible] = (0, import_react2.useState)(false);
-  const [dims, setDims] = (0, import_react2.useState)(null);
-  (0, import_react2.useEffect)(() => {
+var PageThumb = import_react3.default.memo(function PageThumb2({ pdfDoc, page, pageNumber, active, onSelect }) {
+  const holderRef = (0, import_react3.useRef)(null);
+  const canvasRef = (0, import_react3.useRef)(null);
+  const [visible, setVisible] = (0, import_react3.useState)(false);
+  const [dims, setDims] = (0, import_react3.useState)(null);
+  (0, import_react3.useEffect)(() => {
     if (visible) return void 0;
     const el = holderRef.current;
     if (!el) return void 0;
@@ -6884,10 +6920,10 @@ var PageThumb = import_react2.default.memo(function PageThumb2({ pdfDoc, page, p
     observer.observe(el);
     return () => observer.disconnect();
   }, [visible]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     if (active) holderRef.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [active]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     if (!visible || !pdfDoc) return void 0;
     let cancelled = false;
     (async () => {
@@ -6923,7 +6959,7 @@ var PageThumb = import_react2.default.memo(function PageThumb2({ pdfDoc, page, p
       cancelled = true;
     };
   }, [visible, pdfDoc, page.srcIndex, page.extraRotation]);
-  return /* @__PURE__ */ import_react2.default.createElement("div", { ref: holderRef, className: `pdfs-thumb${active ? " is-active" : ""}` }, /* @__PURE__ */ import_react2.default.createElement(
+  return /* @__PURE__ */ import_react3.default.createElement("div", { ref: holderRef, className: `pdfs-thumb${active ? " is-active" : ""}` }, /* @__PURE__ */ import_react3.default.createElement(
     "button",
     {
       type: "button",
@@ -6933,19 +6969,19 @@ var PageThumb = import_react2.default.memo(function PageThumb2({ pdfDoc, page, p
       "aria-current": active ? "page" : void 0,
       title: `第 ${pageNumber} 页`
     },
-    /* @__PURE__ */ import_react2.default.createElement(
+    /* @__PURE__ */ import_react3.default.createElement(
       "span",
       {
         className: "pdfs-thumb-frame",
         style: dims ? { width: dims.width, height: dims.height } : { width: 90, height: 124 }
       },
-      /* @__PURE__ */ import_react2.default.createElement("canvas", { ref: canvasRef, className: "pdfs-thumb-canvas" }),
-      !dims && /* @__PURE__ */ import_react2.default.createElement("span", { className: "pdfs-thumb-skeleton", "aria-hidden": "true" })
+      /* @__PURE__ */ import_react3.default.createElement("canvas", { ref: canvasRef, className: "pdfs-thumb-canvas" }),
+      !dims && /* @__PURE__ */ import_react3.default.createElement("span", { className: "pdfs-thumb-skeleton", "aria-hidden": "true" })
     ),
-    /* @__PURE__ */ import_react2.default.createElement("span", { className: "pdfs-thumb-num" }, pageNumber)
+    /* @__PURE__ */ import_react3.default.createElement("span", { className: "pdfs-thumb-num" }, pageNumber)
   ));
 });
-var PageSlot = import_react2.default.memo(function PageSlot2({
+var PageSlot = import_react3.default.memo(function PageSlot2({
   pdfDoc,
   pageState,
   scale: scale3,
@@ -6967,20 +7003,20 @@ var PageSlot = import_react2.default.memo(function PageSlot2({
   neighborSelectionRects = EMPTY_RECTS,
   brandColor = "#000000"
 }) {
-  const canvasRef = (0, import_react2.useRef)(null);
-  const neighborOverlayRef = (0, import_react2.useRef)(null);
-  const activeRef = (0, import_react2.useRef)(active);
-  const priorityRef = (0, import_react2.useRef)(priority);
+  const canvasRef = (0, import_react3.useRef)(null);
+  const neighborOverlayRef = (0, import_react3.useRef)(null);
+  const activeRef = (0, import_react3.useRef)(active);
+  const priorityRef = (0, import_react3.useRef)(priority);
   activeRef.current = active;
   priorityRef.current = priority;
-  const attachCanvas = (0, import_react2.useCallback)((node) => {
+  const attachCanvas = (0, import_react3.useCallback)((node) => {
     canvasRef.current = node;
     if (node && active && activeCanvasRef) activeCanvasRef.current = node;
   }, [active, activeCanvasRef]);
-  const attachSheet = (0, import_react2.useCallback)((node) => {
+  const attachSheet = (0, import_react3.useCallback)((node) => {
     if (node && active && activeSheetRef) activeSheetRef.current = node;
   }, [active, activeSheetRef]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     if (activeRef.current) return void 0;
     let cancelled = false;
     let task = null;
@@ -7014,7 +7050,7 @@ var PageSlot = import_react2.default.memo(function PageSlot2({
       task?.cancel();
     };
   }, [pdfDoc, pageState.id, pageState.srcIndex, pageState.extraRotation, scale3]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     if (active) return void 0;
     const canvas = neighborOverlayRef.current;
     if (!canvas) return void 0;
@@ -7072,14 +7108,14 @@ var PageSlot = import_react2.default.memo(function PageSlot2({
       }
     }
   };
-  return /* @__PURE__ */ import_react2.default.createElement(
+  return /* @__PURE__ */ import_react3.default.createElement(
     "div",
     {
       className: "pdfs-sheet-wrap",
       "data-page-id": pageState.id,
       style: { width: shownWidth, height: shownHeight }
     },
-    /* @__PURE__ */ import_react2.default.createElement(
+    /* @__PURE__ */ import_react3.default.createElement(
       "div",
       {
         ref: attachSheet,
@@ -7090,7 +7126,7 @@ var PageSlot = import_react2.default.memo(function PageSlot2({
         style: { width: shownWidth, height: shownHeight },
         ...slotProps
       },
-      /* @__PURE__ */ import_react2.default.createElement(
+      /* @__PURE__ */ import_react3.default.createElement(
         "canvas",
         {
           ref: attachCanvas,
@@ -7099,14 +7135,14 @@ var PageSlot = import_react2.default.memo(function PageSlot2({
           style: active ? { width: shownWidth, height: shownHeight } : void 0
         }
       ),
-      active ? children : /* @__PURE__ */ import_react2.default.createElement(import_react2.default.Fragment, null, /* @__PURE__ */ import_react2.default.createElement(
+      active ? children : /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, /* @__PURE__ */ import_react3.default.createElement(
         "canvas",
         {
           ref: neighborOverlayRef,
           className: "pdfs-neighbor-overlay",
           "aria-hidden": "true"
         }
-      ), /* @__PURE__ */ import_react2.default.createElement("span", { className: "pdfs-neighbor-tag", "aria-hidden": "true" }, adjacent ? `${sideLabel} · ${pageNumber}` : `第 ${pageNumber} 页`))
+      ), /* @__PURE__ */ import_react3.default.createElement("span", { className: "pdfs-neighbor-tag", "aria-hidden": "true" }, adjacent ? `${sideLabel} · ${pageNumber}` : `第 ${pageNumber} 页`))
     ),
     active ? footer : null
   );
@@ -7137,47 +7173,47 @@ function PageStage({
   onZoomBy,
   onCommentRequest
 }) {
-  const scrollRef = (0, import_react2.useRef)(null);
-  const stageRef = (0, import_react2.useRef)(null);
-  const sheetRef = (0, import_react2.useRef)(null);
-  const baseCanvasRef = (0, import_react2.useRef)(null);
-  const overlayRef = (0, import_react2.useRef)(null);
-  const renderSeqRef = (0, import_react2.useRef)(0);
-  const pointerRef = (0, import_react2.useRef)(null);
-  const hoverPointRef = (0, import_react2.useRef)(null);
-  const dragInteractiveRef = (0, import_react2.useRef)(false);
-  const textPageRef = (0, import_react2.useRef)(null);
-  const textSelectionSeqRef = (0, import_react2.useRef)(0);
-  const wheelAccumRef = (0, import_react2.useRef)(0);
-  const wheelLockRef = (0, import_react2.useRef)(0);
-  const zoomWheelAccumRef = (0, import_react2.useRef)(0);
-  const zoomWheelPendingRef = (0, import_react2.useRef)(0);
-  const zoomWheelTimerRef = (0, import_react2.useRef)(0);
-  const autoSwitchRef = (0, import_react2.useRef)(null);
-  const scrollGuardRef = (0, import_react2.useRef)(0);
-  const manualHoldRef = (0, import_react2.useRef)(null);
-  const positionedPageRef = (0, import_react2.useRef)(null);
-  const previousPageIdRef = (0, import_react2.useRef)(pageState?.id);
-  const previousDocRef = (0, import_react2.useRef)(pdfDoc);
-  const localSelectionRef = (0, import_react2.useRef)(null);
-  const pendingNeighborPointerRef = (0, import_react2.useRef)(null);
-  const suppressNeighborClickRef = (0, import_react2.useRef)(false);
-  const lastLayoutSizeRef = (0, import_react2.useRef)({ width: 0, height: 0 });
-  const relativeViewTopRef = (0, import_react2.useRef)(25);
-  const readyRef = (0, import_react2.useRef)(false);
-  const [containerSize, setContainerSize] = (0, import_react2.useState)({ width: 0, height: 0 });
-  const [baseSize, setBaseSize] = (0, import_react2.useState)({ width: 595, height: 842 });
-  const [view, setView] = (0, import_react2.useState)({ pageId: null, width: 0, height: 0, viewport: null });
-  const [rendering, setRendering] = (0, import_react2.useState)(false);
-  const [renderError, setRenderError] = (0, import_react2.useState)("");
-  const [retryNonce, setRetryNonce] = (0, import_react2.useState)(0);
-  const [draft, setDraft] = (0, import_react2.useState)(null);
-  const [textSelection, setTextSelection] = (0, import_react2.useState)(null);
-  const [textPage, setTextPage] = (0, import_react2.useState)(null);
-  const [textIndex, setTextIndex] = (0, import_react2.useState)(null);
-  const [carrySelections, setCarrySelections] = (0, import_react2.useState)([]);
-  const [pageLinks, setPageLinks] = (0, import_react2.useState)([]);
-  const [pageSizes, setPageSizes] = (0, import_react2.useState)({});
+  const scrollRef = (0, import_react3.useRef)(null);
+  const stageRef = (0, import_react3.useRef)(null);
+  const sheetRef = (0, import_react3.useRef)(null);
+  const baseCanvasRef = (0, import_react3.useRef)(null);
+  const overlayRef = (0, import_react3.useRef)(null);
+  const renderSeqRef = (0, import_react3.useRef)(0);
+  const pointerRef = (0, import_react3.useRef)(null);
+  const hoverPointRef = (0, import_react3.useRef)(null);
+  const dragInteractiveRef = (0, import_react3.useRef)(false);
+  const textPageRef = (0, import_react3.useRef)(null);
+  const textSelectionSeqRef = (0, import_react3.useRef)(0);
+  const wheelAccumRef = (0, import_react3.useRef)(0);
+  const wheelLockRef = (0, import_react3.useRef)(0);
+  const zoomWheelAccumRef = (0, import_react3.useRef)(0);
+  const zoomWheelPendingRef = (0, import_react3.useRef)(0);
+  const zoomWheelTimerRef = (0, import_react3.useRef)(0);
+  const autoSwitchRef = (0, import_react3.useRef)(null);
+  const scrollGuardRef = (0, import_react3.useRef)(0);
+  const manualHoldRef = (0, import_react3.useRef)(null);
+  const positionedPageRef = (0, import_react3.useRef)(null);
+  const previousPageIdRef = (0, import_react3.useRef)(pageState?.id);
+  const previousDocRef = (0, import_react3.useRef)(pdfDoc);
+  const localSelectionRef = (0, import_react3.useRef)(null);
+  const pendingNeighborPointerRef = (0, import_react3.useRef)(null);
+  const suppressNeighborClickRef = (0, import_react3.useRef)(false);
+  const lastLayoutSizeRef = (0, import_react3.useRef)({ width: 0, height: 0 });
+  const relativeViewTopRef = (0, import_react3.useRef)(25);
+  const readyRef = (0, import_react3.useRef)(false);
+  const [containerSize, setContainerSize] = (0, import_react3.useState)({ width: 0, height: 0 });
+  const [baseSize, setBaseSize] = (0, import_react3.useState)({ width: 595, height: 842 });
+  const [view, setView] = (0, import_react3.useState)({ pageId: null, width: 0, height: 0, viewport: null });
+  const [rendering, setRendering] = (0, import_react3.useState)(false);
+  const [renderError, setRenderError] = (0, import_react3.useState)("");
+  const [retryNonce, setRetryNonce] = (0, import_react3.useState)(0);
+  const [draft, setDraft] = (0, import_react3.useState)(null);
+  const [textSelection, setTextSelection] = (0, import_react3.useState)(null);
+  const [textPage, setTextPage] = (0, import_react3.useState)(null);
+  const [textIndex, setTextIndex] = (0, import_react3.useState)(null);
+  const [carrySelections, setCarrySelections] = (0, import_react3.useState)([]);
+  const [pageLinks, setPageLinks] = (0, import_react3.useState)([]);
+  const [pageSizes, setPageSizes] = (0, import_react3.useState)({});
   localSelectionRef.current = textSelection;
   const pageList = Array.isArray(pages) ? pages : [];
   const pageListIndex = pageList.findIndex((page) => page.id === pageState?.id);
@@ -7185,7 +7221,7 @@ function PageStage({
   const nextPage = continuous && pageListIndex >= 0 && pageListIndex < pageList.length - 1 ? pageList[pageListIndex + 1] : null;
   const hasContinuousNeighbors = Boolean(prevPage || nextPage);
   const pageSizesKey = pageList.map((page) => `${page.id}:${page.srcIndex}:${page.extraRotation}`).join("|");
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     let cancelled = false;
     if (!pdfDoc || !pageList.length) {
       setPageSizes({});
@@ -7208,7 +7244,7 @@ function PageStage({
       cancelled = true;
     };
   }, [pdfDoc, pageSizesKey]);
-  const annotationsByPage = (0, import_react2.useMemo)(() => {
+  const annotationsByPage = (0, import_react3.useMemo)(() => {
     const byPage = /* @__PURE__ */ new Map();
     for (const ann of annotations || []) {
       const list = byPage.get(ann.page);
@@ -7218,11 +7254,11 @@ function PageStage({
     return byPage;
   }, [annotations]);
   const pageAnnotations = annotationsByPage.get(pageState?.id) || EMPTY_ANNOTATIONS;
-  const selectedAnnotation = (0, import_react2.useMemo)(
+  const selectedAnnotation = (0, import_react3.useMemo)(
     () => pageAnnotations.find((ann) => ann.id === selectedId) || null,
     [pageAnnotations, selectedId]
   );
-  const selectionSegments = (0, import_react2.useMemo)(() => {
+  const selectionSegments = (0, import_react3.useMemo)(() => {
     const list = carrySelections.filter((segment) => segment.pageId !== pageState?.id);
     if (textSelection?.text && textSelection.rects?.length) {
       list.push({ pageId: pageState?.id, text: textSelection.text, rects: textSelection.rects });
@@ -7230,24 +7266,24 @@ function PageStage({
     const order = new Map(pageList.map((page, index) => [page.id, index]));
     return list.sort((a, b) => (order.get(a.pageId) ?? 0) - (order.get(b.pageId) ?? 0));
   }, [carrySelections, textSelection, pageState?.id, pageList]);
-  const combinedSelection = (0, import_react2.useMemo)(() => {
+  const combinedSelection = (0, import_react3.useMemo)(() => {
     if (!selectionSegments.length) return null;
     return {
       text: selectionSegments.map((segment) => segment.text).join("\n").slice(0, MAX_SELECTION_CHARS2),
       segments: selectionSegments
     };
   }, [selectionSegments]);
-  const carriedRectByPage = (0, import_react2.useMemo)(
+  const carriedRectByPage = (0, import_react3.useMemo)(
     () => new Map(carrySelections.map((segment) => [segment.pageId, segment.rects])),
     [carrySelections]
   );
-  const clearTextSelection = (0, import_react2.useCallback)(() => {
+  const clearTextSelection = (0, import_react3.useCallback)(() => {
     textSelectionSeqRef.current += 1;
     setTextSelection(null);
     setCarrySelections([]);
     window.getSelection?.()?.removeAllRanges?.();
   }, []);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     const el = scrollRef.current;
     if (!el) return void 0;
     const update = () => {
@@ -7263,7 +7299,7 @@ function PageStage({
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     let cancelled = false;
     if (!pdfDoc || !pageState) return void 0;
     (async () => {
@@ -7282,7 +7318,7 @@ function PageStage({
   }, [pdfDoc, pageState?.srcIndex, pageState?.extraRotation]);
   const activePageSize = pageState ? pageSizes[pageState.id] : null;
   const baseForFit = activePageSize || baseSize;
-  const fitScale = (0, import_react2.useMemo)(() => {
+  const fitScale = (0, import_react3.useMemo)(() => {
     if (containerSize.width < 30 || containerSize.height < 30) return 1;
     const usableWidth = Math.max(100, containerSize.width - STAGE_PAD_X);
     const usableHeight = Math.max(120, containerSize.height - STAGE_PAD_Y);
@@ -7295,7 +7331,7 @@ function PageStage({
   const previewRatio = hasPageView && view.viewport.scale > 0 ? scale3 / view.viewport.scale : 1;
   const ready = Boolean(hasPageView && Math.abs(view.viewport.scale - scale3) <= 2e-3);
   readyRef.current = ready;
-  const pdfLinkAtScreen = (0, import_react2.useCallback)((screen) => {
+  const pdfLinkAtScreen = (0, import_react3.useCallback)((screen) => {
     if (!view.viewport || !pageLinks.length) return null;
     return pageLinks.find((item) => {
       const [ax, ay] = view.viewport.convertToViewportPoint(item.rect[0], item.rect[1]);
@@ -7303,7 +7339,7 @@ function PageStage({
       return screen.x >= Math.min(ax, bx) && screen.x <= Math.max(ax, bx) && screen.y >= Math.min(ay, by) && screen.y <= Math.max(ay, by);
     }) || null;
   }, [pageLinks, view.viewport]);
-  const updateSelectCursor = (0, import_react2.useCallback)((ctrlOrMeta = false) => {
+  const updateSelectCursor = (0, import_react3.useCallback)((ctrlOrMeta = false) => {
     const canvas = overlayRef.current;
     if (!canvas || tool !== "select" || !ready || pointerRef.current) return;
     const point = hoverPointRef.current;
@@ -7320,10 +7356,10 @@ function PageStage({
   }, [tool, ready, view.viewport, pdfLinkAtScreen]);
   const displayWidth = ready ? view.width : hasPageView ? Math.max(1, view.width * previewRatio) : Math.max(1, baseForFit.width * scale3);
   const displayHeight = ready ? view.height : hasPageView ? Math.max(1, view.height * previewRatio) : Math.max(1, baseForFit.height * scale3);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     onViewInfo?.({ scale: scale3, fitScale, baseWidth: baseForFit.width, baseHeight: baseForFit.height });
   }, [scale3, fitScale, baseForFit, onViewInfo]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     setDraft(null);
     if (pointerRef.current?.kind !== "text") pointerRef.current = null;
     hoverPointRef.current = null;
@@ -7334,7 +7370,7 @@ function PageStage({
       scrollRef.current.scrollLeft = 0;
     }
   }, [pageState?.id]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     let cancelled = false;
     setPageLinks([]);
     if (!pdfDoc || !pageState) return () => {
@@ -7356,7 +7392,7 @@ function PageStage({
       cancelled = true;
     };
   }, [pdfDoc, pageState?.srcIndex, retryNonce]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     if (!pdfDoc || !pageState || !(scale3 > 0)) return void 0;
     if (zoomMode === "fit" && containerSize.width < 30) return void 0;
     let cancelled = false;
@@ -7404,7 +7440,7 @@ function PageStage({
       cancelled = true;
     };
   }, [pdfDoc, pageState?.id, pageState?.srcIndex, pageState?.extraRotation, scale3, retryNonce, zoomMode, containerSize.width]);
-  (0, import_react2.useLayoutEffect)(() => {
+  (0, import_react3.useLayoutEffect)(() => {
     if (!continuous || !ready) return;
     const el = scrollRef.current;
     const sheet = sheetRef.current;
@@ -7442,7 +7478,7 @@ function PageStage({
       relativeViewTopRef.current = settledSheet.getBoundingClientRect().top - el.getBoundingClientRect().top;
     }
   }, [continuous, ready, pageState?.id, displayWidth, displayHeight]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     if (!pdfDoc || !pdfBytes) {
       setTextIndex(null);
       return void 0;
@@ -7456,7 +7492,7 @@ function PageStage({
       index.dispose();
     };
   }, [pdfDoc, pdfBytes]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     let cancelled = false;
     textPageRef.current = null;
     setTextPage(null);
@@ -7477,7 +7513,7 @@ function PageStage({
       cancelled = true;
     };
   }, [textIndex, pageState?.id, pageState?.srcIndex]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     if (typeof window === "undefined") return void 0;
     const clientBox = (box) => {
       const sheet = sheetRef.current;
@@ -7566,7 +7602,7 @@ function PageStage({
       if (window.__pdfStudioTest === api) delete window.__pdfStudioTest;
     };
   }, [textPage, textSelection, view, ready, combinedSelection, pageState?.id, selectedAnnotation]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     const previousPageId = previousPageIdRef.current;
     const documentChanged = previousDocRef.current !== pdfDoc;
     const local = localSelectionRef.current;
@@ -7584,13 +7620,13 @@ function PageStage({
     setTextSelection(null);
     window.getSelection?.()?.removeAllRanges?.();
   }, [pdfDoc, pageState?.id]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     if (tool === "select") return;
     clearTextSelection();
     hoverPointRef.current = null;
     if (overlayRef.current) overlayRef.current.style.cursor = "default";
   }, [tool, clearTextSelection]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     if (tool !== "select") return void 0;
     const onKeyDown = (event) => {
       if (event.key === "Escape") clearTextSelection();
@@ -7609,7 +7645,7 @@ function PageStage({
       window.removeEventListener("blur", onBlur);
     };
   }, [tool, clearTextSelection, updateSelectCursor]);
-  const addTextMarkup = (0, import_react2.useCallback)((kind) => {
+  const addTextMarkup = (0, import_react3.useCallback)((kind) => {
     if (!selectionSegments.length || !pageState) return;
     const preset = MARKUP_TOOLS.find((item) => item.kind === kind) || MARKUP_TOOLS[0];
     const highlight = kind === "highlight";
@@ -7627,7 +7663,7 @@ function PageStage({
     onAddAnnotation(markups, { selectedId: selected.id });
     clearTextSelection();
   }, [selectionSegments, pageState, styles.highlight, onAddAnnotation, clearTextSelection]);
-  (0, import_react2.useLayoutEffect)(() => {
+  (0, import_react3.useLayoutEffect)(() => {
     const canvas = overlayRef.current;
     if (!canvas) return;
     if (!ready || !view.viewport) {
@@ -8133,7 +8169,7 @@ function PageStage({
       pointerRef.current = null;
     }
   };
-  const rememberSelectionBeforePageStep = (0, import_react2.useCallback)(() => {
+  const rememberSelectionBeforePageStep = (0, import_react3.useCallback)(() => {
     const local = localSelectionRef.current;
     if (!pageState?.id || !local?.text || !local.rects?.length) return;
     setCarrySelections((previous) => addSelectionSegment(previous, {
@@ -8142,7 +8178,7 @@ function PageStage({
       rects: local.rects.map((rect) => ({ ...rect }))
     }));
   }, [pageState?.id]);
-  const activateAdjacentPage = (0, import_react2.useCallback)((direction2, targetPage, alignTop = false) => {
+  const activateAdjacentPage = (0, import_react3.useCallback)((direction2, targetPage, alignTop = false) => {
     if (!onStepPage || !targetPage) return;
     const el = scrollRef.current;
     const targetEl = el?.querySelector(
@@ -8156,7 +8192,7 @@ function PageStage({
     rememberSelectionBeforePageStep();
     onStepPage(direction2);
   }, [onStepPage, rememberSelectionBeforePageStep]);
-  const activatePageAt = (0, import_react2.useCallback)((index, viewOffset = 25, holdCurrentView = false) => {
+  const activatePageAt = (0, import_react3.useCallback)((index, viewOffset = 25, holdCurrentView = false) => {
     if (!onStepPage || index === pageListIndex || index < 0 || index >= pageList.length) return;
     const targetPage = pageList[index];
     manualHoldRef.current = holdCurrentView ? { pageId: targetPage.id, scrollTop: scrollRef.current?.scrollTop ?? 0 } : null;
@@ -8273,7 +8309,7 @@ function PageStage({
     } catch {
     }
   };
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     if (!continuous || !hasContinuousNeighbors || !onStepPage) return void 0;
     const el = scrollRef.current;
     if (!el) return void 0;
@@ -8331,7 +8367,7 @@ function PageStage({
       if (guardTimer) window.clearTimeout(guardTimer);
     };
   }, [continuous, hasContinuousNeighbors, pageList, pageListIndex, onStepPage, activatePageAt, ready]);
-  const onStageWheel = (0, import_react2.useCallback)((event) => {
+  const onStageWheel = (0, import_react3.useCallback)((event) => {
     const el = scrollRef.current;
     const delta = event.deltaY;
     if (!el || !Number.isFinite(delta) || Math.abs(delta) < 0.5) return;
@@ -8380,13 +8416,13 @@ function PageStage({
     rememberSelectionBeforePageStep();
     onStepPage(pageDelta);
   }, [continuous, onStepPage, onZoomBy, rememberSelectionBeforePageStep]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     const el = scrollRef.current;
     if (!el) return void 0;
     el.addEventListener("wheel", onStageWheel, { passive: false });
     return () => el.removeEventListener("wheel", onStageWheel);
   }, [onStageWheel]);
-  (0, import_react2.useEffect)(() => () => {
+  (0, import_react3.useEffect)(() => () => {
     if (zoomWheelTimerRef.current) window.clearTimeout(zoomWheelTimerRef.current);
     zoomWheelTimerRef.current = 0;
     zoomWheelPendingRef.current = 0;
@@ -8408,7 +8444,7 @@ function PageStage({
     onClick: onSheetClick,
     onDoubleClick: onSheetDoubleClick
   } : {};
-  const activeOverlay = /* @__PURE__ */ import_react2.default.createElement(import_react2.default.Fragment, null, ready ? /* @__PURE__ */ import_react2.default.createElement(
+  const activeOverlay = /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, ready ? /* @__PURE__ */ import_react3.default.createElement(
     "canvas",
     {
       ref: overlayRef,
@@ -8430,8 +8466,8 @@ function PageStage({
         }
       }
     }
-  ) : null, !view.viewport && !renderError ? /* @__PURE__ */ import_react2.default.createElement("div", { className: "pdfs-page-loading", role: "status" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react2.default.createElement("span", null, "正在渲染页面…")) : null, renderError ? /* @__PURE__ */ import_react2.default.createElement("div", { className: "pdfs-page-error", role: "alert" }, /* @__PURE__ */ import_react2.default.createElement(icons_default, { name: "alert", size: 26 }), /* @__PURE__ */ import_react2.default.createElement("strong", null, "这一页渲染失败"), /* @__PURE__ */ import_react2.default.createElement("span", null, renderError), /* @__PURE__ */ import_react2.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => setRetryNonce((n) => n + 1) }, "重新渲染")) : null);
-  const activeFooter = /* @__PURE__ */ import_react2.default.createElement(import_react2.default.Fragment, null, tool === "select" && combinedSelection && selectionToolStyle ? /* @__PURE__ */ import_react2.default.createElement(
+  ) : null, !view.viewport && !renderError ? /* @__PURE__ */ import_react3.default.createElement("div", { className: "pdfs-page-loading", role: "status" }, /* @__PURE__ */ import_react3.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react3.default.createElement("span", null, "正在渲染页面…")) : null, renderError ? /* @__PURE__ */ import_react3.default.createElement("div", { className: "pdfs-page-error", role: "alert" }, /* @__PURE__ */ import_react3.default.createElement(icons_default, { name: "alert", size: 26 }), /* @__PURE__ */ import_react3.default.createElement("strong", null, "这一页渲染失败"), /* @__PURE__ */ import_react3.default.createElement("span", null, renderError), /* @__PURE__ */ import_react3.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => setRetryNonce((n) => n + 1) }, "重新渲染")) : null);
+  const activeFooter = /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, tool === "select" && combinedSelection && selectionToolStyle ? /* @__PURE__ */ import_react3.default.createElement(
     "div",
     {
       className: `pdfs-selection-tools${selectionSegments.length > 1 ? " is-carried" : ""}`,
@@ -8439,8 +8475,8 @@ function PageStage({
       role: "toolbar",
       "aria-label": "所选文字操作"
     },
-    selectionSegments.length > 1 ? /* @__PURE__ */ import_react2.default.createElement("span", { className: "pdfs-sel-pages" }, "跨 ", selectionSegments.length, " 页") : null,
-    MARKUP_TOOLS.map((item) => /* @__PURE__ */ import_react2.default.createElement(
+    selectionSegments.length > 1 ? /* @__PURE__ */ import_react3.default.createElement("span", { className: "pdfs-sel-pages" }, "跨 ", selectionSegments.length, " 页") : null,
+    MARKUP_TOOLS.map((item) => /* @__PURE__ */ import_react3.default.createElement(
       "button",
       {
         key: item.kind,
@@ -8451,11 +8487,11 @@ function PageStage({
         "aria-label": `${item.label}所选文字`,
         onClick: () => addTextMarkup(item.kind)
       },
-      /* @__PURE__ */ import_react2.default.createElement(icons_default, { name: item.icon, size: 15 }),
-      /* @__PURE__ */ import_react2.default.createElement("span", null, item.label)
+      /* @__PURE__ */ import_react3.default.createElement(icons_default, { name: item.icon, size: 15 }),
+      /* @__PURE__ */ import_react3.default.createElement("span", null, item.label)
     )),
-    /* @__PURE__ */ import_react2.default.createElement("span", { className: "pdfs-sel-divider", "aria-hidden": "true" }),
-    /* @__PURE__ */ import_react2.default.createElement(
+    /* @__PURE__ */ import_react3.default.createElement("span", { className: "pdfs-sel-divider", "aria-hidden": "true" }),
+    /* @__PURE__ */ import_react3.default.createElement(
       "button",
       {
         type: "button",
@@ -8468,11 +8504,11 @@ function PageStage({
           clearTextSelection();
         }
       },
-      /* @__PURE__ */ import_react2.default.createElement(icons_default, { name: "message", size: 15 }),
-      /* @__PURE__ */ import_react2.default.createElement("span", null, "询问")
+      /* @__PURE__ */ import_react3.default.createElement(icons_default, { name: "message", size: 15 }),
+      /* @__PURE__ */ import_react3.default.createElement("span", null, "询问")
     )
   ) : null);
-  return /* @__PURE__ */ import_react2.default.createElement(
+  return /* @__PURE__ */ import_react3.default.createElement(
     "section",
     {
       ref: scrollRef,
@@ -8483,10 +8519,10 @@ function PageStage({
       onPointerUpCapture: onCapturedStagePointerUp,
       onPointerCancelCapture: onCapturedStagePointerCancel
     },
-    /* @__PURE__ */ import_react2.default.createElement("div", { className: "pdfs-stage-inner", ref: stageRef }, pageList.map((entry, index) => {
+    /* @__PURE__ */ import_react3.default.createElement("div", { className: "pdfs-stage-inner", ref: stageRef }, pageList.map((entry, index) => {
       const active = index === pageListIndex;
       const offset = index - pageListIndex;
-      return /* @__PURE__ */ import_react2.default.createElement(
+      return /* @__PURE__ */ import_react3.default.createElement(
         PageSlot,
         {
           key: entry.id,
@@ -8519,10 +8555,10 @@ function PageStage({
 }
 
 // src/properties.jsx
-var import_react4 = __toESM(require("react"), 1);
+var import_react5 = __toESM(require("react"), 1);
 
 // src/agent-dock.jsx
-var import_react3 = __toESM(require("react"), 1);
+var import_react4 = __toESM(require("react"), 1);
 function AgentDock({
   host,
   sessionId,
@@ -8535,13 +8571,13 @@ function AgentDock({
   sessionTitlePrefix = "PDF",
   headerAction = null
 }) {
-  const [connection, setConnection] = (0, import_react3.useState)(null);
-  const [status, setStatus] = (0, import_react3.useState)("idle");
-  const [error3, setError] = (0, import_react3.useState)("");
-  const [attempt, setAttempt] = (0, import_react3.useState)(0);
-  const hostRef = (0, import_react3.useRef)(host);
+  const [connection, setConnection] = (0, import_react4.useState)(null);
+  const [status, setStatus] = (0, import_react4.useState)("idle");
+  const [error3, setError] = (0, import_react4.useState)("");
+  const [attempt, setAttempt] = (0, import_react4.useState)(0);
+  const hostRef = (0, import_react4.useRef)(host);
   hostRef.current = host;
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     let cancelled = false;
     let localReference = null;
     setConnection(null);
@@ -8600,7 +8636,7 @@ function AgentDock({
   }, [sessionId, attempt, host?.workspaceId]);
   const retry = () => setAttempt((value) => value + 1);
   const readyToRender = Boolean(connection && host?.SessionProvider && host?.renderSlot);
-  return /* @__PURE__ */ import_react3.default.createElement(
+  return /* @__PURE__ */ import_react4.default.createElement(
     "section",
     {
       className: "pdfs-agent-inline",
@@ -8608,8 +8644,8 @@ function AgentDock({
       "aria-label": ariaLabel,
       "data-agent-session": sessionId || ""
     },
-    /* @__PURE__ */ import_react3.default.createElement("header", { className: "pdfs-agent-inline-head" }, /* @__PURE__ */ import_react3.default.createElement("span", { className: "pdfs-agent-mark" }, /* @__PURE__ */ import_react3.default.createElement(icons_default, { name: "message", size: 14 })), /* @__PURE__ */ import_react3.default.createElement("div", { className: "pdfs-agent-inline-heading" }, /* @__PURE__ */ import_react3.default.createElement("strong", null, "AI 对话"), /* @__PURE__ */ import_react3.default.createElement("span", { title: title2 || "" }, subtitle)), headerAction),
-    /* @__PURE__ */ import_react3.default.createElement("div", { className: "pdfs-agent-inline-body" }, status === "loading" ? /* @__PURE__ */ import_react3.default.createElement("div", { className: "pdfs-agent-placeholder", role: "status" }, /* @__PURE__ */ import_react3.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react3.default.createElement("span", null, loadingText)) : null, status === "error" ? /* @__PURE__ */ import_react3.default.createElement("div", { className: "pdfs-agent-placeholder is-error", role: "alert" }, /* @__PURE__ */ import_react3.default.createElement("span", null, error3), /* @__PURE__ */ import_react3.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: retry }, "重试")) : null, status === "unavailable" ? /* @__PURE__ */ import_react3.default.createElement("div", { className: "pdfs-agent-placeholder" }, /* @__PURE__ */ import_react3.default.createElement("span", null, error3)) : null, readyToRender ? /* @__PURE__ */ import_react3.default.createElement(host.SessionProvider, { session: connection.reference }, host.renderSlot("pdfStudio.agentSession", { ask, onAskHandled })) : null)
+    /* @__PURE__ */ import_react4.default.createElement("header", { className: "pdfs-agent-inline-head" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "pdfs-agent-mark" }, /* @__PURE__ */ import_react4.default.createElement(icons_default, { name: "message", size: 14 })), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-agent-inline-heading" }, /* @__PURE__ */ import_react4.default.createElement("strong", null, "AI 对话"), /* @__PURE__ */ import_react4.default.createElement("span", { title: title2 || "" }, subtitle)), headerAction),
+    /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-agent-inline-body" }, status === "loading" ? /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-agent-placeholder", role: "status" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react4.default.createElement("span", null, loadingText)) : null, status === "error" ? /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-agent-placeholder is-error", role: "alert" }, /* @__PURE__ */ import_react4.default.createElement("span", null, error3), /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: retry }, "重试")) : null, status === "unavailable" ? /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-agent-placeholder" }, /* @__PURE__ */ import_react4.default.createElement("span", null, error3)) : null, readyToRender ? /* @__PURE__ */ import_react4.default.createElement(host.SessionProvider, { session: connection.reference }, host.renderSlot("pdfStudio.agentSession", { ask, onAskHandled })) : null)
   );
 }
 function AgentSessionPanel({
@@ -8622,9 +8658,9 @@ function AgentSessionPanel({
   ask,
   onAskHandled
 }) {
-  const [askError, setAskError] = (0, import_react3.useState)("");
-  const rootRef = (0, import_react3.useRef)(null);
-  const handledAskRef = (0, import_react3.useRef)(null);
+  const [askError, setAskError] = (0, import_react4.useState)("");
+  const rootRef = (0, import_react4.useRef)(null);
+  const handledAskRef = (0, import_react4.useRef)(null);
   const session = useSession((value) => value);
   const conversation = useConversation((value) => value);
   const active = conversation?.activeTargets?.size > 0 || session && !session.blank && !session.awaitingFirstTurn || Boolean(session?.running);
@@ -8633,7 +8669,7 @@ function AgentSessionPanel({
   const settling = shellPhase === "blank" && session?.openState === "loading" && summaryBlank !== true;
   const hero = shellPhase === "blank" && (session?.openState === "open" || summaryBlank === true);
   const phase = settling ? "settling" : hero ? "hero" : "active";
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     if (!ask?.text || handledAskRef.current === ask.id) return;
     handledAskRef.current = ask.id;
     setAskError("");
@@ -8660,7 +8696,7 @@ function AgentSessionPanel({
     }, 50);
     return () => window.clearTimeout(timer);
   }, [ask?.id, ask?.text, inputActions, onAskHandled]);
-  return /* @__PURE__ */ import_react3.default.createElement("div", { className: "pdfs-agent-conversation", ref: rootRef }, askError ? /* @__PURE__ */ import_react3.default.createElement("div", { className: "pdfs-agent-ask-error", role: "alert" }, askError, /* @__PURE__ */ import_react3.default.createElement("button", { type: "button", className: "pdfs-agent-retry-ask", onClick: () => onAskHandled?.(null) }, "关闭")) : null, renderFactorySlot(
+  return /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-agent-conversation", ref: rootRef }, askError ? /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-agent-ask-error", role: "alert" }, askError, /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "pdfs-agent-retry-ask", onClick: () => onAskHandled?.(null) }, "关闭")) : null, renderFactorySlot(
     "conversation.content",
     {
       variant: "embedded",
@@ -8778,7 +8814,7 @@ function useDarkCheck(color) {
 }
 function ColorRow({ label, value, colors, onChange }) {
   const normalized = String(value || "").toLowerCase();
-  return /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "pdfs-field-label" }, label), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-color-row", role: "group", "aria-label": label }, colors.map((color) => /* @__PURE__ */ import_react4.default.createElement(
+  return /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-field-label" }, label), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-color-row", role: "group", "aria-label": label }, colors.map((color) => /* @__PURE__ */ import_react5.default.createElement(
     "button",
     {
       key: color,
@@ -8791,13 +8827,13 @@ function ColorRow({ label, value, colors, onChange }) {
       "aria-pressed": normalized === color.toLowerCase(),
       title: colorName(color)
     },
-    normalized === color.toLowerCase() ? /* @__PURE__ */ import_react4.default.createElement(icons_default, { name: "check", size: 12, strokeWidth: 2.6 }) : null
+    normalized === color.toLowerCase() ? /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "check", size: 12, strokeWidth: 2.6 }) : null
   ))));
 }
 function FillRow({ value, onChange }) {
-  return /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "pdfs-field-label" }, "填充颜色"), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-color-row", role: "group", "aria-label": "填充颜色" }, SHAPE_FILLS.map((color) => {
+  return /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-field-label" }, "填充颜色"), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-color-row", role: "group", "aria-label": "填充颜色" }, SHAPE_FILLS.map((color) => {
     const active = color === null ? !value : String(value).toLowerCase() === color.toLowerCase();
-    return /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react5.default.createElement(
       "button",
       {
         key: color || "none",
@@ -8810,7 +8846,7 @@ function FillRow({ value, onChange }) {
         "aria-pressed": active,
         title: color ? colorName(color) : "无填充"
       },
-      active ? /* @__PURE__ */ import_react4.default.createElement(icons_default, { name: "check", size: 12, strokeWidth: 2.6 }) : null
+      active ? /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "check", size: 12, strokeWidth: 2.6 }) : null
     );
   })));
 }
@@ -8819,7 +8855,7 @@ function RangeRow({ label, value, min, max: max3, step = 1, suffix = "", onChang
   const safe = Number.isFinite(current) ? current : min;
   const pct = Math.max(0, Math.min(100, (safe - min) / (max3 - min) * 100));
   const display = step < 1 ? Number(safe.toFixed(2)).toString() : Math.round(safe).toString();
-  return /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-field-head" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "pdfs-field-label" }, label), /* @__PURE__ */ import_react4.default.createElement("span", { className: "pdfs-field-value" }, display, suffix)), /* @__PURE__ */ import_react4.default.createElement(
+  return /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-field-head" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-field-label" }, label), /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-field-value" }, display, suffix)), /* @__PURE__ */ import_react5.default.createElement(
     "input",
     {
       type: "range",
@@ -8835,7 +8871,7 @@ function RangeRow({ label, value, min, max: max3, step = 1, suffix = "", onChang
   ));
 }
 function Segmented({ label, value, options, onChange }) {
-  return /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "pdfs-field-label" }, label), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-segmented", role: "group", "aria-label": label }, options.map((option) => /* @__PURE__ */ import_react4.default.createElement(
+  return /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-field-label" }, label), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-segmented", role: "group", "aria-label": label }, options.map((option) => /* @__PURE__ */ import_react5.default.createElement(
     "button",
     {
       key: String(option.value),
@@ -8854,7 +8890,7 @@ function AnnotationControls({
   onSelectedPatch
 }) {
   if (type === "text") {
-    return /* @__PURE__ */ import_react4.default.createElement(import_react4.default.Fragment, null, /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement(
       ColorRow,
       {
         label: "文字颜色",
@@ -8862,7 +8898,7 @@ function AnnotationControls({
         colors: TEXT_COLORS,
         onChange: (color) => onSelectedPatch({ color }, "text:color")
       }
-    ), /* @__PURE__ */ import_react4.default.createElement(
+    ), /* @__PURE__ */ import_react5.default.createElement(
       RangeRow,
       {
         label: "字号",
@@ -8873,7 +8909,7 @@ function AnnotationControls({
         suffix: " pt",
         onChange: (fontSize) => onSelectedPatch({ fontSize }, "text:fontSize")
       }
-    ), /* @__PURE__ */ import_react4.default.createElement(
+    ), /* @__PURE__ */ import_react5.default.createElement(
       RangeRow,
       {
         label: "文本框宽度",
@@ -8884,7 +8920,7 @@ function AnnotationControls({
         suffix: " pt",
         onChange: (width) => onSelectedPatch({ width }, "text:width")
       }
-    ), /* @__PURE__ */ import_react4.default.createElement(
+    ), /* @__PURE__ */ import_react5.default.createElement(
       Segmented,
       {
         label: "字重",
@@ -8896,7 +8932,7 @@ function AnnotationControls({
   }
   if (type === "ink" || type === "highlight") {
     const isHighlight = type === "highlight";
-    return /* @__PURE__ */ import_react4.default.createElement(import_react4.default.Fragment, null, /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement(
       ColorRow,
       {
         label: isHighlight ? "荧光笔颜色" : "笔迹颜色",
@@ -8904,7 +8940,7 @@ function AnnotationControls({
         colors: isHighlight ? HIGHLIGHT_COLORS : INK_COLORS,
         onChange: (color) => onSelectedPatch({ color }, `${type}:color`)
       }
-    ), /* @__PURE__ */ import_react4.default.createElement(
+    ), /* @__PURE__ */ import_react5.default.createElement(
       RangeRow,
       {
         label: isHighlight ? "荧光笔宽度" : "笔迹粗细",
@@ -8915,7 +8951,7 @@ function AnnotationControls({
         suffix: " pt",
         onChange: (width) => onSelectedPatch({ width }, `${type}:width`)
       }
-    ), isHighlight ? /* @__PURE__ */ import_react4.default.createElement(
+    ), isHighlight ? /* @__PURE__ */ import_react5.default.createElement(
       RangeRow,
       {
         label: "不透明度",
@@ -8929,7 +8965,7 @@ function AnnotationControls({
   }
   if (type === "markup") {
     const isHighlight = annotation.kind === "highlight";
-    return /* @__PURE__ */ import_react4.default.createElement(import_react4.default.Fragment, null, /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "pdfs-field-label" }, "标记类型"), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-markup-kinds", role: "group", "aria-label": "标记类型" }, MARKUP_KINDS.map((item) => /* @__PURE__ */ import_react4.default.createElement(
+    return /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-field-label" }, "标记类型"), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-markup-kinds", role: "group", "aria-label": "标记类型" }, MARKUP_KINDS.map((item) => /* @__PURE__ */ import_react5.default.createElement(
       "button",
       {
         key: item.kind,
@@ -8943,7 +8979,7 @@ function AnnotationControls({
         }, "markup:kind")
       },
       item.label
-    )))), /* @__PURE__ */ import_react4.default.createElement(
+    )))), /* @__PURE__ */ import_react5.default.createElement(
       ColorRow,
       {
         label: "标记颜色",
@@ -8951,7 +8987,7 @@ function AnnotationControls({
         colors: isHighlight ? HIGHLIGHT_COLORS : TEXT_COLORS,
         onChange: (color) => onSelectedPatch({ color }, "markup:color")
       }
-    ), isHighlight ? /* @__PURE__ */ import_react4.default.createElement(
+    ), isHighlight ? /* @__PURE__ */ import_react5.default.createElement(
       RangeRow,
       {
         label: "不透明度",
@@ -8961,7 +8997,7 @@ function AnnotationControls({
         step: 0.05,
         onChange: (opacity) => onSelectedPatch({ opacity }, "markup:opacity")
       }
-    ) : /* @__PURE__ */ import_react4.default.createElement(
+    ) : /* @__PURE__ */ import_react5.default.createElement(
       RangeRow,
       {
         label: "线条粗细",
@@ -8972,9 +9008,9 @@ function AnnotationControls({
         suffix: " pt",
         onChange: (strokeWidth) => onSelectedPatch({ strokeWidth }, "markup:strokeWidth")
       }
-    ), /* @__PURE__ */ import_react4.default.createElement("p", { className: "pdfs-field-note" }, "选中的文字已成为真正的 PDF 标记；可整体拖动位置，保存后仍可看到。"));
+    ), /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-field-note" }, "选中的文字已成为真正的 PDF 标记；可整体拖动位置，保存后仍可看到。"));
   }
-  return /* @__PURE__ */ import_react4.default.createElement(import_react4.default.Fragment, null, /* @__PURE__ */ import_react4.default.createElement(
+  return /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement(
     ColorRow,
     {
       label: "描边颜色",
@@ -8982,13 +9018,13 @@ function AnnotationControls({
       colors: SHAPE_STROKES,
       onChange: (stroke3) => onSelectedPatch({ stroke: stroke3 }, `${type}:stroke`)
     }
-  ), /* @__PURE__ */ import_react4.default.createElement(
+  ), /* @__PURE__ */ import_react5.default.createElement(
     FillRow,
     {
       value: annotation.fill,
       onChange: (fill3) => onSelectedPatch({ fill: fill3 }, `${type}:fill`)
     }
-  ), /* @__PURE__ */ import_react4.default.createElement(
+  ), /* @__PURE__ */ import_react5.default.createElement(
     RangeRow,
     {
       label: "线条粗细",
@@ -9005,7 +9041,7 @@ function DocumentSummaryPanel({ state, onRefresh }) {
   const status = state?.status || "idle";
   const loading = status === "loading";
   const paragraphs = parseSummaryMarkup(state?.text);
-  return /* @__PURE__ */ import_react4.default.createElement("section", { className: `pdfs-summary${loading ? " is-loading" : ""}`, "aria-label": "文档摘要", "aria-busy": loading }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-summary-head" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "pdfs-summary-icon" }, /* @__PURE__ */ import_react4.default.createElement(icons_default, { name: "message", size: 18 })), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-summary-heading" }, /* @__PURE__ */ import_react4.default.createElement("h3", null, "全文概述"), /* @__PURE__ */ import_react4.default.createElement("p", null, "基于 PDF 正文自动生成，不修改文档")), /* @__PURE__ */ import_react4.default.createElement(
+  return /* @__PURE__ */ import_react5.default.createElement("section", { className: `pdfs-summary${loading ? " is-loading" : ""}`, "aria-label": "文档摘要", "aria-busy": loading }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-summary-head" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-summary-icon" }, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "message", size: 18 })), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-summary-heading" }, /* @__PURE__ */ import_react5.default.createElement("h3", null, "全文概述"), /* @__PURE__ */ import_react5.default.createElement("p", null, "基于 PDF 正文自动生成，不修改文档")), /* @__PURE__ */ import_react5.default.createElement(
     "button",
     {
       type: "button",
@@ -9015,8 +9051,8 @@ function DocumentSummaryPanel({ state, onRefresh }) {
       title: loading ? "正在生成摘要" : "重新生成摘要",
       "aria-label": "重新生成文档摘要"
     },
-    /* @__PURE__ */ import_react4.default.createElement(icons_default, { name: "refresh", size: 15 })
-  )), loading ? /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-summary-loading", role: "status", "aria-live": "polite" }, /* @__PURE__ */ import_react4.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react4.default.createElement("span", null, "正在阅读正文并生成摘要…")) : null, status === "idle" ? /* @__PURE__ */ import_react4.default.createElement("p", { className: "pdfs-summary-muted" }, "打开可提取文字的 PDF 后，会自动在这里生成简要概述。") : null, status === "error" ? /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-summary-error", role: "alert" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement(icons_default, { name: "alert", size: 15 }), /* @__PURE__ */ import_react4.default.createElement("span", null, "暂时无法生成摘要")), /* @__PURE__ */ import_react4.default.createElement("p", null, state.error), /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-summary-retry", onClick: onRefresh }, "重试")) : null, status === "success" ? /* @__PURE__ */ import_react4.default.createElement(import_react4.default.Fragment, null, /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-summary-text" }, paragraphs.map((paragraph, index) => /* @__PURE__ */ import_react4.default.createElement("p", { key: index }, paragraph.map((run, runIndex) => run.kind === "text" ? run.text : /* @__PURE__ */ import_react4.default.createElement("strong", { key: runIndex, className: `pdfs-summary-emphasis pdfs-summary-${run.kind}` }, run.text))))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-summary-foot" }, /* @__PURE__ */ import_react4.default.createElement("span", null, state.model ? `由 ${state.model} 生成` : "由当前 DSH 模型生成"), /* @__PURE__ */ import_react4.default.createElement("span", null, "仅作阅读参考"))) : null);
+    /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "refresh", size: 15 })
+  )), loading ? /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-summary-loading", role: "status", "aria-live": "polite" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react5.default.createElement("span", null, "正在阅读正文并生成摘要…")) : null, status === "idle" ? /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-summary-muted" }, "打开可提取文字的 PDF 后，会自动在这里生成简要概述。") : null, status === "error" ? /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-summary-error", role: "alert" }, /* @__PURE__ */ import_react5.default.createElement("div", null, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "alert", size: 15 }), /* @__PURE__ */ import_react5.default.createElement("span", null, "暂时无法生成摘要")), /* @__PURE__ */ import_react5.default.createElement("p", null, state.error), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-summary-retry", onClick: onRefresh }, "重试")) : null, status === "success" ? /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-summary-text" }, paragraphs.map((paragraph, index) => /* @__PURE__ */ import_react5.default.createElement("p", { key: index }, paragraph.map((run, runIndex) => run.kind === "text" ? run.text : /* @__PURE__ */ import_react5.default.createElement("strong", { key: runIndex, className: `pdfs-summary-emphasis pdfs-summary-${run.kind}` }, run.text))))), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-summary-foot" }, /* @__PURE__ */ import_react5.default.createElement("span", null, state.model ? `由 ${state.model} 生成` : "由当前 DSH 模型生成"), /* @__PURE__ */ import_react5.default.createElement("span", null, "仅作阅读参考"))) : null);
 }
 function PropertyPanel({
   edit,
@@ -9039,9 +9075,9 @@ function PropertyPanel({
   onAgentAskHandled,
   onReturnToLibrary
 }) {
-  const textAreaRef = (0, import_react4.useRef)(null);
-  const commentAreaRef = (0, import_react4.useRef)(null);
-  (0, import_react4.useEffect)(() => {
+  const textAreaRef = (0, import_react5.useRef)(null);
+  const commentAreaRef = (0, import_react5.useRef)(null);
+  (0, import_react5.useEffect)(() => {
     if (!focusTextId || !selected || selected.id !== focusTextId) return;
     if (selected.type !== "text" && selected.type !== "markup") return;
     const el = selected.type === "markup" ? commentAreaRef.current : textAreaRef.current;
@@ -9059,7 +9095,7 @@ function PropertyPanel({
   let editor = null;
   if (selected) {
     if (selected.type === "text") {
-      editor = /* @__PURE__ */ import_react4.default.createElement(import_react4.default.Fragment, null, /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react4.default.createElement("label", { className: "pdfs-field-label", htmlFor: "pdfs-annotation-text" }, "批注文字"), /* @__PURE__ */ import_react4.default.createElement(
+      editor = /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react5.default.createElement("label", { className: "pdfs-field-label", htmlFor: "pdfs-annotation-text" }, "批注文字"), /* @__PURE__ */ import_react5.default.createElement(
         "textarea",
         {
           id: "pdfs-annotation-text",
@@ -9071,11 +9107,11 @@ function PropertyPanel({
           spellCheck: false,
           onChange: (event) => onSelectedPatch({ text: event.target.value }, `text:content:${selected.id}`)
         }
-      )), /* @__PURE__ */ import_react4.default.createElement(AnnotationControls, { type: selected.type, annotation: selected, selected: true, onSelectedPatch }), /* @__PURE__ */ import_react4.default.createElement("p", { className: "pdfs-field-note" }, "文字会随页面一起旋转；拖动右侧蓝色小方块可调整换行宽度。"));
+      )), /* @__PURE__ */ import_react5.default.createElement(AnnotationControls, { type: selected.type, annotation: selected, selected: true, onSelectedPatch }), /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-field-note" }, "文字会随页面一起旋转；拖动右侧蓝色小方块可调整换行宽度。"));
     } else if (selected.type === "ink" || selected.type === "highlight") {
-      editor = /* @__PURE__ */ import_react4.default.createElement(import_react4.default.Fragment, null, /* @__PURE__ */ import_react4.default.createElement(AnnotationControls, { type: selected.type, annotation: selected, selected: true, onSelectedPatch }), /* @__PURE__ */ import_react4.default.createElement("p", { className: "pdfs-field-note" }, "选中这条批注后拖动即可调整位置，按 Delete 删除。"));
+      editor = /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement(AnnotationControls, { type: selected.type, annotation: selected, selected: true, onSelectedPatch }), /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-field-note" }, "选中这条批注后拖动即可调整位置，按 Delete 删除。"));
     } else if (selected.type === "markup") {
-      editor = /* @__PURE__ */ import_react4.default.createElement(import_react4.default.Fragment, null, /* @__PURE__ */ import_react4.default.createElement(AnnotationControls, { type: "markup", annotation: selected, selected: true, onSelectedPatch }), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-field pdfs-markup-comment" }, /* @__PURE__ */ import_react4.default.createElement("label", { className: "pdfs-field-label", htmlFor: "pdfs-markup-comment" }, "评论"), /* @__PURE__ */ import_react4.default.createElement(
+      editor = /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement(AnnotationControls, { type: "markup", annotation: selected, selected: true, onSelectedPatch }), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-field pdfs-markup-comment" }, /* @__PURE__ */ import_react5.default.createElement("label", { className: "pdfs-field-label", htmlFor: "pdfs-markup-comment" }, "评论"), /* @__PURE__ */ import_react5.default.createElement(
         "textarea",
         {
           id: "pdfs-markup-comment",
@@ -9088,13 +9124,13 @@ function PropertyPanel({
           spellCheck: false,
           onChange: (event) => onSelectedPatch({ comment: event.target.value }, `markup:comment:${selected.id}`)
         }
-      ), /* @__PURE__ */ import_react4.default.createElement("p", { className: "pdfs-field-note" }, "双击页面上的高亮、下划线、波浪线或删除线即可回到这里；评论会随 PDF 一起保存。")));
+      ), /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-field-note" }, "双击页面上的高亮、下划线、波浪线或删除线即可回到这里；评论会随 PDF 一起保存。")));
     } else {
-      editor = /* @__PURE__ */ import_react4.default.createElement(import_react4.default.Fragment, null, /* @__PURE__ */ import_react4.default.createElement(AnnotationControls, { type: selected.type, annotation: selected, selected: true, onSelectedPatch }), /* @__PURE__ */ import_react4.default.createElement("p", { className: "pdfs-field-note" }, "拖动可移动图形；删除后可随时用撤销恢复。"));
+      editor = /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement(AnnotationControls, { type: selected.type, annotation: selected, selected: true, onSelectedPatch }), /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-field-note" }, "拖动可移动图形；删除后可随时用撤销恢复。"));
     }
   } else if (tool !== "select") {
     const defaultAnnotation = tool === "text" ? styles.text : tool === "ink" ? styles.ink : tool === "highlight" ? styles.highlight : styles.shape;
-    editor = /* @__PURE__ */ import_react4.default.createElement(
+    editor = /* @__PURE__ */ import_react5.default.createElement(
       AnnotationControls,
       {
         type: tool,
@@ -9107,7 +9143,7 @@ function PropertyPanel({
   const hasSelection = Boolean(selected);
   const panelTitle = hasSelection ? `${TOOL_LABELS[selected.type] || "批注"} · 已选中` : tool === "select" ? "文档摘要" : `工具 · ${TOOL_LABELS[tool] || "工具"}`;
   const insightMode = tool === "select" && !selected && Boolean(agentHost);
-  return /* @__PURE__ */ import_react4.default.createElement("aside", { className: `pdfs-props${insightMode ? " is-insight" : ""}`, "aria-label": "属性面板" }, /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-props-head" }, /* @__PURE__ */ import_react4.default.createElement("div", null, /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-props-kicker" }, "属性"), /* @__PURE__ */ import_react4.default.createElement("h2", null, panelTitle)), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-props-actions" }, hasSelection ? /* @__PURE__ */ import_react4.default.createElement(import_react4.default.Fragment, null, /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "pdfs-icon-btn", onClick: onDuplicateSelected, title: "复制一份", "aria-label": "复制选中的批注" }, /* @__PURE__ */ import_react4.default.createElement(icons_default, { name: "copy", size: 16 })), /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-danger", onClick: onDeleteSelected, title: "删除批注", "aria-label": "删除选中的批注" }, /* @__PURE__ */ import_react4.default.createElement(icons_default, { name: "trash", size: 16 }))) : null, onReturnToLibrary ? /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-props-return", onClick: onReturnToLibrary, title: "返回上一级：知识库", "aria-label": "返回上一级：知识库" }, "<<<") : null, /* @__PURE__ */ import_react4.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-props-close", onClick: onClose, title: "关闭属性面板", "aria-label": "关闭属性面板" }, /* @__PURE__ */ import_react4.default.createElement(icons_default, { name: "x", size: 16 })))), /* @__PURE__ */ import_react4.default.createElement("div", { className: "pdfs-props-scroll" }, tool === "select" && !selected ? /* @__PURE__ */ import_react4.default.createElement(DocumentSummaryPanel, { state: summaryState, onRefresh: onRefreshSummary }) : null, tool === "select" && !selected && agentHost && agentSessionId ? /* @__PURE__ */ import_react4.default.createElement(
+  return /* @__PURE__ */ import_react5.default.createElement("aside", { className: `pdfs-props${insightMode ? " is-insight" : ""}`, "aria-label": "属性面板" }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-props-head" }, /* @__PURE__ */ import_react5.default.createElement("div", null, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-props-kicker" }, "属性"), /* @__PURE__ */ import_react5.default.createElement("h2", null, panelTitle)), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-props-actions" }, hasSelection ? /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-icon-btn", onClick: onDuplicateSelected, title: "复制一份", "aria-label": "复制选中的批注" }, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "copy", size: 16 })), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-danger", onClick: onDeleteSelected, title: "删除批注", "aria-label": "删除选中的批注" }, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "trash", size: 16 }))) : null, onReturnToLibrary ? /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-props-return", onClick: onReturnToLibrary, title: "返回上一级：知识库", "aria-label": "返回上一级：知识库" }, "<<<") : null, /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-props-close", onClick: onClose, title: "关闭属性面板", "aria-label": "关闭属性面板" }, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "x", size: 16 })))), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-props-scroll" }, tool === "select" && !selected ? /* @__PURE__ */ import_react5.default.createElement(DocumentSummaryPanel, { state: summaryState, onRefresh: onRefreshSummary }) : null, tool === "select" && !selected && agentHost && agentSessionId ? /* @__PURE__ */ import_react5.default.createElement(
     AgentDock,
     {
       key: agentSessionId,
@@ -9117,11 +9153,11 @@ function PropertyPanel({
       ask: agentAsk,
       onAskHandled: onAgentAskHandled
     }
-  ) : null, editor ? /* @__PURE__ */ import_react4.default.createElement("section", { className: "pdfs-prop-section" }, /* @__PURE__ */ import_react4.default.createElement("h3", null, hasSelection ? "样式" : "新批注样式"), editor, !hasSelection ? /* @__PURE__ */ import_react4.default.createElement("p", { className: "pdfs-field-note" }, TOOL_HINTS[tool]) : null) : null));
+  ) : null, editor ? /* @__PURE__ */ import_react5.default.createElement("section", { className: "pdfs-prop-section" }, /* @__PURE__ */ import_react5.default.createElement("h3", null, hasSelection ? "样式" : "新批注样式"), editor, !hasSelection ? /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-field-note" }, TOOL_HINTS[tool]) : null) : null));
 }
 
 // src/file-browser.jsx
-var import_react5 = __toESM(require("react"), 1);
+var import_react6 = __toESM(require("react"), 1);
 var API_ROOT = "/api/pdf-studio";
 function joinPath(dir, name6) {
   if (!dir) return name6;
@@ -9142,11 +9178,11 @@ function DialogShell({
   className = "",
   width = 540
 }) {
-  const titleId = (0, import_react5.useId)();
-  const dialogRef = (0, import_react5.useRef)(null);
-  const onCloseRef = (0, import_react5.useRef)(onClose);
+  const titleId = (0, import_react6.useId)();
+  const dialogRef = (0, import_react6.useRef)(null);
+  const onCloseRef = (0, import_react6.useRef)(onClose);
   onCloseRef.current = onClose;
-  (0, import_react5.useEffect)(() => {
+  (0, import_react6.useEffect)(() => {
     const dialog = dialogRef.current;
     if (!dialog) return void 0;
     const previous = document.activeElement;
@@ -9187,7 +9223,7 @@ function DialogShell({
       if (previous && previous.isConnected && typeof previous.focus === "function") previous.focus();
     };
   }, []);
-  return /* @__PURE__ */ import_react5.default.createElement(
+  return /* @__PURE__ */ import_react6.default.createElement(
     "div",
     {
       className: "pdfs-modal-layer",
@@ -9195,7 +9231,7 @@ function DialogShell({
         if (event.target === event.currentTarget) onClose?.();
       }
     },
-    /* @__PURE__ */ import_react5.default.createElement(
+    /* @__PURE__ */ import_react6.default.createElement(
       "div",
       {
         ref: dialogRef,
@@ -9205,9 +9241,9 @@ function DialogShell({
         "aria-modal": "true",
         "aria-labelledby": titleId
       },
-      /* @__PURE__ */ import_react5.default.createElement("header", { className: "pdfs-modal-head" }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-modal-title" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-modal-title-icon" }, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: icon, size: 18 })), /* @__PURE__ */ import_react5.default.createElement("h2", { id: titleId }, title2)), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-icon-btn", onClick: onClose, "aria-label": "关闭" }, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "x", size: 18 }))),
-      /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-modal-body" }, children),
-      footer ? /* @__PURE__ */ import_react5.default.createElement("footer", { className: "pdfs-modal-footer" }, footer) : null
+      /* @__PURE__ */ import_react6.default.createElement("header", { className: "pdfs-modal-head" }, /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-modal-title" }, /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-modal-title-icon" }, /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: icon, size: 18 })), /* @__PURE__ */ import_react6.default.createElement("h2", { id: titleId }, title2)), /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-icon-btn", onClick: onClose, "aria-label": "关闭" }, /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "x", size: 18 }))),
+      /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-modal-body" }, children),
+      footer ? /* @__PURE__ */ import_react6.default.createElement("footer", { className: "pdfs-modal-footer" }, footer) : null
     )
   );
 }
@@ -9221,14 +9257,14 @@ function ConfirmDialog({
   onConfirm,
   onClose
 }) {
-  return /* @__PURE__ */ import_react5.default.createElement(
+  return /* @__PURE__ */ import_react6.default.createElement(
     DialogShell,
     {
       title: title2,
       icon: tone === "danger" ? "alert" : "info",
       width: 470,
       onClose,
-      footer: /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onClose, autoFocus: true }, cancelLabel), /* @__PURE__ */ import_react5.default.createElement(
+      footer: /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, null, /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onClose, autoFocus: true }, cancelLabel), /* @__PURE__ */ import_react6.default.createElement(
         "button",
         {
           type: "button",
@@ -9238,37 +9274,37 @@ function ConfirmDialog({
         confirmLabel
       ))
     },
-    /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-dialog-text" }, message),
-    details ? /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-dialog-details" }, details) : null
+    /* @__PURE__ */ import_react6.default.createElement("p", { className: "pdfs-dialog-text" }, message),
+    details ? /* @__PURE__ */ import_react6.default.createElement("p", { className: "pdfs-dialog-details" }, details) : null
   );
 }
 function CloseUnsavedDialog({ fileName, onSave, onDiscard, onClose }) {
-  return /* @__PURE__ */ import_react5.default.createElement(
+  return /* @__PURE__ */ import_react6.default.createElement(
     DialogShell,
     {
       title: "关闭 PDF 前保存修改？",
       icon: "alert",
       width: 540,
       onClose,
-      footer: /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-dialog-actions" }, /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onClose, autoFocus: true }, "取消"), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onDiscard }, "不保存并关闭"), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: onSave }, "保存并关闭"))
+      footer: /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-dialog-actions" }, /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onClose, autoFocus: true }, "取消"), /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onDiscard }, "不保存并关闭"), /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: onSave }, "保存并关闭"))
     },
-    /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-dialog-text" }, fileName ? `“${fileName}”有尚未保存的修改。` : "当前 PDF 有尚未保存的修改。"),
-    /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-dialog-details" }, "保存并关闭会把修改写回当前文件；如果还没有保存位置，会先让你选择保存位置。 不保存并关闭会丢失这些修改。")
+    /* @__PURE__ */ import_react6.default.createElement("p", { className: "pdfs-dialog-text" }, fileName ? `“${fileName}”有尚未保存的修改。` : "当前 PDF 有尚未保存的修改。"),
+    /* @__PURE__ */ import_react6.default.createElement("p", { className: "pdfs-dialog-details" }, "保存并关闭会把修改写回当前文件；如果还没有保存位置，会先让你选择保存位置。 不保存并关闭会丢失这些修改。")
   );
 }
 function ConflictDialog({ title: title2, message, path, onOverwrite, onSaveAs, onClose }) {
-  return /* @__PURE__ */ import_react5.default.createElement(
+  return /* @__PURE__ */ import_react6.default.createElement(
     DialogShell,
     {
       title: title2,
       icon: "alert",
       width: 500,
       onClose,
-      footer: /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onClose, autoFocus: true }, "取消"), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onSaveAs }, "另存为…"), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-danger", onClick: onOverwrite }, "覆盖保存"))
+      footer: /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, null, /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onClose, autoFocus: true }, "取消"), /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onSaveAs }, "另存为…"), /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-danger", onClick: onOverwrite }, "覆盖保存"))
     },
-    /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-dialog-text" }, message),
-    path ? /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-conflict-path" }, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "file", size: 15 }), /* @__PURE__ */ import_react5.default.createElement("span", null, path)) : null,
-    /* @__PURE__ */ import_react5.default.createElement("p", { className: "pdfs-dialog-details" }, "覆盖会替换磁盘上的这个文件，无法在 文献知识库中自动恢复它的旧版本。")
+    /* @__PURE__ */ import_react6.default.createElement("p", { className: "pdfs-dialog-text" }, message),
+    path ? /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-conflict-path" }, /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "file", size: 15 }), /* @__PURE__ */ import_react6.default.createElement("span", null, path)) : null,
+    /* @__PURE__ */ import_react6.default.createElement("p", { className: "pdfs-dialog-details" }, "覆盖会替换磁盘上的这个文件，无法在 文献知识库中自动恢复它的旧版本。")
   );
 }
 function FileBrowser({
@@ -9282,17 +9318,17 @@ function FileBrowser({
   onSystemPick
 }) {
   const startPath = initialPath || meta?.cwd || meta?.homedir || "";
-  const [current, setCurrent] = (0, import_react5.useState)(startPath);
-  const [address, setAddress] = (0, import_react5.useState)(startPath);
-  const [data2, setData] = (0, import_react5.useState)(null);
-  const [loading, setLoading] = (0, import_react5.useState)(true);
-  const [error3, setError] = (0, import_react5.useState)("");
-  const [selected, setSelected] = (0, import_react5.useState)(null);
-  const [fileName, setFileName] = (0, import_react5.useState)(initialFileName);
-  const requestRef = (0, import_react5.useRef)(0);
-  const listRef = (0, import_react5.useRef)(null);
-  const addressDirtyRef = (0, import_react5.useRef)(false);
-  const load = (0, import_react5.useCallback)(async (target) => {
+  const [current, setCurrent] = (0, import_react6.useState)(startPath);
+  const [address, setAddress] = (0, import_react6.useState)(startPath);
+  const [data2, setData] = (0, import_react6.useState)(null);
+  const [loading, setLoading] = (0, import_react6.useState)(true);
+  const [error3, setError] = (0, import_react6.useState)("");
+  const [selected, setSelected] = (0, import_react6.useState)(null);
+  const [fileName, setFileName] = (0, import_react6.useState)(initialFileName);
+  const requestRef = (0, import_react6.useRef)(0);
+  const listRef = (0, import_react6.useRef)(null);
+  const addressDirtyRef = (0, import_react6.useRef)(false);
+  const load = (0, import_react6.useCallback)(async (target) => {
     const requestId = ++requestRef.current;
     setLoading(true);
     setError("");
@@ -9313,10 +9349,10 @@ function FileBrowser({
       if (requestId === requestRef.current) setLoading(false);
     }
   }, []);
-  (0, import_react5.useEffect)(() => {
+  (0, import_react6.useEffect)(() => {
     void load(startPath);
   }, []);
-  (0, import_react5.useEffect)(() => () => {
+  (0, import_react6.useEffect)(() => () => {
     requestRef.current += 1;
   }, []);
   const dirs = (data2?.entries || []).filter((entry) => entry.type === "dir");
@@ -9356,7 +9392,7 @@ function FileBrowser({
   const up = data2?.parent;
   const isWindows = meta?.platform === "win32" || meta?.separator === "\\";
   const title2 = mode === "open" ? "打开 PDF" : "另存为 PDF";
-  return /* @__PURE__ */ import_react5.default.createElement(
+  return /* @__PURE__ */ import_react6.default.createElement(
     DialogShell,
     {
       title: title2,
@@ -9364,7 +9400,7 @@ function FileBrowser({
       width: 840,
       className: "pdfs-file-browser",
       onClose,
-      footer: /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-footer" }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-footer-main" }, mode === "saveAs" ? /* @__PURE__ */ import_react5.default.createElement("label", { className: "pdfs-browser-name-field" }, /* @__PURE__ */ import_react5.default.createElement("span", null, "文件名"), /* @__PURE__ */ import_react5.default.createElement(
+      footer: /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-footer" }, /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-footer-main" }, mode === "saveAs" ? /* @__PURE__ */ import_react6.default.createElement("label", { className: "pdfs-browser-name-field" }, /* @__PURE__ */ import_react6.default.createElement("span", null, "文件名"), /* @__PURE__ */ import_react6.default.createElement(
         "input",
         {
           value: fileName,
@@ -9378,9 +9414,9 @@ function FileBrowser({
           spellCheck: false,
           "aria-label": "另存为文件名"
         }
-      )) : /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-selection", title: selected?.path || "" }, selected?.type === "file" ? /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "file", size: 15 }), /* @__PURE__ */ import_react5.default.createElement("span", null, selected.path)) : /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-muted" }, "在列表中选择一个 PDF 文件"))), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-actions" }, mode === "open" ? /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-link-btn", onClick: onSystemPick }, "从浏览器选择文件…") : null, /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onClose }, "取消"), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", disabled: primaryDisabled, onClick: primary }, mode === "open" ? "打开" : "保存")))
+      )) : /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-selection", title: selected?.path || "" }, selected?.type === "file" ? /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, null, /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "file", size: 15 }), /* @__PURE__ */ import_react6.default.createElement("span", null, selected.path)) : /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-muted" }, "在列表中选择一个 PDF 文件"))), /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-actions" }, mode === "open" ? /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-link-btn", onClick: onSystemPick }, "从浏览器选择文件…") : null, /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onClose }, "取消"), /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", disabled: primaryDisabled, onClick: primary }, mode === "open" ? "打开" : "保存")))
     },
-    /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-layout" }, /* @__PURE__ */ import_react5.default.createElement("aside", { className: "pdfs-browser-side", "aria-label": "常用位置" }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-side-title" }, "位置"), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-shortcuts" }, (meta?.shortcuts || []).map((shortcut) => /* @__PURE__ */ import_react5.default.createElement(
+    /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-layout" }, /* @__PURE__ */ import_react6.default.createElement("aside", { className: "pdfs-browser-side", "aria-label": "常用位置" }, /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-side-title" }, "位置"), /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-shortcuts" }, (meta?.shortcuts || []).map((shortcut) => /* @__PURE__ */ import_react6.default.createElement(
       "button",
       {
         type: "button",
@@ -9390,9 +9426,9 @@ function FileBrowser({
         title: shortcut.hint || shortcut.path,
         disabled: loading
       },
-      /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: shortcut.label === "主目录" ? "home" : shortcut.label === "运行目录" ? "monitor" : "folder", size: 15 }),
-      /* @__PURE__ */ import_react5.default.createElement("span", null, shortcut.label)
-    ))), meta?.drives?.length ? /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-side-title pdfs-browser-side-title-gap" }, "磁盘"), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-drives" }, meta.drives.map((drive) => /* @__PURE__ */ import_react5.default.createElement(
+      /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: shortcut.label === "主目录" ? "home" : shortcut.label === "运行目录" ? "monitor" : "folder", size: 15 }),
+      /* @__PURE__ */ import_react6.default.createElement("span", null, shortcut.label)
+    ))), meta?.drives?.length ? /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, null, /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-side-title pdfs-browser-side-title-gap" }, "磁盘"), /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-drives" }, meta.drives.map((drive) => /* @__PURE__ */ import_react6.default.createElement(
       "button",
       {
         type: "button",
@@ -9401,9 +9437,9 @@ function FileBrowser({
         onClick: () => openFolder(drive),
         disabled: loading
       },
-      /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "hardDrive", size: 14 }),
-      /* @__PURE__ */ import_react5.default.createElement("span", null, drive)
-    )))) : null), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-main" }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-nav" }, /* @__PURE__ */ import_react5.default.createElement(
+      /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "hardDrive", size: 14 }),
+      /* @__PURE__ */ import_react6.default.createElement("span", null, drive)
+    )))) : null), /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-main" }, /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-nav" }, /* @__PURE__ */ import_react6.default.createElement(
       "button",
       {
         type: "button",
@@ -9413,8 +9449,8 @@ function FileBrowser({
         "aria-label": "上一级文件夹",
         title: "上一级"
       },
-      /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "chevronLeft", size: 17 })
-    ), /* @__PURE__ */ import_react5.default.createElement(
+      /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "chevronLeft", size: 17 })
+    ), /* @__PURE__ */ import_react6.default.createElement(
       "button",
       {
         type: "button",
@@ -9424,8 +9460,8 @@ function FileBrowser({
         "aria-label": "主目录",
         title: "回到主目录"
       },
-      /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "home", size: 16 })
-    ), /* @__PURE__ */ import_react5.default.createElement(
+      /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "home", size: 16 })
+    ), /* @__PURE__ */ import_react6.default.createElement(
       "form",
       {
         className: "pdfs-browser-address",
@@ -9438,7 +9474,7 @@ function FileBrowser({
           }
         }
       },
-      /* @__PURE__ */ import_react5.default.createElement(
+      /* @__PURE__ */ import_react6.default.createElement(
         "input",
         {
           value: address,
@@ -9451,8 +9487,8 @@ function FileBrowser({
           placeholder: isWindows ? "输入文件夹路径，例如 D:\\资料" : "输入文件夹路径，例如 /home/name/docs"
         }
       ),
-      /* @__PURE__ */ import_react5.default.createElement("button", { type: "submit", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", disabled: loading }, "前往")
-    )), /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-list-head" }, /* @__PURE__ */ import_react5.default.createElement("span", null, data2?.name || "正在读取…"), /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-browser-count" }, loading ? "" : `${dirs.length} 个文件夹 · ${files.length} 个 PDF`)), error3 ? /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-message pdfs-browser-error", role: "alert" }, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "alert", size: 24 }), /* @__PURE__ */ import_react5.default.createElement("strong", null, "无法读取这个位置"), /* @__PURE__ */ import_react5.default.createElement("span", null, error3), /* @__PURE__ */ import_react5.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", onClick: () => void load(current) }, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "refresh", size: 14 }), " 重试")) : /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-list", ref: listRef, "aria-busy": loading }, loading ? /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-message", role: "status" }, /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react5.default.createElement("span", null, "正在读取文件夹…")) : /* @__PURE__ */ import_react5.default.createElement(import_react5.default.Fragment, null, dirs.length > 0 ? /* @__PURE__ */ import_react5.default.createElement("section", { "aria-label": "文件夹" }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-group-title" }, "文件夹"), dirs.map((entry) => /* @__PURE__ */ import_react5.default.createElement(
+      /* @__PURE__ */ import_react6.default.createElement("button", { type: "submit", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", disabled: loading }, "前往")
+    )), /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-list-head" }, /* @__PURE__ */ import_react6.default.createElement("span", null, data2?.name || "正在读取…"), /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-browser-count" }, loading ? "" : `${dirs.length} 个文件夹 · ${files.length} 个 PDF`)), error3 ? /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-message pdfs-browser-error", role: "alert" }, /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "alert", size: 24 }), /* @__PURE__ */ import_react6.default.createElement("strong", null, "无法读取这个位置"), /* @__PURE__ */ import_react6.default.createElement("span", null, error3), /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", onClick: () => void load(current) }, /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "refresh", size: 14 }), " 重试")) : /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-list", ref: listRef, "aria-busy": loading }, loading ? /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-message", role: "status" }, /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react6.default.createElement("span", null, "正在读取文件夹…")) : /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, null, dirs.length > 0 ? /* @__PURE__ */ import_react6.default.createElement("section", { "aria-label": "文件夹" }, /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-group-title" }, "文件夹"), dirs.map((entry) => /* @__PURE__ */ import_react6.default.createElement(
       "button",
       {
         type: "button",
@@ -9462,10 +9498,10 @@ function FileBrowser({
         onDoubleClick: () => doubleClickEntry(entry),
         title: entry.path
       },
-      /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-browser-row-icon pdfs-browser-row-icon-folder" }, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "folder", size: 18 })),
-      /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-browser-row-name" }, entry.name),
-      /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "chevronRight", size: 15, className: "pdfs-browser-row-chevron" })
-    ))) : null, files.length > 0 ? /* @__PURE__ */ import_react5.default.createElement("section", { "aria-label": "PDF 文件" }, /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-group-title" }, "PDF 文件"), files.map((entry) => /* @__PURE__ */ import_react5.default.createElement(
+      /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-browser-row-icon pdfs-browser-row-icon-folder" }, /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "folder", size: 18 })),
+      /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-browser-row-name" }, entry.name),
+      /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "chevronRight", size: 15, className: "pdfs-browser-row-chevron" })
+    ))) : null, files.length > 0 ? /* @__PURE__ */ import_react6.default.createElement("section", { "aria-label": "PDF 文件" }, /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-group-title" }, "PDF 文件"), files.map((entry) => /* @__PURE__ */ import_react6.default.createElement(
       "button",
       {
         type: "button",
@@ -9475,18 +9511,18 @@ function FileBrowser({
         onDoubleClick: () => doubleClickEntry(entry),
         title: entry.path
       },
-      /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-browser-row-icon pdfs-browser-row-icon-file" }, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "file", size: 18 })),
-      /* @__PURE__ */ import_react5.default.createElement("span", { className: "pdfs-browser-row-name" }, entry.name),
-      selected?.path === entry.path ? /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "check", size: 16, className: "pdfs-browser-row-check" }) : null
-    ))) : null, dirs.length === 0 && files.length === 0 ? /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-message" }, /* @__PURE__ */ import_react5.default.createElement(icons_default, { name: "folderOpen", size: 28 }), /* @__PURE__ */ import_react5.default.createElement("strong", null, "这个文件夹是空的"), /* @__PURE__ */ import_react5.default.createElement("span", null, "可以回到上一级，或在地址栏里输入另一个文件夹路径。")) : null, data2?.truncated ? /* @__PURE__ */ import_react5.default.createElement("div", { className: "pdfs-browser-truncated" }, "这里的内容太多，只显示前 1000 项。可直接在地址栏输入目标路径。") : null))))
+      /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-browser-row-icon pdfs-browser-row-icon-file" }, /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "file", size: 18 })),
+      /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-browser-row-name" }, entry.name),
+      selected?.path === entry.path ? /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "check", size: 16, className: "pdfs-browser-row-check" }) : null
+    ))) : null, dirs.length === 0 && files.length === 0 ? /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-message" }, /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "folderOpen", size: 28 }), /* @__PURE__ */ import_react6.default.createElement("strong", null, "这个文件夹是空的"), /* @__PURE__ */ import_react6.default.createElement("span", null, "可以回到上一级，或在地址栏里输入另一个文件夹路径。")) : null, data2?.truncated ? /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-browser-truncated" }, "这里的内容太多，只显示前 1000 项。可直接在地址栏输入目标路径。") : null))))
   );
 }
 
 // src/library-ui.jsx
-var import_react10 = __toESM(require("react"), 1);
+var import_react11 = __toESM(require("react"), 1);
 
 // src/library-detail.jsx
-var import_react6 = __toESM(require("react"), 1);
+var import_react7 = __toESM(require("react"), 1);
 function externalLink(raw, fallbackPrefix = "") {
   const value = String(raw || "").trim();
   if (!value) return "";
@@ -9498,9 +9534,9 @@ function issueLine(document2) {
   return [volumeIssue, document2.pages].filter(Boolean).join("，");
 }
 function ExternalValue({ raw, href, mono = false }) {
-  if (!raw) return /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-kb-detail-empty" }, "—");
-  if (!href) return /* @__PURE__ */ import_react6.default.createElement("span", { className: mono ? "pdfs-kb-detail-mono" : "" }, raw);
-  return /* @__PURE__ */ import_react6.default.createElement("a", { className: mono ? "pdfs-kb-detail-mono" : "", href, target: "_blank", rel: "noreferrer" }, raw);
+  if (!raw) return /* @__PURE__ */ import_react7.default.createElement("span", { className: "pdfs-kb-detail-empty" }, "—");
+  if (!href) return /* @__PURE__ */ import_react7.default.createElement("span", { className: mono ? "pdfs-kb-detail-mono" : "" }, raw);
+  return /* @__PURE__ */ import_react7.default.createElement("a", { className: mono ? "pdfs-kb-detail-mono" : "", href, target: "_blank", rel: "noreferrer" }, raw);
 }
 function DocumentDetailPanel({
   document: document2,
@@ -9527,7 +9563,7 @@ function DocumentDetailPanel({
   const lookupLoading = lookupState?.status === "loading";
   const summaryStatus = summaryState?.status || "idle";
   const kindLabel = isCitation ? "文献详情" : isMarkdown ? "Markdown 笔记" : hasPdf ? "文献详情" : "文件详情";
-  return /* @__PURE__ */ import_react6.default.createElement("aside", { className: "pdfs-kb-detail", "aria-label": "文献详情" }, /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-kb-detail-head" }, /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-kb-detail-kicker" }, kindLabel), /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-kb-detail-close", onClick: onClose, title: "关闭详情页", "aria-label": "关闭详情页" }, "<<<")), /* @__PURE__ */ import_react6.default.createElement("h2", { className: "pdfs-kb-detail-title" }, document2.title || document2.originalName || "未命名文献"), isBibliographic ? /* @__PURE__ */ import_react6.default.createElement("p", { className: "pdfs-kb-detail-authors" }, document2.authors || "作者尚未提供") : null, isBibliographic ? /* @__PURE__ */ import_react6.default.createElement("dl", { className: "pdfs-kb-detail-meta" }, /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement("dt", null, "期刊"), /* @__PURE__ */ import_react6.default.createElement("dd", null, document2.journal || /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-kb-detail-empty" }, "尚未匹配"))), /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement("dt", null, "发表时间"), /* @__PURE__ */ import_react6.default.createElement("dd", null, document2.publicationDate || /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-kb-detail-empty" }, "尚未匹配"))), /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-kb-detail-doi" }, /* @__PURE__ */ import_react6.default.createElement("dt", null, "DOI"), /* @__PURE__ */ import_react6.default.createElement("dd", null, /* @__PURE__ */ import_react6.default.createElement(ExternalValue, { raw: document2.doi, href: doiHref, mono: true }))), /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement("dt", null, "PMID"), /* @__PURE__ */ import_react6.default.createElement("dd", null, /* @__PURE__ */ import_react6.default.createElement(ExternalValue, { raw: document2.pmid, href: pmidHref, mono: true }))), journalIssue ? /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement("dt", null, "卷期页"), /* @__PURE__ */ import_react6.default.createElement("dd", null, journalIssue)) : null, webHref && !document2.doi && !document2.pmid ? /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement("dt", null, "链接"), /* @__PURE__ */ import_react6.default.createElement("dd", null, /* @__PURE__ */ import_react6.default.createElement(ExternalValue, { raw: document2.url, href: webHref }))) : null) : /* @__PURE__ */ import_react6.default.createElement("dl", { className: "pdfs-kb-detail-meta" }, /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement("dt", null, "类型"), /* @__PURE__ */ import_react6.default.createElement("dd", null, document2.mimeType || "知识库文件")), /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement("dt", null, "大小"), /* @__PURE__ */ import_react6.default.createElement("dd", null, Number(document2.sizeBytes || 0).toLocaleString("zh-CN"), " 字节"))), hasPdf ? /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary pdfs-kb-detail-open", onClick: onOpen, disabled: working }, /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "file", size: 15 }), working ? "正在打开…" : "打开 PDF") : /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-kb-detail-no-pdf" }, /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "file", size: 17 }), isMarkdown ? /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement("strong", null, "Markdown 笔记"), /* @__PURE__ */ import_react6.default.createElement("p", null, "正文保存在知识库目录中的 .md 文件里。"), /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary pdfs-kb-detail-open", onClick: onOpen, disabled: working }, /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "file", size: 15 }), working ? "正在打开…" : "打开笔记")) : isCitation ? /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement("strong", null, "仅引用记录"), /* @__PURE__ */ import_react6.default.createElement("p", null, "这条文献是从引用文件导入的，知识库尚未附带真正的 PDF 文件。可从本机选择对应的 PDF 补挂到这条记录；原有标签、分组和文献信息都会保留。"), onAttachPdf ? /* @__PURE__ */ import_react6.default.createElement(
+  return /* @__PURE__ */ import_react7.default.createElement("aside", { className: "pdfs-kb-detail", "aria-label": "文献详情" }, /* @__PURE__ */ import_react7.default.createElement("div", { className: "pdfs-kb-detail-head" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "pdfs-kb-detail-kicker" }, kindLabel), /* @__PURE__ */ import_react7.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-kb-detail-close", onClick: onClose, title: "关闭详情页", "aria-label": "关闭详情页" }, "<<<")), /* @__PURE__ */ import_react7.default.createElement("h2", { className: "pdfs-kb-detail-title" }, document2.title || document2.originalName || "未命名文献"), isBibliographic ? /* @__PURE__ */ import_react7.default.createElement("p", { className: "pdfs-kb-detail-authors" }, document2.authors || "作者尚未提供") : null, isBibliographic ? /* @__PURE__ */ import_react7.default.createElement("dl", { className: "pdfs-kb-detail-meta" }, /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement("dt", null, "期刊"), /* @__PURE__ */ import_react7.default.createElement("dd", null, document2.journal || /* @__PURE__ */ import_react7.default.createElement("span", { className: "pdfs-kb-detail-empty" }, "尚未匹配"))), /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement("dt", null, "发表时间"), /* @__PURE__ */ import_react7.default.createElement("dd", null, document2.publicationDate || /* @__PURE__ */ import_react7.default.createElement("span", { className: "pdfs-kb-detail-empty" }, "尚未匹配"))), /* @__PURE__ */ import_react7.default.createElement("div", { className: "pdfs-kb-detail-doi" }, /* @__PURE__ */ import_react7.default.createElement("dt", null, "DOI"), /* @__PURE__ */ import_react7.default.createElement("dd", null, /* @__PURE__ */ import_react7.default.createElement(ExternalValue, { raw: document2.doi, href: doiHref, mono: true }))), /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement("dt", null, "PMID"), /* @__PURE__ */ import_react7.default.createElement("dd", null, /* @__PURE__ */ import_react7.default.createElement(ExternalValue, { raw: document2.pmid, href: pmidHref, mono: true }))), journalIssue ? /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement("dt", null, "卷期页"), /* @__PURE__ */ import_react7.default.createElement("dd", null, journalIssue)) : null, webHref && !document2.doi && !document2.pmid ? /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement("dt", null, "链接"), /* @__PURE__ */ import_react7.default.createElement("dd", null, /* @__PURE__ */ import_react7.default.createElement(ExternalValue, { raw: document2.url, href: webHref }))) : null) : /* @__PURE__ */ import_react7.default.createElement("dl", { className: "pdfs-kb-detail-meta" }, /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement("dt", null, "类型"), /* @__PURE__ */ import_react7.default.createElement("dd", null, document2.mimeType || "知识库文件")), /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement("dt", null, "大小"), /* @__PURE__ */ import_react7.default.createElement("dd", null, Number(document2.sizeBytes || 0).toLocaleString("zh-CN"), " 字节"))), hasPdf ? /* @__PURE__ */ import_react7.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary pdfs-kb-detail-open", onClick: onOpen, disabled: working }, /* @__PURE__ */ import_react7.default.createElement(icons_default, { name: "file", size: 15 }), working ? "正在打开…" : "打开 PDF") : /* @__PURE__ */ import_react7.default.createElement("div", { className: "pdfs-kb-detail-no-pdf" }, /* @__PURE__ */ import_react7.default.createElement(icons_default, { name: "file", size: 17 }), isMarkdown ? /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement("strong", null, "Markdown 笔记"), /* @__PURE__ */ import_react7.default.createElement("p", null, "正文保存在知识库目录中的 .md 文件里。"), /* @__PURE__ */ import_react7.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary pdfs-kb-detail-open", onClick: onOpen, disabled: working }, /* @__PURE__ */ import_react7.default.createElement(icons_default, { name: "file", size: 15 }), working ? "正在打开…" : "打开笔记")) : isCitation ? /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement("strong", null, "仅引用记录"), /* @__PURE__ */ import_react7.default.createElement("p", null, "这条文献是从引用文件导入的，知识库尚未附带真正的 PDF 文件。可从本机选择对应的 PDF 补挂到这条记录；原有标签、分组和文献信息都会保留。"), onAttachPdf ? /* @__PURE__ */ import_react7.default.createElement(
     "button",
     {
       type: "button",
@@ -9535,9 +9571,9 @@ function DocumentDetailPanel({
       onClick: onAttachPdf,
       disabled: working || attaching
     },
-    /* @__PURE__ */ import_react6.default.createElement(icons_default, { name: "plus", size: 14 }),
+    /* @__PURE__ */ import_react7.default.createElement(icons_default, { name: "plus", size: 14 }),
     attaching ? "正在添加 PDF…" : "添加 PDF"
-  ) : null) : /* @__PURE__ */ import_react6.default.createElement("div", null, /* @__PURE__ */ import_react6.default.createElement("strong", null, "通用文件"), /* @__PURE__ */ import_react6.default.createElement("p", null, "这个文件已保存在知识库中，当前可直接打开的是 PDF 和 Markdown，其他格式暂只保留原件。"))), /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-kb-detail-tags", "aria-label": "文献标签" }, /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-kb-detail-tags-label" }, "标签"), document2.tags?.length ? document2.tags.map((tag3) => /* @__PURE__ */ import_react6.default.createElement("span", { key: tag3, className: "pdfs-kb-card-tag" }, tag3)) : /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-kb-detail-tags-empty" }, "暂无标签")), /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-kb-detail-toolbar" }, /* @__PURE__ */ import_react6.default.createElement(
+  ) : null) : /* @__PURE__ */ import_react7.default.createElement("div", null, /* @__PURE__ */ import_react7.default.createElement("strong", null, "通用文件"), /* @__PURE__ */ import_react7.default.createElement("p", null, "这个文件已保存在知识库中，当前可直接打开的是 PDF 和 Markdown，其他格式暂只保留原件。"))), /* @__PURE__ */ import_react7.default.createElement("div", { className: "pdfs-kb-detail-tags", "aria-label": "文献标签" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "pdfs-kb-detail-tags-label" }, "标签"), document2.tags?.length ? document2.tags.map((tag3) => /* @__PURE__ */ import_react7.default.createElement("span", { key: tag3, className: "pdfs-kb-card-tag" }, tag3)) : /* @__PURE__ */ import_react7.default.createElement("span", { className: "pdfs-kb-detail-tags-empty" }, "暂无标签")), /* @__PURE__ */ import_react7.default.createElement("div", { className: "pdfs-kb-detail-toolbar" }, /* @__PURE__ */ import_react7.default.createElement(
     "button",
     {
       type: "button",
@@ -9546,14 +9582,14 @@ function DocumentDetailPanel({
       disabled: working
     },
     "编辑信息"
-  )), lookupState?.message ? /* @__PURE__ */ import_react6.default.createElement("p", { className: `pdfs-kb-lookup-message is-${lookupState.status || "idle"}`, role: "status" }, lookupState.message) : null, isBibliographic ? /* @__PURE__ */ import_react6.default.createElement("p", { className: "pdfs-kb-detail-lookup-note" }, "文献信息自动从 PDF、引用文件或 PubMed 获取，只补缺项，不会覆盖已有信息。") : null, document2.abstract ? /* @__PURE__ */ import_react6.default.createElement("details", { className: "pdfs-kb-detail-abstract" }, /* @__PURE__ */ import_react6.default.createElement("summary", null, "显示摘要原文"), /* @__PURE__ */ import_react6.default.createElement("p", null, document2.abstract)) : null, isBibliographic ? /* @__PURE__ */ import_react6.default.createElement("section", { className: "pdfs-kb-detail-summary", "aria-label": "文章总结" }, /* @__PURE__ */ import_react6.default.createElement("h3", null, "文章总结"), summaryStatus === "queued" ? /* @__PURE__ */ import_react6.default.createElement("p", { className: "pdfs-kb-detail-summary-muted" }, /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), "排队等待生成文章总结，前面完成后会自动开始…") : null, summaryStatus === "loading" || summaryStatus === "idle" ? /* @__PURE__ */ import_react6.default.createElement("p", { className: "pdfs-kb-detail-summary-muted" }, /* @__PURE__ */ import_react6.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), summaryState?.background ? "正在后台生成文章总结…" : "正在读取文章总结…") : null, summaryStatus === "error" ? /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-kb-detail-summary-error", role: "alert" }, /* @__PURE__ */ import_react6.default.createElement("p", null, summaryState.error), onRetrySummary ? /* @__PURE__ */ import_react6.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", onClick: onRetrySummary }, "重试生成") : null) : null, summaryStatus === "none" ? /* @__PURE__ */ import_react6.default.createElement("p", { className: "pdfs-kb-detail-summary-muted" }, hasPdf ? "导入 PDF 后会在后台自动生成文章总结，请稍后回来查看。" : "这条文献只有引用信息。导入含 PDF 的文献后，会自动生成文章总结。") : null, summaryStatus === "success" ? /* @__PURE__ */ import_react6.default.createElement(import_react6.default.Fragment, null, /* @__PURE__ */ import_react6.default.createElement("div", { className: "pdfs-summary-text pdfs-kb-detail-summary-text" }, paragraphs.map((paragraph, index) => /* @__PURE__ */ import_react6.default.createElement("p", { key: index }, paragraph.map((run, runIndex) => run.kind === "text" ? run.text : /* @__PURE__ */ import_react6.default.createElement("strong", { key: runIndex, className: `pdfs-summary-emphasis pdfs-summary-${run.kind}` }, run.text))))), /* @__PURE__ */ import_react6.default.createElement("p", { className: "pdfs-kb-detail-summary-foot" }, summaryState.model ? `文章总结 · ${summaryState.model}` : "已保存在本地知识库中")) : null) : null);
+  )), lookupState?.message ? /* @__PURE__ */ import_react7.default.createElement("p", { className: `pdfs-kb-lookup-message is-${lookupState.status || "idle"}`, role: "status" }, lookupState.message) : null, isBibliographic ? /* @__PURE__ */ import_react7.default.createElement("p", { className: "pdfs-kb-detail-lookup-note" }, "文献信息自动从 PDF、引用文件或 PubMed 获取，只补缺项，不会覆盖已有信息。") : null, document2.abstract ? /* @__PURE__ */ import_react7.default.createElement("details", { className: "pdfs-kb-detail-abstract" }, /* @__PURE__ */ import_react7.default.createElement("summary", null, "显示摘要原文"), /* @__PURE__ */ import_react7.default.createElement("p", null, document2.abstract)) : null, isBibliographic ? /* @__PURE__ */ import_react7.default.createElement("section", { className: "pdfs-kb-detail-summary", "aria-label": "文章总结" }, /* @__PURE__ */ import_react7.default.createElement("h3", null, "文章总结"), summaryStatus === "queued" ? /* @__PURE__ */ import_react7.default.createElement("p", { className: "pdfs-kb-detail-summary-muted" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), "排队等待生成文章总结，前面完成后会自动开始…") : null, summaryStatus === "loading" || summaryStatus === "idle" ? /* @__PURE__ */ import_react7.default.createElement("p", { className: "pdfs-kb-detail-summary-muted" }, /* @__PURE__ */ import_react7.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), summaryState?.background ? "正在后台生成文章总结…" : "正在读取文章总结…") : null, summaryStatus === "error" ? /* @__PURE__ */ import_react7.default.createElement("div", { className: "pdfs-kb-detail-summary-error", role: "alert" }, /* @__PURE__ */ import_react7.default.createElement("p", null, summaryState.error), onRetrySummary ? /* @__PURE__ */ import_react7.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", onClick: onRetrySummary }, "重试生成") : null) : null, summaryStatus === "none" ? /* @__PURE__ */ import_react7.default.createElement("p", { className: "pdfs-kb-detail-summary-muted" }, hasPdf ? "导入 PDF 后会在后台自动生成文章总结，请稍后回来查看。" : "这条文献只有引用信息。导入含 PDF 的文献后，会自动生成文章总结。") : null, summaryStatus === "success" ? /* @__PURE__ */ import_react7.default.createElement(import_react7.default.Fragment, null, /* @__PURE__ */ import_react7.default.createElement("div", { className: "pdfs-summary-text pdfs-kb-detail-summary-text" }, paragraphs.map((paragraph, index) => /* @__PURE__ */ import_react7.default.createElement("p", { key: index }, paragraph.map((run, runIndex) => run.kind === "text" ? run.text : /* @__PURE__ */ import_react7.default.createElement("strong", { key: runIndex, className: `pdfs-summary-emphasis pdfs-summary-${run.kind}` }, run.text))))), /* @__PURE__ */ import_react7.default.createElement("p", { className: "pdfs-kb-detail-summary-foot" }, summaryState.model ? `文章总结 · ${summaryState.model}` : "已保存在本地知识库中")) : null) : null);
 }
 
 // src/markdown-editor.jsx
-var import_react8 = __toESM(require("react"), 1);
+var import_react9 = __toESM(require("react"), 1);
 
 // src/markdown-preview.jsx
-var import_react7 = __toESM(require("react"), 1);
+var import_react8 = __toESM(require("react"), 1);
 
 // src/markdown.js
 var LIST_LINE = /^(\s*)([-+*]|\d+[.)])\s+(.*)$/;
@@ -9830,7 +9866,7 @@ function parseInline(value) {
 }
 
 // src/markdown-preview.jsx
-var h = import_react7.default.createElement;
+var h = import_react8.default.createElement;
 var WEB_URL = /^(https?:\/\/|mailto:)/i;
 function textWithBreaks(value, key2) {
   const parts = String(value).split("\n");
@@ -9845,7 +9881,7 @@ function textWithBreaks(value, key2) {
 function renderInline(nodes, onOpenLink, onWikilink, prefix2) {
   return nodes.map((node, index) => {
     const key2 = `${prefix2}-i${index}`;
-    if (node.type === "text") return h(import_react7.default.Fragment, { key: key2 }, textWithBreaks(node.text, key2));
+    if (node.type === "text") return h(import_react8.default.Fragment, { key: key2 }, textWithBreaks(node.text, key2));
     if (node.type === "code") return h("code", { key: key2, className: "mdn-inline-code" }, node.text || " ");
     if (node.type === "strong") return h("strong", { key: key2 }, renderInline(node.children, onOpenLink, onWikilink, key2));
     if (node.type === "em") return h("em", { key: key2 }, renderInline(node.children, onOpenLink, onWikilink, key2));
@@ -9988,7 +10024,7 @@ function renderBlocks(blocks, onOpenLink, onWikilink, prefix2) {
   });
 }
 function MarkdownView({ source, onOpenLink, onWikilink }) {
-  const blocks = import_react7.default.useMemo(() => parseMarkdown(source), [source]);
+  const blocks = import_react8.default.useMemo(() => parseMarkdown(source), [source]);
   const openLink = onOpenLink || ((url) => window.open(url, "_blank", "noopener,noreferrer"));
   const openWikilink = onWikilink || (() => {
   });
@@ -10011,25 +10047,25 @@ function errorText(error3, fallback = "操作没有完成，请重试。") {
   return String(error3?.message || error3 || fallback);
 }
 function MarkdownEditor({ library, document: document2, onClose, onBack, onSaved }) {
-  const [content, setContent] = (0, import_react8.useState)("");
-  const [savedContent, setSavedContent] = (0, import_react8.useState)("");
-  const [loading, setLoading] = (0, import_react8.useState)(true);
-  const [saving, setSaving] = (0, import_react8.useState)(false);
-  const [error3, setError] = (0, import_react8.useState)("");
-  const [notice, setNotice] = (0, import_react8.useState)("");
-  const [mode, setMode] = (0, import_react8.useState)("split");
-  const [reloadToken, setReloadToken] = (0, import_react8.useState)(0);
-  const textareaRef = (0, import_react8.useRef)(null);
-  const savingRef = (0, import_react8.useRef)(false);
-  const failedContentRef = (0, import_react8.useRef)(null);
-  const mountedRef = (0, import_react8.useRef)(true);
-  const query = (0, import_react8.useMemo)(() => new URLSearchParams({ id: library.id, documentId: document2.id }), [library.id, document2.id]);
+  const [content, setContent] = (0, import_react9.useState)("");
+  const [savedContent, setSavedContent] = (0, import_react9.useState)("");
+  const [loading, setLoading] = (0, import_react9.useState)(true);
+  const [saving, setSaving] = (0, import_react9.useState)(false);
+  const [error3, setError] = (0, import_react9.useState)("");
+  const [notice, setNotice] = (0, import_react9.useState)("");
+  const [mode, setMode] = (0, import_react9.useState)("split");
+  const [reloadToken, setReloadToken] = (0, import_react9.useState)(0);
+  const textareaRef = (0, import_react9.useRef)(null);
+  const savingRef = (0, import_react9.useRef)(false);
+  const failedContentRef = (0, import_react9.useRef)(null);
+  const mountedRef = (0, import_react9.useRef)(true);
+  const query = (0, import_react9.useMemo)(() => new URLSearchParams({ id: library.id, documentId: document2.id }), [library.id, document2.id]);
   const dirty = content !== savedContent;
   const fileLabel = document2.originalName || document2.title || "未命名.md";
-  (0, import_react8.useEffect)(() => () => {
+  (0, import_react9.useEffect)(() => () => {
     mountedRef.current = false;
   }, []);
-  (0, import_react8.useEffect)(() => {
+  (0, import_react9.useEffect)(() => {
     let active = true;
     mountedRef.current = true;
     setLoading(true);
@@ -10056,7 +10092,7 @@ function MarkdownEditor({ library, document: document2, onClose, onBack, onSaved
       active = false;
     };
   }, [query, reloadToken]);
-  const saveNow = (0, import_react8.useCallback)(async (force = false) => {
+  const saveNow = (0, import_react9.useCallback)(async (force = false) => {
     if (loading || savingRef.current) return false;
     if (!force && !dirty) return true;
     const snapshot = content;
@@ -10089,14 +10125,14 @@ function MarkdownEditor({ library, document: document2, onClose, onBack, onSaved
       if (mountedRef.current) setSaving(false);
     }
   }, [content, dirty, loading, onSaved, query]);
-  (0, import_react8.useEffect)(() => {
+  (0, import_react9.useEffect)(() => {
     if (loading || !dirty || failedContentRef.current === content) return void 0;
     const timer = window.setTimeout(() => {
       void saveNow();
     }, AUTOSAVE_DELAY);
     return () => window.clearTimeout(timer);
   }, [content, dirty, loading, saveNow]);
-  (0, import_react8.useEffect)(() => {
+  (0, import_react9.useEffect)(() => {
     const warn = (event) => {
       if (!dirty) return void 0;
       event.preventDefault();
@@ -10106,7 +10142,7 @@ function MarkdownEditor({ library, document: document2, onClose, onBack, onSaved
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
-  const closeSafely = (0, import_react8.useCallback)(async () => {
+  const closeSafely = (0, import_react9.useCallback)(async () => {
     if (savingRef.current) return;
     if (dirty) {
       const ok = await saveNow(true);
@@ -10138,9 +10174,9 @@ function MarkdownEditor({ library, document: document2, onClose, onBack, onSaved
     }
   };
   if (loading) {
-    return /* @__PURE__ */ import_react8.default.createElement("main", { className: "pdfs-kb pdfs-md-editor", "aria-label": "Markdown 编辑器" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "pdfs-kb-loading" }, /* @__PURE__ */ import_react8.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), "正在读取 Markdown 笔记…"));
+    return /* @__PURE__ */ import_react9.default.createElement("main", { className: "pdfs-kb pdfs-md-editor", "aria-label": "Markdown 编辑器" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-loading" }, /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), "正在读取 Markdown 笔记…"));
   }
-  return /* @__PURE__ */ import_react8.default.createElement("main", { className: "pdfs-kb pdfs-md-editor", "aria-label": "Markdown 编辑器" }, /* @__PURE__ */ import_react8.default.createElement("header", { className: "pdfs-kb-toolbar pdfs-md-toolbar" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "pdfs-brand" }, /* @__PURE__ */ import_react8.default.createElement("span", { className: "pdfs-brand-mark" }, /* @__PURE__ */ import_react8.default.createElement(icons_default, { name: "file", size: 18 })), /* @__PURE__ */ import_react8.default.createElement("span", { className: "pdfs-brand-name" }, "Markdown 笔记")), /* @__PURE__ */ import_react8.default.createElement("div", { className: "pdfs-kb-library-identity" }, /* @__PURE__ */ import_react8.default.createElement("span", { className: "pdfs-kb-kind" }, "知识库文件"), /* @__PURE__ */ import_react8.default.createElement("strong", { title: fileLabel }, fileLabel), /* @__PURE__ */ import_react8.default.createElement("span", { className: "pdfs-md-save-state", role: "status", "aria-live": "polite" }, saving ? "正在保存…" : error3 && dirty ? "保存失败，内容未丢失" : dirty ? "等待自动保存…" : "已保存")), /* @__PURE__ */ import_react8.default.createElement("div", { className: "pdfs-kb-toolbar-actions" }, /* @__PURE__ */ import_react8.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", onClick: () => void saveNow(true), disabled: saving || !dirty }, "保存"), /* @__PURE__ */ import_react8.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary pdfs-btn-small", onClick: () => void closeSafely(), disabled: saving }, "关闭笔记"), onBack ? /* @__PURE__ */ import_react8.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-kb-detail-close pdfs-md-return", onClick: onBack, title: "返回上一级：知识库", "aria-label": "返回上一级：知识库" }, "<<<") : null)), /* @__PURE__ */ import_react8.default.createElement("div", { className: "pdfs-md-modebar" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "pdfs-md-modes", role: "group", "aria-label": "Markdown 视图" }, [["edit", "编辑"], ["split", "分栏"], ["preview", "预览"]].map(([value, label]) => /* @__PURE__ */ import_react8.default.createElement("button", { key: value, type: "button", className: `pdfs-btn pdfs-btn-small${mode === value ? " pdfs-btn-primary" : " pdfs-btn-ghost"}`, onClick: () => setMode(value), "aria-pressed": mode === value }, label))), /* @__PURE__ */ import_react8.default.createElement("span", { className: "pdfs-md-hint" }, "自动保存 · Ctrl+S 立即保存 · Tab 插入两个空格")), error3 ? /* @__PURE__ */ import_react8.default.createElement("div", { className: "pdfs-kb-error", role: "alert" }, /* @__PURE__ */ import_react8.default.createElement("span", null, /* @__PURE__ */ import_react8.default.createElement(icons_default, { name: "alert", size: 15 }), error3), loading ? /* @__PURE__ */ import_react8.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", onClick: () => setReloadToken((value) => value + 1) }, "重新载入") : null) : null, notice ? /* @__PURE__ */ import_react8.default.createElement("div", { className: "pdfs-md-notice", role: "status" }, notice) : null, /* @__PURE__ */ import_react8.default.createElement("div", { className: `pdfs-md-workspace is-${mode}` }, mode !== "preview" ? /* @__PURE__ */ import_react8.default.createElement("section", { className: "pdfs-md-pane pdfs-md-edit-pane", "aria-label": "Markdown 编辑" }, /* @__PURE__ */ import_react8.default.createElement(
+  return /* @__PURE__ */ import_react9.default.createElement("main", { className: "pdfs-kb pdfs-md-editor", "aria-label": "Markdown 编辑器" }, /* @__PURE__ */ import_react9.default.createElement("header", { className: "pdfs-kb-toolbar pdfs-md-toolbar" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-brand" }, /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-brand-mark" }, /* @__PURE__ */ import_react9.default.createElement(StudioIcon, { size: 31 })), /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-brand-name" }, "Markdown 笔记")), /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-library-identity" }, /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-kb-kind" }, "知识库文件"), /* @__PURE__ */ import_react9.default.createElement("strong", { title: fileLabel }, fileLabel), /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-md-save-state", role: "status", "aria-live": "polite" }, saving ? "正在保存…" : error3 && dirty ? "保存失败，内容未丢失" : dirty ? "等待自动保存…" : "已保存")), /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-toolbar-actions" }, /* @__PURE__ */ import_react9.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", onClick: () => void saveNow(true), disabled: saving || !dirty }, "保存"), /* @__PURE__ */ import_react9.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary pdfs-btn-small", onClick: () => void closeSafely(), disabled: saving }, "关闭笔记"), onBack ? /* @__PURE__ */ import_react9.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-kb-detail-close pdfs-md-return", onClick: onBack, title: "返回上一级：知识库", "aria-label": "返回上一级：知识库" }, "<<<") : null)), /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-md-modebar" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-md-modes", role: "group", "aria-label": "Markdown 视图" }, [["edit", "编辑"], ["split", "分栏"], ["preview", "预览"]].map(([value, label]) => /* @__PURE__ */ import_react9.default.createElement("button", { key: value, type: "button", className: `pdfs-btn pdfs-btn-small${mode === value ? " pdfs-btn-primary" : " pdfs-btn-ghost"}`, onClick: () => setMode(value), "aria-pressed": mode === value }, label))), /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-md-hint" }, "自动保存 · Ctrl+S 立即保存 · Tab 插入两个空格")), error3 ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-error", role: "alert" }, /* @__PURE__ */ import_react9.default.createElement("span", null, /* @__PURE__ */ import_react9.default.createElement(icons_default, { name: "alert", size: 15 }), error3), loading ? /* @__PURE__ */ import_react9.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", onClick: () => setReloadToken((value) => value + 1) }, "重新载入") : null) : null, notice ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-md-notice", role: "status" }, notice) : null, /* @__PURE__ */ import_react9.default.createElement("div", { className: `pdfs-md-workspace is-${mode}` }, mode !== "preview" ? /* @__PURE__ */ import_react9.default.createElement("section", { className: "pdfs-md-pane pdfs-md-edit-pane", "aria-label": "Markdown 编辑" }, /* @__PURE__ */ import_react9.default.createElement(
     "textarea",
     {
       ref: textareaRef,
@@ -10152,11 +10188,11 @@ function MarkdownEditor({ library, document: document2, onClose, onBack, onSaved
       "aria-label": "Markdown 笔记内容",
       placeholder: "在这里写 Markdown 笔记…"
     }
-  )) : null, mode !== "edit" ? /* @__PURE__ */ import_react8.default.createElement("section", { className: "pdfs-md-pane pdfs-md-preview-pane", "aria-label": "Markdown 预览" }, content.trim() ? /* @__PURE__ */ import_react8.default.createElement(MarkdownView, { source: content }) : /* @__PURE__ */ import_react8.default.createElement("p", { className: "pdfs-md-preview-empty" }, "还没有内容。切回编辑后输入 Markdown，这里会实时显示预览。")) : null));
+  )) : null, mode !== "edit" ? /* @__PURE__ */ import_react9.default.createElement("section", { className: "pdfs-md-pane pdfs-md-preview-pane", "aria-label": "Markdown 预览" }, content.trim() ? /* @__PURE__ */ import_react9.default.createElement(MarkdownView, { source: content }) : /* @__PURE__ */ import_react9.default.createElement("p", { className: "pdfs-md-preview-empty" }, "还没有内容。切回编辑后输入 Markdown，这里会实时显示预览。")) : null));
 }
 
 // src/group-agent-dock.jsx
-var import_react9 = __toESM(require("react"), 1);
+var import_react10 = __toESM(require("react"), 1);
 
 // src/document-text.js
 var pageTextCache = /* @__PURE__ */ new WeakMap();
@@ -10175,12 +10211,12 @@ function getPageTextContent(pdfDocument, pageNumber) {
   const pages = cacheFor(pdfDocument);
   const known = pages.get(pageNumber);
   if (known) return known;
-  const pending = Promise.resolve(pdfDocument.getPage(pageNumber)).then((page) => page.getTextContent());
-  pages.set(pageNumber, pending);
-  pending.catch(() => {
-    if (pages.get(pageNumber) === pending) pages.delete(pageNumber);
+  const pending2 = Promise.resolve(pdfDocument.getPage(pageNumber)).then((page) => page.getTextContent());
+  pages.set(pageNumber, pending2);
+  pending2.catch(() => {
+    if (pages.get(pageNumber) === pending2) pages.delete(pageNumber);
   });
-  return pending;
+  return pending2;
 }
 function primeDocumentText(pdfDocument) {
   if (!pdfDocument || !Number.isInteger(pdfDocument.numPages)) return;
@@ -10692,32 +10728,32 @@ function GroupAgentDock({
   onOpenSource,
   onNewConversation
 }) {
-  const [sync, setSync] = (0, import_react9.useState)({ status: "loading", error: "", total: 0 });
-  const [attempt, setAttempt] = (0, import_react9.useState)(0);
-  const readyRef = (0, import_react9.useRef)(false);
-  const [rag, setRag] = (0, import_react9.useState)(null);
-  const [ragError, setRagError] = (0, import_react9.useState)("");
-  const [ragNonce, setRagNonce] = (0, import_react9.useState)(0);
-  const [evidence, setEvidence] = (0, import_react9.useState)(null);
-  const [searchMode, setSearchMode] = (0, import_react9.useState)(() => readSearchMode(libraryId, groupId));
-  const ragBusyRef = (0, import_react9.useRef)(false);
-  const autoIndexAttemptsRef = (0, import_react9.useRef)(/* @__PURE__ */ new Set());
-  const appliedSearchModeRef = (0, import_react9.useRef)(null);
-  const asideRef = (0, import_react9.useRef)(null);
-  const evidenceRef = (0, import_react9.useRef)(null);
-  const onOpenSourceRef = (0, import_react9.useRef)(onOpenSource);
-  const citationLinkerRef = (0, import_react9.useRef)(null);
+  const [sync, setSync] = (0, import_react10.useState)({ status: "loading", error: "", total: 0 });
+  const [attempt, setAttempt] = (0, import_react10.useState)(0);
+  const readyRef = (0, import_react10.useRef)(false);
+  const [rag, setRag] = (0, import_react10.useState)(null);
+  const [ragError, setRagError] = (0, import_react10.useState)("");
+  const [ragNonce, setRagNonce] = (0, import_react10.useState)(0);
+  const [evidence, setEvidence] = (0, import_react10.useState)(null);
+  const [searchMode, setSearchMode] = (0, import_react10.useState)(() => readSearchMode(libraryId, groupId));
+  const ragBusyRef = (0, import_react10.useRef)(false);
+  const autoIndexAttemptsRef = (0, import_react10.useRef)(/* @__PURE__ */ new Set());
+  const appliedSearchModeRef = (0, import_react10.useRef)(null);
+  const asideRef = (0, import_react10.useRef)(null);
+  const evidenceRef = (0, import_react10.useRef)(null);
+  const onOpenSourceRef = (0, import_react10.useRef)(onOpenSource);
+  const citationLinkerRef = (0, import_react10.useRef)(null);
   evidenceRef.current = evidence;
   onOpenSourceRef.current = onOpenSource;
-  (0, import_react9.useEffect)(() => {
+  (0, import_react10.useEffect)(() => {
     setSearchMode(readSearchMode(libraryId, groupId));
   }, [groupId, libraryId]);
-  const changeSearchMode = (0, import_react9.useCallback)((mode) => {
+  const changeSearchMode = (0, import_react10.useCallback)((mode) => {
     const next = normalizeGroupSearchMode(mode);
     setSearchMode(next);
     saveSearchMode(libraryId, groupId, next);
   }, [groupId, libraryId]);
-  const startRagIndex = (0, import_react9.useCallback)(async () => {
+  const startRagIndex = (0, import_react10.useCallback)(async () => {
     if (ragBusyRef.current || !libraryId) return;
     ragBusyRef.current = true;
     setRagError("");
@@ -10734,7 +10770,7 @@ function GroupAgentDock({
       ragBusyRef.current = false;
     }
   }, [groupId, libraryId]);
-  (0, import_react9.useEffect)(() => {
+  (0, import_react10.useEffect)(() => {
     if (!sessionId || !libraryId) {
       setSync({ status: "error", error: "还没有可用的分组或知识库会话。", total: 0 });
       return void 0;
@@ -10778,13 +10814,13 @@ function GroupAgentDock({
       controller.abort();
     };
   }, [attempt, groupId, libraryId, revision, searchMode, sessionId]);
-  (0, import_react9.useEffect)(() => {
+  (0, import_react10.useEffect)(() => {
     if (!sessionId) return void 0;
     return () => {
       void detachAgentDocumentContext(sessionId);
     };
   }, [sessionId]);
-  (0, import_react9.useEffect)(() => {
+  (0, import_react10.useEffect)(() => {
     if (!libraryId) return void 0;
     let active = true;
     let timer = 0;
@@ -10812,7 +10848,7 @@ function GroupAgentDock({
       window.clearTimeout(timer);
     };
   }, [groupId, libraryId, ragNonce, revision]);
-  (0, import_react9.useEffect)(() => {
+  (0, import_react10.useEffect)(() => {
     if (!rag || !libraryId) return;
     const total2 = Number(rag.total) || 0;
     if (total2 <= 0 || rag.job?.status === "running") return;
@@ -10841,7 +10877,7 @@ function GroupAgentDock({
     autoIndexAttemptsRef.current.add(signature);
     void startRagIndex();
   }, [groupId, libraryId, rag, startRagIndex]);
-  (0, import_react9.useEffect)(() => {
+  (0, import_react10.useEffect)(() => {
     if (!sessionId || !libraryId) return void 0;
     let active = true;
     let timer = 0;
@@ -10866,7 +10902,7 @@ function GroupAgentDock({
       window.clearTimeout(timer);
     };
   }, [groupId, libraryId, sessionId]);
-  (0, import_react9.useEffect)(() => {
+  (0, import_react10.useEffect)(() => {
     const linker = createRagCitationLinker(asideRef.current, {
       sessionId,
       getEvidence: () => evidenceRef.current,
@@ -10878,7 +10914,7 @@ function GroupAgentDock({
       if (citationLinkerRef.current === linker) citationLinkerRef.current = null;
     };
   }, [sessionId]);
-  (0, import_react9.useEffect)(() => {
+  (0, import_react10.useEffect)(() => {
     citationLinkerRef.current?.refresh();
   }, [evidence]);
   const total = sync.status === "ready" && Number.isFinite(sync.total) ? sync.total : documentCount;
@@ -10889,7 +10925,7 @@ function GroupAgentDock({
   const modeDescription = SEARCH_MODES.find((item) => item.value === searchMode)?.hint || "";
   const discovery = evidence?.discovery || null;
   const discoveryMethods = Array.isArray(discovery?.methods) ? discovery.methods : [];
-  return /* @__PURE__ */ import_react9.default.createElement("aside", { ref: asideRef, className: "pdfs-kb-detail pdfs-kb-group-chat", "aria-label": "分组 AI 对话" }, rag && rag.total > 0 ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag", role: "status", "aria-live": "polite" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-row" }, /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-kb-rag-label" }, "原文索引"), /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-kb-rag-copy" }, ragPercent, "%")), /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-progress", "aria-hidden": "true" }, /* @__PURE__ */ import_react9.default.createElement("span", { style: { width: `${ragPercent}%` } }))) : null, /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-search-mode" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-search-mode-title" }, "检索方式"), /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-search-mode-buttons", role: "group", "aria-label": "检索方式" }, SEARCH_MODES.map((mode) => /* @__PURE__ */ import_react9.default.createElement(
+  return /* @__PURE__ */ import_react10.default.createElement("aside", { ref: asideRef, className: "pdfs-kb-detail pdfs-kb-group-chat", "aria-label": "分组 AI 对话" }, rag && rag.total > 0 ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag", role: "status", "aria-live": "polite" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-row" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-rag-label" }, "原文索引"), /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-rag-copy" }, ragPercent, "%")), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-progress", "aria-hidden": "true" }, /* @__PURE__ */ import_react10.default.createElement("span", { style: { width: `${ragPercent}%` } }))) : null, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-search-mode" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-search-mode-title" }, "检索方式"), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-search-mode-buttons", role: "group", "aria-label": "检索方式" }, SEARCH_MODES.map((mode) => /* @__PURE__ */ import_react10.default.createElement(
     "button",
     {
       key: mode.value,
@@ -10900,7 +10936,7 @@ function GroupAgentDock({
       onClick: () => changeSearchMode(mode.value)
     },
     mode.label
-  ))), /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-search-mode-hint" }, modeDescription)), ragError ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-note is-error", role: "alert" }, ragError) : null, discovery ? /* @__PURE__ */ import_react9.default.createElement("details", { className: "pdfs-kb-rag-evidence pdfs-kb-rag-discovery" }, /* @__PURE__ */ import_react9.default.createElement("summary", null, "方法发现 · ", discoveryMethods.length, " 个候选方法族 · 扫描 ", discovery.candidateCount, " 个片段"), discovery.warning ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-note is-warning" }, discovery.warning) : null, discoveryMethods.length ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-discovery-list" }, discoveryMethods.map((method2, index) => /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-discovery-item", key: `${method2.label}-${index}` }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-discovery-name" }, index + 1, ". ", method2.label), method2.action ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-discovery-detail" }, "操作：", method2.action) : null, method2.context ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-discovery-detail" }, "条件：", method2.context) : null, method2.result ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-discovery-detail" }, "原文结果：", method2.result) : null, method2.evidence?.length ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-discovery-sources" }, "证据：", method2.evidence.map((id) => `[${id}]`).join(" ")) : null))) : /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-note" }, discovery.extraction === "no-hits" ? "本轮没有找到可用的原文片段。" : "本轮没有整理出有来源支撑的方法族；仍可查看下面的原文证据。")) : null, evidence ? evidence.sources?.length ? /* @__PURE__ */ import_react9.default.createElement("details", { className: "pdfs-kb-rag-evidence" }, /* @__PURE__ */ import_react9.default.createElement("summary", null, "本轮检索来源 · ", evidence.sources.length, " 个原文片段"), /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-evidence-list" }, evidence.sources.map((source) => /* @__PURE__ */ import_react9.default.createElement(
+  ))), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-search-mode-hint" }, modeDescription)), ragError ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-note is-error", role: "alert" }, ragError) : null, discovery ? /* @__PURE__ */ import_react10.default.createElement("details", { className: "pdfs-kb-rag-evidence pdfs-kb-rag-discovery" }, /* @__PURE__ */ import_react10.default.createElement("summary", null, "方法发现 · ", discoveryMethods.length, " 个候选方法族 · 扫描 ", discovery.candidateCount, " 个片段"), discovery.warning ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-note is-warning" }, discovery.warning) : null, discoveryMethods.length ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-discovery-list" }, discoveryMethods.map((method2, index) => /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-discovery-item", key: `${method2.label}-${index}` }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-discovery-name" }, index + 1, ". ", method2.label), method2.action ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-discovery-detail" }, "操作：", method2.action) : null, method2.context ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-discovery-detail" }, "条件：", method2.context) : null, method2.result ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-discovery-detail" }, "原文结果：", method2.result) : null, method2.evidence?.length ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-discovery-sources" }, "证据：", method2.evidence.map((id) => `[${id}]`).join(" ")) : null))) : /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-note" }, discovery.extraction === "no-hits" ? "本轮没有找到可用的原文片段。" : "本轮没有整理出有来源支撑的方法族；仍可查看下面的原文证据。")) : null, evidence ? evidence.sources?.length ? /* @__PURE__ */ import_react10.default.createElement("details", { className: "pdfs-kb-rag-evidence" }, /* @__PURE__ */ import_react10.default.createElement("summary", null, "本轮检索来源 · ", evidence.sources.length, " 个原文片段"), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-evidence-list" }, evidence.sources.map((source) => /* @__PURE__ */ import_react10.default.createElement(
     "button",
     {
       key: source.chunkId || source.id,
@@ -10910,9 +10946,9 @@ function GroupAgentDock({
       title: "打开 PDF 并定位到引用页",
       onClick: () => onOpenSource?.(source)
     },
-    /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-kb-rag-evidence-badge" }, "[", source.id, "]"),
-    /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-kb-rag-evidence-main" }, /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-kb-rag-evidence-title" }, source.title || "未命名文献"), /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-kb-rag-evidence-location" }, source.page || "摘要/题录", source.section ? ` · ${source.section}` : ""))
-  )))) : /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-rag-note" }, evidence.reason === "index-not-ready" ? "本轮没有引用来源：这个分组还没有可用的原文索引。" : "本轮没有检索到可引用的原文片段。") : null, sync.status === "ready" ? /* @__PURE__ */ import_react9.default.createElement(import_react9.default.Fragment, null, sync.error ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-group-chat-warning", role: "status" }, "分组资料暂未刷新，对话仍使用上一次快照：", sync.error) : null, /* @__PURE__ */ import_react9.default.createElement(
+    /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-rag-evidence-badge" }, "[", source.id, "]"),
+    /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-rag-evidence-main" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-rag-evidence-title" }, source.title || "未命名文献"), /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-rag-evidence-location" }, source.page || "摘要/题录", source.section ? ` · ${source.section}` : ""))
+  )))) : /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-rag-note" }, evidence.reason === "index-not-ready" ? "本轮没有引用来源：这个分组还没有可用的原文索引。" : "本轮没有检索到可引用的原文片段。") : null, sync.status === "ready" ? /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, sync.error ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-group-chat-warning", role: "status" }, "分组资料暂未刷新，对话仍使用上一次快照：", sync.error) : null, /* @__PURE__ */ import_react10.default.createElement(
     AgentDock,
     {
       host,
@@ -10925,7 +10961,7 @@ function GroupAgentDock({
       ariaLabel: "分组 AI 对话",
       loadingText: "正在连接当前分组的对话…",
       sessionTitlePrefix: "知识库",
-      headerAction: onNewConversation ? /* @__PURE__ */ import_react9.default.createElement(
+      headerAction: onNewConversation ? /* @__PURE__ */ import_react10.default.createElement(
         "button",
         {
           type: "button",
@@ -10936,7 +10972,7 @@ function GroupAgentDock({
         "新对话"
       ) : null
     }
-  )) : null, sync.status === "loading" ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-group-chat-state", role: "status" }, /* @__PURE__ */ import_react9.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react9.default.createElement("strong", null, "正在准备当前分组的对话资料…"), /* @__PURE__ */ import_react9.default.createElement("span", null, "正在连接当前分组；每轮提问会按需检索原文，只把相关的少量片段交给模型。")) : null, sync.status === "error" ? /* @__PURE__ */ import_react9.default.createElement("div", { className: "pdfs-kb-group-chat-state is-error", role: "alert" }, /* @__PURE__ */ import_react9.default.createElement("strong", null, "无法准备当前分组的对话"), /* @__PURE__ */ import_react9.default.createElement("span", null, sync.error), /* @__PURE__ */ import_react9.default.createElement(
+  )) : null, sync.status === "loading" ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-group-chat-state", role: "status" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react10.default.createElement("strong", null, "正在准备当前分组的对话资料…"), /* @__PURE__ */ import_react10.default.createElement("span", null, "正在连接当前分组；每轮提问会按需检索原文，只把相关的少量片段交给模型。")) : null, sync.status === "error" ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-group-chat-state is-error", role: "alert" }, /* @__PURE__ */ import_react10.default.createElement("strong", null, "无法准备当前分组的对话"), /* @__PURE__ */ import_react10.default.createElement("span", null, sync.error), /* @__PURE__ */ import_react10.default.createElement(
     "button",
     {
       type: "button",
@@ -10996,14 +11032,14 @@ function formatDate(value) {
 }
 function LibraryFolderDialog({ mode, meta, onClose, onOpen, onCreate }) {
   const initialPath = meta?.homedir || meta?.cwd || "";
-  const [target, setTarget] = (0, import_react10.useState)(initialPath);
-  const [data2, setData] = (0, import_react10.useState)(null);
-  const [loading, setLoading] = (0, import_react10.useState)(false);
-  const [error3, setError] = (0, import_react10.useState)("");
-  const [name6, setName] = (0, import_react10.useState)("");
-  const [submitting, setSubmitting] = (0, import_react10.useState)(false);
-  const requestSeq = (0, import_react10.useRef)(0);
-  const browse = (0, import_react10.useCallback)(async (candidate) => {
+  const [target, setTarget] = (0, import_react11.useState)(initialPath);
+  const [data2, setData] = (0, import_react11.useState)(null);
+  const [loading, setLoading] = (0, import_react11.useState)(false);
+  const [error3, setError] = (0, import_react11.useState)("");
+  const [name6, setName] = (0, import_react11.useState)("");
+  const [submitting, setSubmitting] = (0, import_react11.useState)(false);
+  const requestSeq = (0, import_react11.useRef)(0);
+  const browse = (0, import_react11.useCallback)(async (candidate) => {
     const seq = requestSeq.current + 1;
     requestSeq.current = seq;
     setLoading(true);
@@ -11020,17 +11056,17 @@ function LibraryFolderDialog({ mode, meta, onClose, onOpen, onCreate }) {
       if (requestSeq.current === seq) setLoading(false);
     }
   }, []);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     void browse(initialPath);
     return () => {
       requestSeq.current += 1;
     };
   }, [browse, initialPath]);
-  const directories = (0, import_react10.useMemo)(
+  const directories = (0, import_react11.useMemo)(
     () => (data2?.entries || []).filter((entry) => entry.type === "dir"),
     [data2]
   );
-  const submit = (0, import_react10.useCallback)(async () => {
+  const submit = (0, import_react11.useCallback)(async () => {
     if (submitting) return;
     if (mode === "open") {
       if (!data2?.path) return;
@@ -11067,7 +11103,7 @@ function LibraryFolderDialog({ mode, meta, onClose, onOpen, onCreate }) {
       setSubmitting(false);
     }
   }, [data2, mode, name6, onClose, onCreate, onOpen, submitting]);
-  const shortcutButtons = (meta?.shortcuts || []).map((shortcut) => /* @__PURE__ */ import_react10.default.createElement(
+  const shortcutButtons = (meta?.shortcuts || []).map((shortcut) => /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
       key: `shortcut-${shortcut.path}`,
@@ -11079,7 +11115,7 @@ function LibraryFolderDialog({ mode, meta, onClose, onOpen, onCreate }) {
     },
     shortcut.label
   ));
-  const footer = /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-dialog-actions" }, /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onClose, disabled: submitting }, "取消"), /* @__PURE__ */ import_react10.default.createElement(
+  const footer = /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-dialog-actions" }, /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onClose, disabled: submitting }, "取消"), /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
       type: "button",
@@ -11089,7 +11125,7 @@ function LibraryFolderDialog({ mode, meta, onClose, onOpen, onCreate }) {
     },
     submitting ? "处理中…" : mode === "open" ? "打开这个知识库" : "在这里新建"
   ));
-  return /* @__PURE__ */ import_react10.default.createElement(
+  return /* @__PURE__ */ import_react11.default.createElement(
     DialogShell,
     {
       title: mode === "open" ? "打开已有知识库" : "新建本地知识库",
@@ -11101,7 +11137,7 @@ function LibraryFolderDialog({ mode, meta, onClose, onOpen, onCreate }) {
       className: "pdfs-kb-folder-dialog",
       width: 640
     },
-    /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-dialog" }, /* @__PURE__ */ import_react10.default.createElement("p", { className: "pdfs-kb-dialog-lede" }, mode === "open" ? "选择一个包含 library.sqlite 的知识库文件夹。打开不会改动其中的 PDF 或摘要。" : "先选一个父文件夹，再给知识库起名。以后可以在同一个位置重新打开它。"), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-path-row" }, /* @__PURE__ */ import_react10.default.createElement(
+    /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-dialog" }, /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-kb-dialog-lede" }, mode === "open" ? "选择一个包含 library.sqlite 的知识库文件夹。打开不会改动其中的 PDF 或摘要。" : "先选一个父文件夹，再给知识库起名。以后可以在同一个位置重新打开它。"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-path-row" }, /* @__PURE__ */ import_react11.default.createElement(
       "button",
       {
         type: "button",
@@ -11110,9 +11146,9 @@ function LibraryFolderDialog({ mode, meta, onClose, onOpen, onCreate }) {
         onClick: () => data2?.parent && void browse(data2.parent),
         title: "上一级"
       },
-      /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "arrowUp", size: 13 }),
+      /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "arrowUp", size: 13 }),
       "上一级"
-    ), /* @__PURE__ */ import_react10.default.createElement(
+    ), /* @__PURE__ */ import_react11.default.createElement(
       "input",
       {
         className: "pdfs-text-input pdfs-kb-path-input",
@@ -11127,7 +11163,7 @@ function LibraryFolderDialog({ mode, meta, onClose, onOpen, onCreate }) {
         "aria-label": "文件夹路径",
         spellCheck: false
       }
-    ), /* @__PURE__ */ import_react10.default.createElement(
+    ), /* @__PURE__ */ import_react11.default.createElement(
       "button",
       {
         type: "button",
@@ -11136,7 +11172,7 @@ function LibraryFolderDialog({ mode, meta, onClose, onOpen, onCreate }) {
         onClick: () => void browse(target)
       },
       "前往"
-    )), shortcutButtons.length > 0 || (meta?.drives || []).length > 0 ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-shortcuts", "aria-label": "常用位置" }, shortcutButtons, (meta?.drives || []).map((drive) => /* @__PURE__ */ import_react10.default.createElement(
+    )), shortcutButtons.length > 0 || (meta?.drives || []).length > 0 ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-shortcuts", "aria-label": "常用位置" }, shortcutButtons, (meta?.drives || []).map((drive) => /* @__PURE__ */ import_react11.default.createElement(
       "button",
       {
         key: `drive-${drive}`,
@@ -11146,7 +11182,7 @@ function LibraryFolderDialog({ mode, meta, onClose, onOpen, onCreate }) {
         disabled: loading || submitting
       },
       drive
-    ))) : null, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-dir-list", "aria-label": "子文件夹" }, loading ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-dir-empty" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), "正在读取文件夹…") : directories.length > 0 ? directories.map((entry) => /* @__PURE__ */ import_react10.default.createElement(
+    ))) : null, /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-dir-list", "aria-label": "子文件夹" }, loading ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-dir-empty" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), "正在读取文件夹…") : directories.length > 0 ? directories.map((entry) => /* @__PURE__ */ import_react11.default.createElement(
       "button",
       {
         key: entry.path,
@@ -11155,10 +11191,10 @@ function LibraryFolderDialog({ mode, meta, onClose, onOpen, onCreate }) {
         onClick: () => void browse(entry.path),
         disabled: submitting
       },
-      /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "folder", size: 15 }),
-      /* @__PURE__ */ import_react10.default.createElement("span", null, entry.name),
-      /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "chevronRight", size: 13 })
-    )) : /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-dir-empty" }, "这个文件夹里没有子文件夹。")), data2 ? /* @__PURE__ */ import_react10.default.createElement("div", { className: `pdfs-kb-path-status${data2.hasLibrary ? " is-library" : ""}` }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: data2.hasLibrary ? "check" : "info", size: 14 }), data2.hasLibrary ? "这个文件夹包含知识库，可以直接打开。" : mode === "open" ? "这个文件夹不是知识库（未找到 library.sqlite）。" : "知识库将建在当前文件夹下。") : null, mode === "create" ? /* @__PURE__ */ import_react10.default.createElement("label", { className: "pdfs-field pdfs-kb-name-field" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-field-label" }, "知识库名称"), /* @__PURE__ */ import_react10.default.createElement(
+      /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "folder", size: 15 }),
+      /* @__PURE__ */ import_react11.default.createElement("span", null, entry.name),
+      /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "chevronRight", size: 13 })
+    )) : /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-dir-empty" }, "这个文件夹里没有子文件夹。")), data2 ? /* @__PURE__ */ import_react11.default.createElement("div", { className: `pdfs-kb-path-status${data2.hasLibrary ? " is-library" : ""}` }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: data2.hasLibrary ? "check" : "info", size: 14 }), data2.hasLibrary ? "这个文件夹包含知识库，可以直接打开。" : mode === "open" ? "这个文件夹不是知识库（未找到 library.sqlite）。" : "知识库将建在当前文件夹下。") : null, mode === "create" ? /* @__PURE__ */ import_react11.default.createElement("label", { className: "pdfs-field pdfs-kb-name-field" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-field-label" }, "知识库名称"), /* @__PURE__ */ import_react11.default.createElement(
       "input",
       {
         className: "pdfs-text-input",
@@ -11175,7 +11211,7 @@ function LibraryFolderDialog({ mode, meta, onClose, onOpen, onCreate }) {
         autoFocus: true,
         disabled: submitting
       }
-    )) : null, error3 ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-inline-error", role: "alert" }, error3) : null)
+    )) : null, error3 ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-inline-error", role: "alert" }, error3) : null)
   );
 }
 function LibraryLauncher({
@@ -11186,11 +11222,11 @@ function LibraryLauncher({
   onCreateLibrary,
   onPickLocal
 }) {
-  const [dialog, setDialog] = (0, import_react10.useState)(null);
-  const [nativeBusy, setNativeBusy] = (0, import_react10.useState)("");
-  const [nativeError, setNativeError] = (0, import_react10.useState)("");
+  const [dialog, setDialog] = (0, import_react11.useState)(null);
+  const [nativeBusy, setNativeBusy] = (0, import_react11.useState)("");
+  const [nativeError, setNativeError] = (0, import_react11.useState)("");
   const hasNativePicker = typeof window !== "undefined" && typeof window.__DSH_DIRECTORY_PICKER__?.pick === "function";
-  const chooseDirectory = (0, import_react10.useCallback)(async (mode) => {
+  const chooseDirectory = (0, import_react11.useCallback)(async (mode) => {
     if (nativeBusy) return;
     setNativeError("");
     setNativeBusy(mode);
@@ -11216,7 +11252,7 @@ function LibraryLauncher({
       setDialog(mode);
     }
   };
-  return /* @__PURE__ */ import_react10.default.createElement("section", { className: "pdfs-welcome pdfs-kb-home" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-home-inner" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-home-copy" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-eyebrow" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-eyebrow-dot" }), "文献知识库"), /* @__PURE__ */ import_react10.default.createElement("h1", null, "把文献收进", /* @__PURE__ */ import_react10.default.createElement("br", null), /* @__PURE__ */ import_react10.default.createElement("em", null, "你的知识库。")), /* @__PURE__ */ import_react10.default.createElement("p", { className: "pdfs-welcome-lede" }, "固定每次阅读的概述，按标题、作者、摘要与标签检索。 知识库、PDF 和阅读轨迹都保存在本机。"), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-welcome-actions" }, /* @__PURE__ */ import_react10.default.createElement(
+  return /* @__PURE__ */ import_react11.default.createElement("section", { className: "pdfs-welcome pdfs-kb-home" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-home-inner" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-home-copy" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-eyebrow" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-eyebrow-dot" }), "文献知识库"), /* @__PURE__ */ import_react11.default.createElement("h1", null, "把文献收进", /* @__PURE__ */ import_react11.default.createElement("br", null), /* @__PURE__ */ import_react11.default.createElement("em", null, "你的知识库。")), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-welcome-lede" }, "固定每次阅读的概述，按标题、作者、摘要与标签检索。 知识库、PDF 和阅读轨迹都保存在本机。"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-welcome-actions" }, /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
       type: "button",
@@ -11224,9 +11260,9 @@ function LibraryLauncher({
       onClick: () => openDialog("create"),
       disabled: Boolean(nativeBusy)
     },
-    /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "plus", size: 16 }),
+    /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "plus", size: 16 }),
     nativeBusy === "create" ? "正在打开文件夹…" : "新建知识库"
-  ), /* @__PURE__ */ import_react10.default.createElement(
+  ), /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
       type: "button",
@@ -11234,9 +11270,9 @@ function LibraryLauncher({
       onClick: () => openDialog("open"),
       disabled: Boolean(nativeBusy)
     },
-    /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "folderOpen", size: 16 }),
+    /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "folderOpen", size: 16 }),
     nativeBusy === "open" ? "正在打开文件夹…" : "打开知识库"
-  ), /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-large", onClick: onPickLocal, disabled: Boolean(nativeBusy) }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "file", size: 16 }), "直接打开 PDF")), /* @__PURE__ */ import_react10.default.createElement("p", { className: "pdfs-welcome-drop-hint" }, "直接打开会创建临时知识库，用于本次阅读；关闭页面后自动删除。"), error3 ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-welcome-error", role: "alert" }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "alert", size: 15 }), /* @__PURE__ */ import_react10.default.createElement("span", null, error3), /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "pdfs-icon-btn", onClick: onDismissError, "aria-label": "关闭提示" }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "x", size: 14 }))) : null, nativeError ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-welcome-error", role: "alert" }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "alert", size: 15 }), /* @__PURE__ */ import_react10.default.createElement("span", null, nativeError), /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "pdfs-icon-btn", onClick: () => setNativeError(""), "aria-label": "关闭提示" }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "x", size: 14 }))) : null, hasNativePicker ? /* @__PURE__ */ import_react10.default.createElement("p", { className: "pdfs-welcome-drop-hint" }, "新建时会打开 Windows 文件夹窗口；请先新建并命名一个文件夹，再选中它作为知识库。") : null), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-home-art", "aria-hidden": "true" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-art-card pdfs-kb-art-card-back" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-art-kicker" }, "LOCAL · SQLITE"), /* @__PURE__ */ import_react10.default.createElement("strong", null, "不只是一个 PDF 阅读器"), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-art-bar" }), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-art-bar is-short" })), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-art-card pdfs-kb-art-card-front" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-art-kicker" }, "文献库"), /* @__PURE__ */ import_react10.default.createElement("strong", null, "每一篇，都有归档的概述。"), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-art-row" }, /* @__PURE__ */ import_react10.default.createElement("span", null, "标题 · 作者"), /* @__PURE__ */ import_react10.default.createElement("i", null, "可检索")), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-art-row" }, /* @__PURE__ */ import_react10.default.createElement("span", null, "文章总结"), /* @__PURE__ */ import_react10.default.createElement("i", null, "不重复生成")), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-art-row" }, /* @__PURE__ */ import_react10.default.createElement("span", null, "标签与收藏"), /* @__PURE__ */ import_react10.default.createElement("i", null, "保存在本机"))))), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-home-features" }, /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "shield", size: 17 }), /* @__PURE__ */ import_react10.default.createElement("span", null, /* @__PURE__ */ import_react10.default.createElement("strong", null, "本地优先"), "SQLite 与 PDF 不离开电脑")), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "message", size: 17 }), /* @__PURE__ */ import_react10.default.createElement("span", null, /* @__PURE__ */ import_react10.default.createElement("strong", null, "文章总结"), "再次打开直接显示，可手动重生成")), /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "stack", size: 17 }), /* @__PURE__ */ import_react10.default.createElement("span", null, /* @__PURE__ */ import_react10.default.createElement("strong", null, "快速找回"), "标题、作者、摘要、标签统一检索"))), dialog && !hasNativePicker ? /* @__PURE__ */ import_react10.default.createElement(
+  ), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-large", onClick: onPickLocal, disabled: Boolean(nativeBusy) }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "file", size: 16 }), "直接打开 PDF")), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-welcome-drop-hint" }, "直接打开会创建临时知识库，用于本次阅读；关闭页面后自动删除。"), error3 ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-welcome-error", role: "alert" }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "alert", size: 15 }), /* @__PURE__ */ import_react11.default.createElement("span", null, error3), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-icon-btn", onClick: onDismissError, "aria-label": "关闭提示" }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "x", size: 14 }))) : null, nativeError ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-welcome-error", role: "alert" }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "alert", size: 15 }), /* @__PURE__ */ import_react11.default.createElement("span", null, nativeError), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-icon-btn", onClick: () => setNativeError(""), "aria-label": "关闭提示" }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "x", size: 14 }))) : null, hasNativePicker ? /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-welcome-drop-hint" }, "新建时会打开 Windows 文件夹窗口；请先新建并命名一个文件夹，再选中它作为知识库。") : null), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-home-art", "aria-hidden": "true" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-art-card pdfs-kb-art-card-back" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-kb-art-kicker" }, "LOCAL · SQLITE"), /* @__PURE__ */ import_react11.default.createElement("strong", null, "不只是一个 PDF 阅读器"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-art-bar" }), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-art-bar is-short" })), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-art-card pdfs-kb-art-card-front" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-kb-art-kicker" }, "文献库"), /* @__PURE__ */ import_react11.default.createElement("strong", null, "每一篇，都有归档的概述。"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-art-row" }, /* @__PURE__ */ import_react11.default.createElement("span", null, "标题 · 作者"), /* @__PURE__ */ import_react11.default.createElement("i", null, "可检索")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-art-row" }, /* @__PURE__ */ import_react11.default.createElement("span", null, "文章总结"), /* @__PURE__ */ import_react11.default.createElement("i", null, "不重复生成")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-art-row" }, /* @__PURE__ */ import_react11.default.createElement("span", null, "标签与收藏"), /* @__PURE__ */ import_react11.default.createElement("i", null, "保存在本机"))))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-home-features" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "shield", size: 17 }), /* @__PURE__ */ import_react11.default.createElement("span", null, /* @__PURE__ */ import_react11.default.createElement("strong", null, "本地优先"), "SQLite 与 PDF 不离开电脑")), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "message", size: 17 }), /* @__PURE__ */ import_react11.default.createElement("span", null, /* @__PURE__ */ import_react11.default.createElement("strong", null, "文章总结"), "再次打开直接显示，可手动重生成")), /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "stack", size: 17 }), /* @__PURE__ */ import_react11.default.createElement("span", null, /* @__PURE__ */ import_react11.default.createElement("strong", null, "快速找回"), "标题、作者、摘要、标签统一检索"))), dialog && !hasNativePicker ? /* @__PURE__ */ import_react11.default.createElement(
     LibraryFolderDialog,
     {
       mode: dialog,
@@ -11248,13 +11284,13 @@ function LibraryLauncher({
   ) : null);
 }
 function DocumentMetaDialog({ libraryId, document: document2, onClose, onChanged }) {
-  const [title2, setTitle] = (0, import_react10.useState)(document2.title || "");
-  const [authors, setAuthors] = (0, import_react10.useState)(document2.authors || "");
-  const [tags, setTags] = (0, import_react10.useState)(document2.tags || []);
-  const [tagInput, setTagInput] = (0, import_react10.useState)("");
-  const [busy, setBusy] = (0, import_react10.useState)("");
-  const [error3, setError] = (0, import_react10.useState)("");
-  const addTag = (0, import_react10.useCallback)(async () => {
+  const [title2, setTitle] = (0, import_react11.useState)(document2.title || "");
+  const [authors, setAuthors] = (0, import_react11.useState)(document2.authors || "");
+  const [tags, setTags] = (0, import_react11.useState)(document2.tags || []);
+  const [tagInput, setTagInput] = (0, import_react11.useState)("");
+  const [busy, setBusy] = (0, import_react11.useState)("");
+  const [error3, setError] = (0, import_react11.useState)("");
+  const addTag = (0, import_react11.useCallback)(async () => {
     const value = tagInput.trim();
     if (!value || busy) return;
     setBusy("tag-add");
@@ -11274,7 +11310,7 @@ function DocumentMetaDialog({ libraryId, document: document2, onClose, onChanged
       setBusy("");
     }
   }, [busy, document2.id, libraryId, onChanged, tagInput]);
-  const removeTag = (0, import_react10.useCallback)(async (name6) => {
+  const removeTag = (0, import_react11.useCallback)(async (name6) => {
     if (busy) return;
     setBusy("tag-remove");
     setError("");
@@ -11291,7 +11327,7 @@ function DocumentMetaDialog({ libraryId, document: document2, onClose, onChanged
       setBusy("");
     }
   }, [busy, document2.id, libraryId, onChanged]);
-  const save = (0, import_react10.useCallback)(async () => {
+  const save = (0, import_react11.useCallback)(async () => {
     if (busy) return;
     setBusy("save");
     setError("");
@@ -11310,8 +11346,8 @@ function DocumentMetaDialog({ libraryId, document: document2, onClose, onChanged
       setBusy("");
     }
   }, [authors, busy, document2.id, libraryId, onChanged, onClose, title2]);
-  const footer = /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-dialog-actions" }, /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onClose, disabled: Boolean(busy) }, "取消"), /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: () => void save(), disabled: Boolean(busy) }, busy === "save" ? "保存中…" : "保存并关闭"));
-  return /* @__PURE__ */ import_react10.default.createElement(
+  const footer = /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-dialog-actions" }, /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: onClose, disabled: Boolean(busy) }, "取消"), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: () => void save(), disabled: Boolean(busy) }, busy === "save" ? "保存中…" : "保存并关闭"));
+  return /* @__PURE__ */ import_react11.default.createElement(
     DialogShell,
     {
       title: "文献信息",
@@ -11323,7 +11359,7 @@ function DocumentMetaDialog({ libraryId, document: document2, onClose, onChanged
       className: "pdfs-kb-meta-dialog-shell",
       width: 560
     },
-    /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-meta-dialog" }, /* @__PURE__ */ import_react10.default.createElement("p", { className: "pdfs-kb-dialog-lede" }, "修改只写入知识库的元数据，不会改写 PDF 原文件。"), /* @__PURE__ */ import_react10.default.createElement("label", { className: "pdfs-field" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-field-label" }, "标题"), /* @__PURE__ */ import_react10.default.createElement(
+    /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-meta-dialog" }, /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-kb-dialog-lede" }, "修改只写入知识库的元数据，不会改写 PDF 原文件。"), /* @__PURE__ */ import_react11.default.createElement("label", { className: "pdfs-field" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-field-label" }, "标题"), /* @__PURE__ */ import_react11.default.createElement(
       "input",
       {
         className: "pdfs-text-input",
@@ -11334,7 +11370,7 @@ function DocumentMetaDialog({ libraryId, document: document2, onClose, onChanged
         autoFocus: true,
         disabled: Boolean(busy)
       }
-    )), /* @__PURE__ */ import_react10.default.createElement("label", { className: "pdfs-field" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-field-label" }, "作者"), /* @__PURE__ */ import_react10.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("label", { className: "pdfs-field" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-field-label" }, "作者"), /* @__PURE__ */ import_react11.default.createElement(
       "input",
       {
         className: "pdfs-text-input",
@@ -11344,7 +11380,7 @@ function DocumentMetaDialog({ libraryId, document: document2, onClose, onChanged
         placeholder: "例如：Xinhong Chen, Viviana Gradinaru",
         disabled: Boolean(busy)
       }
-    )), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-field-label" }, "标签"), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-edit-tags" }, tags.length ? tags.map((tag3) => /* @__PURE__ */ import_react10.default.createElement("span", { key: tag3, className: "pdfs-kb-edit-tag" }, tag3, /* @__PURE__ */ import_react10.default.createElement(
+    )), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-field" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-field-label" }, "标签"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-edit-tags" }, tags.length ? tags.map((tag3) => /* @__PURE__ */ import_react11.default.createElement("span", { key: tag3, className: "pdfs-kb-edit-tag" }, tag3, /* @__PURE__ */ import_react11.default.createElement(
       "button",
       {
         type: "button",
@@ -11353,7 +11389,7 @@ function DocumentMetaDialog({ libraryId, document: document2, onClose, onChanged
         "aria-label": `移除标签 ${tag3}`
       },
       "×"
-    ))) : /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-muted" }, "还没有标签。")), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-tag-add-row" }, /* @__PURE__ */ import_react10.default.createElement(
+    ))) : /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-kb-muted" }, "还没有标签。")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-tag-add-row" }, /* @__PURE__ */ import_react11.default.createElement(
       "input",
       {
         className: "pdfs-text-input",
@@ -11369,7 +11405,7 @@ function DocumentMetaDialog({ libraryId, document: document2, onClose, onChanged
         maxLength: 80,
         disabled: Boolean(busy)
       }
-    ), /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", onClick: () => void addTag(), disabled: Boolean(busy) || !tagInput.trim() }, "添加标签")), /* @__PURE__ */ import_react10.default.createElement("p", { className: "pdfs-field-note" }, "标签会立即保存；标题和作者在点击“保存并关闭”后保存。")), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-original-file" }, document2.hasPdf ? `原始文件：${document2.originalName}` : document2.source === "citation" ? "引用记录：暂无关联的 PDF 文件。" : `知识库文件：${document2.originalName || document2.title || "未命名文件"}`), error3 ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-inline-error", role: "alert" }, error3) : null)
+    ), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", onClick: () => void addTag(), disabled: Boolean(busy) || !tagInput.trim() }, "添加标签")), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-field-note" }, "标签会立即保存；标题和作者在点击“保存并关闭”后保存。")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-original-file" }, document2.hasPdf ? `原始文件：${document2.originalName}` : document2.source === "citation" ? "引用记录：暂无关联的 PDF 文件。" : `知识库文件：${document2.originalName || document2.title || "未命名文件"}`), error3 ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-inline-error", role: "alert" }, error3) : null)
   );
 }
 function LibraryWorkspace({
@@ -11383,40 +11419,40 @@ function LibraryWorkspace({
   onImportLocal,
   onChanged
 }) {
-  const [documents2, setDocuments] = (0, import_react10.useState)([]);
-  const [tags, setTags] = (0, import_react10.useState)([]);
-  const [query, setQuery] = (0, import_react10.useState)("");
-  const [activeTag, setActiveTag] = (0, import_react10.useState)("");
-  const [groups, setGroups] = (0, import_react10.useState)([]);
-  const [allCount, setAllCount] = (0, import_react10.useState)(0);
-  const [unassignedCount, setUnassignedCount] = (0, import_react10.useState)(0);
-  const [activeGroup, setActiveGroup] = (0, import_react10.useState)("all");
-  const [groupSessionGenerations, setGroupSessionGenerations] = (0, import_react10.useState)(readGroupSessionGenerations);
-  const [newGroupName, setNewGroupName] = (0, import_react10.useState)("");
-  const [total, setTotal] = (0, import_react10.useState)(0);
-  const [page, setPage] = (0, import_react10.useState)(1);
-  const [hasMore, setHasMore] = (0, import_react10.useState)(false);
-  const [loading, setLoading] = (0, import_react10.useState)(true);
-  const [loadingMore, setLoadingMore] = (0, import_react10.useState)(false);
-  const [error3, setError] = (0, import_react10.useState)("");
-  const [refreshTick, setRefreshTick] = (0, import_react10.useState)(0);
-  const [editingDoc, setEditingDoc] = (0, import_react10.useState)(null);
-  const [editingMarkdown, setEditingMarkdown] = (0, import_react10.useState)(null);
-  const [showMarkdownView, setShowMarkdownView] = (0, import_react10.useState)(false);
-  const [workingId, setWorkingId] = (0, import_react10.useState)("");
-  const [selectedId, setSelectedId] = (0, import_react10.useState)(null);
-  const [detailSummary, setDetailSummary] = (0, import_react10.useState)({ status: "idle", text: "", model: "", error: "" });
-  const [lookupState, setLookupState] = (0, import_react10.useState)({ status: "idle", message: "" });
-  const [scrollTop, setScrollTop] = (0, import_react10.useState)(0);
-  const [viewportHeight, setViewportHeight] = (0, import_react10.useState)(560);
-  const autoPipelineIds = (0, import_react10.useRef)(/* @__PURE__ */ new Set());
-  const listScrollRef = (0, import_react10.useRef)(null);
-  const attachInputRef = (0, import_react10.useRef)(null);
-  const attachTargetRef = (0, import_react10.useRef)(null);
-  const loadMoreLockRef = (0, import_react10.useRef)(false);
+  const [documents2, setDocuments] = (0, import_react11.useState)([]);
+  const [tags, setTags] = (0, import_react11.useState)([]);
+  const [query, setQuery] = (0, import_react11.useState)("");
+  const [activeTag, setActiveTag] = (0, import_react11.useState)("");
+  const [groups, setGroups] = (0, import_react11.useState)([]);
+  const [allCount, setAllCount] = (0, import_react11.useState)(0);
+  const [unassignedCount, setUnassignedCount] = (0, import_react11.useState)(0);
+  const [activeGroup, setActiveGroup] = (0, import_react11.useState)("all");
+  const [groupSessionGenerations, setGroupSessionGenerations] = (0, import_react11.useState)(readGroupSessionGenerations);
+  const [newGroupName, setNewGroupName] = (0, import_react11.useState)("");
+  const [total, setTotal] = (0, import_react11.useState)(0);
+  const [page, setPage] = (0, import_react11.useState)(1);
+  const [hasMore, setHasMore] = (0, import_react11.useState)(false);
+  const [loading, setLoading] = (0, import_react11.useState)(true);
+  const [loadingMore, setLoadingMore] = (0, import_react11.useState)(false);
+  const [error3, setError] = (0, import_react11.useState)("");
+  const [refreshTick, setRefreshTick] = (0, import_react11.useState)(0);
+  const [editingDoc, setEditingDoc] = (0, import_react11.useState)(null);
+  const [editingMarkdown, setEditingMarkdown] = (0, import_react11.useState)(null);
+  const [showMarkdownView, setShowMarkdownView] = (0, import_react11.useState)(false);
+  const [workingId, setWorkingId] = (0, import_react11.useState)("");
+  const [selectedId, setSelectedId] = (0, import_react11.useState)(null);
+  const [detailSummary, setDetailSummary] = (0, import_react11.useState)({ status: "idle", text: "", model: "", error: "" });
+  const [lookupState, setLookupState] = (0, import_react11.useState)({ status: "idle", message: "" });
+  const [scrollTop, setScrollTop] = (0, import_react11.useState)(0);
+  const [viewportHeight, setViewportHeight] = (0, import_react11.useState)(560);
+  const autoPipelineIds = (0, import_react11.useRef)(/* @__PURE__ */ new Set());
+  const listScrollRef = (0, import_react11.useRef)(null);
+  const attachInputRef = (0, import_react11.useRef)(null);
+  const attachTargetRef = (0, import_react11.useRef)(null);
+  const loadMoreLockRef = (0, import_react11.useRef)(false);
   const PAGE_SIZE = 25;
   const ROW_HEIGHT = 114;
-  const selectedDoc = (0, import_react10.useMemo)(
+  const selectedDoc = (0, import_react11.useMemo)(
     () => documents2.find((document2) => document2.id === selectedId) || null,
     [documents2, selectedId]
   );
@@ -11426,12 +11462,12 @@ function LibraryWorkspace({
   );
   const groupSessionScope = `${library.id}:${activeGroup}`;
   const groupSessionGeneration = Number(groupSessionGenerations[groupSessionScope]) || 0;
-  const groupAgentSessionId = (0, import_react10.useMemo)(() => {
+  const groupAgentSessionId = (0, import_react11.useMemo)(() => {
     const clean = (value) => String(value).replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 48) || "x";
     const base = `pdfkb-group-${clean(library.id)}-${clean(activeGroup)}`;
     return groupSessionGeneration > 0 ? `${base}-g${groupSessionGeneration + 1}` : base;
   }, [activeGroup, groupSessionGeneration, library.id]);
-  const startNewGroupAgentSession = (0, import_react10.useCallback)(() => {
+  const startNewGroupAgentSession = (0, import_react11.useCallback)(() => {
     const current = readGroupSessionGenerations();
     const next = { ...current, [groupSessionScope]: (Number(current[groupSessionScope]) || 0) + 1 };
     try {
@@ -11442,13 +11478,13 @@ function LibraryWorkspace({
   }, [groupSessionScope]);
   const activeGroupLabel = activeGroup === "all" ? "全部文献" : activeGroup === "none" ? "未分组" : groups.find((group) => String(group.id) === activeGroup)?.name || "当前分组";
   const activeGroupCount = activeGroup === "all" ? allCount : activeGroup === "none" ? unassignedCount : Number(groups.find((group) => String(group.id) === activeGroup)?.count) || total;
-  const reload = (0, import_react10.useCallback)(() => {
+  const reload = (0, import_react11.useCallback)(() => {
     setPage(1);
     setDocuments([]);
     setScrollTop(0);
     setRefreshTick((value) => value + 1);
   }, []);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     let active = true;
     const delay = query ? 180 : 0;
     if (page > 1) setLoadingMore(true);
@@ -11494,14 +11530,14 @@ function LibraryWorkspace({
       window.clearTimeout(timer);
     };
   }, [activeGroup, activeTag, library.id, page, query, refreshTick, revision]);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     setDocuments([]);
     setPage(1);
     setScrollTop(0);
     loadMoreLockRef.current = false;
     autoPipelineIds.current.clear();
   }, [library.id]);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     const node = listScrollRef.current;
     if (!node) return void 0;
     const measure = () => setViewportHeight(node.clientHeight || 560);
@@ -11511,7 +11547,7 @@ function LibraryWorkspace({
     observer.observe(node);
     return () => observer.disconnect();
   }, [documents2.length, loading, selectedId]);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     let active = true;
     if (!selectedDoc) {
       setDetailSummary({ status: "idle", text: "", model: "", error: "" });
@@ -11546,7 +11582,7 @@ function LibraryWorkspace({
       active = false;
     };
   }, [library.id, refreshTick, selectedDoc?.hasSummary, selectedDoc?.id, selectedSummaryStatus]);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react11.useEffect)(() => {
     if (!onEnsureSummary) return;
     let active = true;
     void libraryFetch(`/libraries/work-queue?id=${encodeURIComponent(library.id)}`).then((result) => {
@@ -11567,11 +11603,11 @@ function LibraryWorkspace({
       active = false;
     };
   }, [library.id, onEnsureSummary, refreshTick]);
-  const handleDocumentChanged = (0, import_react10.useCallback)(() => {
+  const handleDocumentChanged = (0, import_react11.useCallback)(() => {
     reload();
     onChanged?.();
   }, [onChanged, reload]);
-  const chooseAttachPdf = (0, import_react10.useCallback)((document2) => {
+  const chooseAttachPdf = (0, import_react11.useCallback)((document2) => {
     if (workingId || !document2 || document2.hasPdf !== false) return;
     attachTargetRef.current = document2.id;
     if (attachInputRef.current) {
@@ -11579,7 +11615,7 @@ function LibraryWorkspace({
       attachInputRef.current.click();
     }
   }, [workingId]);
-  const handleAttachPdfFile = (0, import_react10.useCallback)(async (event) => {
+  const handleAttachPdfFile = (0, import_react11.useCallback)(async (event) => {
     const file = event.target.files?.[0];
     event.target.value = "";
     const targetId = attachTargetRef.current;
@@ -11618,7 +11654,7 @@ function LibraryWorkspace({
       setWorkingId("");
     }
   }, [library.id, onChanged, onEnsureSummary]);
-  const openDocument = (0, import_react10.useCallback)(async (document2, options = {}) => {
+  const openDocument = (0, import_react11.useCallback)(async (document2, options = {}) => {
     if (workingId) return;
     if (document2.source === "markdown") {
       setSelectedId(null);
@@ -11636,7 +11672,7 @@ function LibraryWorkspace({
       setWorkingId("");
     }
   }, [onOpenDocument, workingId]);
-  const openRagSource = (0, import_react10.useCallback)((source) => {
+  const openRagSource = (0, import_react11.useCallback)((source) => {
     const documentId = String(source?.documentId || "");
     if (!documentId) return;
     const document2 = documents2.find((item) => item.id === documentId) || {
@@ -11645,7 +11681,7 @@ function LibraryWorkspace({
     };
     void openDocument(document2, { initialPage: source.pageStart });
   }, [documents2, openDocument]);
-  const closeLibrary = (0, import_react10.useCallback)(async () => {
+  const closeLibrary = (0, import_react11.useCallback)(async () => {
     if (workingId) return;
     setWorkingId("library");
     setError("");
@@ -11667,7 +11703,7 @@ function LibraryWorkspace({
     selectedDoc,
     workingId
   ]);
-  const resetList = (0, import_react10.useCallback)(() => {
+  const resetList = (0, import_react11.useCallback)(() => {
     loadMoreLockRef.current = false;
     setPage(1);
     setDocuments([]);
@@ -11677,12 +11713,12 @@ function LibraryWorkspace({
     setLoading(true);
     setLoadingMore(false);
   }, []);
-  const changeFilter = (0, import_react10.useCallback)((setter, value) => {
+  const changeFilter = (0, import_react11.useCallback)((setter, value) => {
     setter(value);
     setSelectedId(null);
     resetList();
   }, [resetList]);
-  const createGroup = (0, import_react10.useCallback)(async () => {
+  const createGroup = (0, import_react11.useCallback)(async () => {
     const name6 = newGroupName.trim();
     if (!name6 || workingId) return;
     setWorkingId("group");
@@ -11697,7 +11733,7 @@ function LibraryWorkspace({
       setWorkingId("");
     }
   }, [library.id, newGroupName, reload, workingId]);
-  const assignGroup = (0, import_react10.useCallback)(async (document2, rawValue) => {
+  const assignGroup = (0, import_react11.useCallback)(async (document2, rawValue) => {
     const currentIds = (document2.groups || []).map((group) => Number(group.id));
     const targetId = rawValue ? Number(rawValue) : null;
     setError("");
@@ -11719,7 +11755,7 @@ function LibraryWorkspace({
       setError(errorText2(err2, "无法修改分组。"));
     }
   }, [library.id, reload]);
-  const handleListScroll = (0, import_react10.useCallback)((event) => {
+  const handleListScroll = (0, import_react11.useCallback)((event) => {
     const node = event.currentTarget;
     setScrollTop(node.scrollTop);
     if (node.scrollTop + node.clientHeight >= node.scrollHeight - ROW_HEIGHT * 2) {
@@ -11756,7 +11792,7 @@ function LibraryWorkspace({
       };
     }
   }
-  return /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-view-slot", hidden: Boolean(editingMarkdown) && showMarkdownView }, /* @__PURE__ */ import_react10.default.createElement("main", { className: "pdfs-kb", "aria-label": "文献知识库" }, /* @__PURE__ */ import_react10.default.createElement(
+  return /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-view-slot", hidden: Boolean(editingMarkdown) && showMarkdownView }, /* @__PURE__ */ import_react11.default.createElement("main", { className: "pdfs-kb", "aria-label": "文献知识库" }, /* @__PURE__ */ import_react11.default.createElement(
     "input",
     {
       ref: attachInputRef,
@@ -11766,7 +11802,7 @@ function LibraryWorkspace({
       "aria-label": "选择要补挂的 PDF 文件",
       onChange: (event) => void handleAttachPdfFile(event)
     }
-  ), /* @__PURE__ */ import_react10.default.createElement("header", { className: "pdfs-kb-toolbar" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-brand" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-brand-mark" }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "file", size: 18 })), /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-brand-name" }, "文献知识库")), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-library-identity" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: `pdfs-kb-kind${library.kind === "temporary" ? " is-temp" : ""}` }, library.kind === "temporary" ? "临时知识库" : "本地知识库"), /* @__PURE__ */ import_react10.default.createElement("strong", null, library.name), /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-path-label", title: library.path }, library.path)), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-toolbar-actions" }, /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: onImportLocal, disabled: Boolean(workingId) }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "plus", size: 15 }), "导入文件"), /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => void closeLibrary(), disabled: Boolean(workingId) }, workingId === "library" ? "正在关闭…" : "关闭知识库"))), /* @__PURE__ */ import_react10.default.createElement("section", { className: "pdfs-kb-searchbar", "aria-label": "检索和筛选" }, /* @__PURE__ */ import_react10.default.createElement("label", { className: "pdfs-kb-search" }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "file", size: 15 }), /* @__PURE__ */ import_react10.default.createElement(
+  ), /* @__PURE__ */ import_react11.default.createElement("header", { className: "pdfs-kb-toolbar" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-brand" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-brand-mark" }, /* @__PURE__ */ import_react11.default.createElement(StudioIcon, { size: 31 })), /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-brand-name" }, "文献知识库")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-library-identity" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: `pdfs-kb-kind${library.kind === "temporary" ? " is-temp" : ""}` }, library.kind === "temporary" ? "临时知识库" : "本地知识库"), /* @__PURE__ */ import_react11.default.createElement("strong", null, library.name), /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-kb-path-label", title: library.path }, library.path)), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-toolbar-actions" }, /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: onImportLocal, disabled: Boolean(workingId) }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "plus", size: 15 }), "导入文件"), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => void closeLibrary(), disabled: Boolean(workingId) }, workingId === "library" ? "正在关闭…" : "关闭知识库"))), /* @__PURE__ */ import_react11.default.createElement("section", { className: "pdfs-kb-searchbar", "aria-label": "检索和筛选" }, /* @__PURE__ */ import_react11.default.createElement("label", { className: "pdfs-kb-search" }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "file", size: 15 }), /* @__PURE__ */ import_react11.default.createElement(
     "input",
     {
       type: "search",
@@ -11776,7 +11812,7 @@ function LibraryWorkspace({
       "aria-label": "检索知识库",
       spellCheck: false
     }
-  ), query ? /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", onClick: () => changeFilter(setQuery, ""), "aria-label": "清空检索" }, "×") : null), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-tag-filter", "aria-label": "按标签筛选" }, /* @__PURE__ */ import_react10.default.createElement(
+  ), query ? /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", onClick: () => changeFilter(setQuery, ""), "aria-label": "清空检索" }, "×") : null), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-tag-filter", "aria-label": "按标签筛选" }, /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
       type: "button",
@@ -11784,7 +11820,7 @@ function LibraryWorkspace({
       onClick: () => changeFilter(setActiveTag, "")
     },
     "全部"
-  ), tags.map((tag3) => /* @__PURE__ */ import_react10.default.createElement(
+  ), tags.map((tag3) => /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
       key: tag3.name,
@@ -11793,26 +11829,26 @@ function LibraryWorkspace({
       onClick: () => changeFilter(setActiveTag, activeTag === tag3.name ? "" : tag3.name)
     },
     tag3.name,
-    /* @__PURE__ */ import_react10.default.createElement("span", null, tag3.count)
-  )))), error3 ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-error", role: "alert" }, /* @__PURE__ */ import_react10.default.createElement("span", null, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "alert", size: 15 }), error3), /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", onClick: reload }, "重新载入")) : null, /* @__PURE__ */ import_react10.default.createElement("div", { className: `pdfs-kb-body${selectedDoc ? " has-detail" : groupChatEnabled ? " has-group-chat" : ""}` }, /* @__PURE__ */ import_react10.default.createElement("aside", { className: "pdfs-kb-groups", "aria-label": "知识库分组" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-groups-head" }, /* @__PURE__ */ import_react10.default.createElement("h2", null, "分组"), /* @__PURE__ */ import_react10.default.createElement("span", null, total, " 条")), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-group-list" }, /* @__PURE__ */ import_react10.default.createElement(
+    /* @__PURE__ */ import_react11.default.createElement("span", null, tag3.count)
+  )))), error3 ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-error", role: "alert" }, /* @__PURE__ */ import_react11.default.createElement("span", null, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "alert", size: 15 }), error3), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", onClick: reload }, "重新载入")) : null, /* @__PURE__ */ import_react11.default.createElement("div", { className: `pdfs-kb-body${selectedDoc ? " has-detail" : groupChatEnabled ? " has-group-chat" : ""}` }, /* @__PURE__ */ import_react11.default.createElement("aside", { className: "pdfs-kb-groups", "aria-label": "知识库分组" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-groups-head" }, /* @__PURE__ */ import_react11.default.createElement("h2", null, "分组"), /* @__PURE__ */ import_react11.default.createElement("span", null, total, " 条")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-group-list" }, /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
       type: "button",
       className: `pdfs-kb-group-item${activeGroup === "all" ? " is-active" : ""}`,
       onClick: () => changeFilter(setActiveGroup, "all")
     },
-    /* @__PURE__ */ import_react10.default.createElement("span", null, "全部文献"),
-    /* @__PURE__ */ import_react10.default.createElement("span", null, allCount)
-  ), /* @__PURE__ */ import_react10.default.createElement(
+    /* @__PURE__ */ import_react11.default.createElement("span", null, "全部文献"),
+    /* @__PURE__ */ import_react11.default.createElement("span", null, allCount)
+  ), /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
       type: "button",
       className: `pdfs-kb-group-item${activeGroup === "none" ? " is-active" : ""}`,
       onClick: () => changeFilter(setActiveGroup, "none")
     },
-    /* @__PURE__ */ import_react10.default.createElement("span", null, "未分组"),
-    /* @__PURE__ */ import_react10.default.createElement("span", null, unassignedCount)
-  ), groups.map((group) => /* @__PURE__ */ import_react10.default.createElement(
+    /* @__PURE__ */ import_react11.default.createElement("span", null, "未分组"),
+    /* @__PURE__ */ import_react11.default.createElement("span", null, unassignedCount)
+  ), groups.map((group) => /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
       key: group.id,
@@ -11820,9 +11856,9 @@ function LibraryWorkspace({
       className: `pdfs-kb-group-item${activeGroup === String(group.id) ? " is-active" : ""}`,
       onClick: () => changeFilter(setActiveGroup, String(group.id))
     },
-    /* @__PURE__ */ import_react10.default.createElement("span", null, group.name),
-    /* @__PURE__ */ import_react10.default.createElement("span", null, group.count)
-  ))), /* @__PURE__ */ import_react10.default.createElement(
+    /* @__PURE__ */ import_react11.default.createElement("span", null, group.name),
+    /* @__PURE__ */ import_react11.default.createElement("span", null, group.count)
+  ))), /* @__PURE__ */ import_react11.default.createElement(
     "form",
     {
       className: "pdfs-kb-group-create",
@@ -11831,7 +11867,7 @@ function LibraryWorkspace({
         void createGroup();
       }
     },
-    /* @__PURE__ */ import_react10.default.createElement(
+    /* @__PURE__ */ import_react11.default.createElement(
       "input",
       {
         value: newGroupName,
@@ -11842,14 +11878,14 @@ function LibraryWorkspace({
         disabled: workingId === "group"
       }
     ),
-    /* @__PURE__ */ import_react10.default.createElement("button", { type: "submit", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", disabled: !newGroupName.trim() || workingId === "group" }, "新建")
-  )), /* @__PURE__ */ import_react10.default.createElement("section", { className: "pdfs-kb-results", "aria-live": "polite" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-results-head" }, /* @__PURE__ */ import_react10.default.createElement("div", null, /* @__PURE__ */ import_react10.default.createElement("h2", null, query || activeTag ? "检索结果" : "我的文件"), /* @__PURE__ */ import_react10.default.createElement("p", null, loading && documents2.length === 0 ? "正在读取…" : `${total} 个文件 · 已加载 ${documents2.length} 条`, activeTag ? ` · 标签「${activeTag}」` : "", activeGroup !== "all" ? ` · 分组「${activeGroup === "none" ? "未分组" : groups.find((group) => String(group.id) === activeGroup)?.name || ""}」` : "", generatingSummaryCount || queuedSummaryCount ? /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, " · 自动补全/总结：", generatingSummaryCount, " 篇进行中", queuedSummaryCount ? `，${queuedSummaryCount} 篇排队` : "") : null)), library.kind === "temporary" ? /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-temp-note" }, "临时库只在本次页面会话中保留，页面关闭后自动删除。") : /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-temp-note" }, "来源：", library.path, library.path.includes("\\") ? "\\" : "/", "library.sqlite")), loading && documents2.length === 0 ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-loading" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), "正在读取知识库…") : documents2.length === 0 ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-empty" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-empty-icon" }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: query || activeTag || activeGroup !== "all" ? "file" : "stack", size: 30 })), /* @__PURE__ */ import_react10.default.createElement("h3", null, query || activeTag || activeGroup !== "all" ? "没有符合条件的文件" : "知识库里还没有文件"), /* @__PURE__ */ import_react10.default.createElement("p", null, query || activeTag || activeGroup !== "all" ? "可以换一个关键词，或者清空筛选条件再试一次。" : "导入 PDF、Markdown、Word、Excel，或 PubMed / 文献管理工具导出的引用文件。原件、标题、标签都保存在这个知识库里。"), query || activeTag || activeGroup !== "all" ? /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => {
+    /* @__PURE__ */ import_react11.default.createElement("button", { type: "submit", className: "pdfs-btn pdfs-btn-ghost pdfs-btn-small", disabled: !newGroupName.trim() || workingId === "group" }, "新建")
+  )), /* @__PURE__ */ import_react11.default.createElement("section", { className: "pdfs-kb-results", "aria-live": "polite" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-results-head" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement("h2", null, query || activeTag ? "检索结果" : "我的文件"), /* @__PURE__ */ import_react11.default.createElement("p", null, loading && documents2.length === 0 ? "正在读取…" : `${total} 个文件 · 已加载 ${documents2.length} 条`, activeTag ? ` · 标签「${activeTag}」` : "", activeGroup !== "all" ? ` · 分组「${activeGroup === "none" ? "未分组" : groups.find((group) => String(group.id) === activeGroup)?.name || ""}」` : "", generatingSummaryCount || queuedSummaryCount ? /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, " · 自动补全/总结：", generatingSummaryCount, " 篇进行中", queuedSummaryCount ? `，${queuedSummaryCount} 篇排队` : "") : null)), library.kind === "temporary" ? /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-kb-temp-note" }, "临时库只在本次页面会话中保留，页面关闭后自动删除。") : /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-kb-temp-note" }, "来源：", library.path, library.path.includes("\\") ? "\\" : "/", "library.sqlite")), loading && documents2.length === 0 ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-loading" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), "正在读取知识库…") : documents2.length === 0 ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-empty" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-kb-empty-icon" }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: query || activeTag || activeGroup !== "all" ? "file" : "stack", size: 30 })), /* @__PURE__ */ import_react11.default.createElement("h3", null, query || activeTag || activeGroup !== "all" ? "没有符合条件的文件" : "知识库里还没有文件"), /* @__PURE__ */ import_react11.default.createElement("p", null, query || activeTag || activeGroup !== "all" ? "可以换一个关键词，或者清空筛选条件再试一次。" : "导入 PDF、Markdown、Word、Excel，或 PubMed / 文献管理工具导出的引用文件。原件、标题、标签都保存在这个知识库里。"), query || activeTag || activeGroup !== "all" ? /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => {
     setQuery("");
     setActiveTag("");
     setActiveGroup("all");
     setSelectedId(null);
     resetList();
-  } }, "清空筛选条件") : /* @__PURE__ */ import_react10.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: onImportLocal }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "plus", size: 15 }), "导入第一个文件")) : /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-list-scroll", ref: listScrollRef, onScroll: handleListScroll }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-list-inner", style: { height: documents2.length * ROW_HEIGHT } }, visibleDocuments.map((document2, localIndex) => {
+  } }, "清空筛选条件") : /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: onImportLocal }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "plus", size: 15 }), "导入第一个文件")) : /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-list-scroll", ref: listScrollRef, onScroll: handleListScroll }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-list-inner", style: { height: documents2.length * ROW_HEIGHT } }, visibleDocuments.map((document2, localIndex) => {
     const rowIndex = virtualStart + localIndex;
     const missingPdf = document2.hasPdf === false;
     const isCitation = document2.source === "citation";
@@ -11859,7 +11895,7 @@ function LibraryWorkspace({
     const summaryJob = summaryJobs[`${library.id}:${document2.id}`];
     const summaryAvailable = Boolean(document2.hasSummary) || summaryJob?.status === "success";
     const summaryBadge = isCitation ? "仅引用记录" : !isBibliographic ? isMarkdown ? "Markdown 笔记" : "知识库文件" : summaryAvailable ? "已有文章总结" : summaryJob?.status === "loading" ? "正在自动补全/总结…" : summaryJob?.status === "queued" ? "排队等待生成…" : summaryJob?.status === "error" ? "文章总结生成失败" : "尚未生成文章总结";
-    return /* @__PURE__ */ import_react10.default.createElement(
+    return /* @__PURE__ */ import_react11.default.createElement(
       "article",
       {
         key: document2.id,
@@ -11870,8 +11906,8 @@ function LibraryWorkspace({
           setSelectedId(document2.id);
         }
       },
-      /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-card-icon pdfs-kb-row-icon" }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "file", size: 18 })),
-      /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-row-main" }, /* @__PURE__ */ import_react10.default.createElement(
+      /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-kb-card-icon pdfs-kb-row-icon" }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "file", size: 18 })),
+      /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-row-main" }, /* @__PURE__ */ import_react11.default.createElement(
         "button",
         {
           type: "button",
@@ -11882,8 +11918,8 @@ function LibraryWorkspace({
           "aria-pressed": selected
         },
         document2.title || document2.originalName || "未命名文献"
-      ), /* @__PURE__ */ import_react10.default.createElement("p", { className: "pdfs-kb-card-authors" }, isBibliographic ? document2.authors || "作者待补充" : document2.mimeType || (isMarkdown ? "Markdown 笔记" : "知识库文件")), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-card-meta" }, document2.journal ? /* @__PURE__ */ import_react10.default.createElement("span", null, document2.journal) : null, document2.publicationDate ? /* @__PURE__ */ import_react10.default.createElement("span", null, document2.publicationDate) : null, document2.doi ? /* @__PURE__ */ import_react10.default.createElement("span", null, "DOI ", document2.doi) : null, !missingPdf && document2.pageCount ? /* @__PURE__ */ import_react10.default.createElement("span", null, document2.pageCount, " 页") : null, document2.addedAt ? /* @__PURE__ */ import_react10.default.createElement("span", null, "收录于 ", formatDate(document2.addedAt)) : null, isCitation ? /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-missing-pdf-box" }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: "file", size: 12 }), /* @__PURE__ */ import_react10.default.createElement("span", null, "仅引用记录，暂无 PDF 文件")) : null, /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-card-tags" }, document2.tags?.length ? document2.tags.map((tag3) => /* @__PURE__ */ import_react10.default.createElement("span", { key: tag3, className: "pdfs-kb-card-tag" }, tag3)) : /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-kb-muted" }, "暂无标签")))),
-      /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-row-side" }, /* @__PURE__ */ import_react10.default.createElement("span", { className: `pdfs-kb-summary-badge${summaryAvailable ? " is-ready" : ""}` }, /* @__PURE__ */ import_react10.default.createElement(icons_default, { name: summaryAvailable ? "check" : "message", size: 12 }), summaryBadge), /* @__PURE__ */ import_react10.default.createElement(
+      ), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-kb-card-authors" }, isBibliographic ? document2.authors || "作者待补充" : document2.mimeType || (isMarkdown ? "Markdown 笔记" : "知识库文件")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-card-meta" }, document2.journal ? /* @__PURE__ */ import_react11.default.createElement("span", null, document2.journal) : null, document2.publicationDate ? /* @__PURE__ */ import_react11.default.createElement("span", null, document2.publicationDate) : null, document2.doi ? /* @__PURE__ */ import_react11.default.createElement("span", null, "DOI ", document2.doi) : null, !missingPdf && document2.pageCount ? /* @__PURE__ */ import_react11.default.createElement("span", null, document2.pageCount, " 页") : null, document2.addedAt ? /* @__PURE__ */ import_react11.default.createElement("span", null, "收录于 ", formatDate(document2.addedAt)) : null, isCitation ? /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-kb-missing-pdf-box" }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: "file", size: 12 }), /* @__PURE__ */ import_react11.default.createElement("span", null, "仅引用记录，暂无 PDF 文件")) : null, /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-card-tags" }, document2.tags?.length ? document2.tags.map((tag3) => /* @__PURE__ */ import_react11.default.createElement("span", { key: tag3, className: "pdfs-kb-card-tag" }, tag3)) : /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-kb-muted" }, "暂无标签")))),
+      /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-row-side" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: `pdfs-kb-summary-badge${summaryAvailable ? " is-ready" : ""}` }, /* @__PURE__ */ import_react11.default.createElement(icons_default, { name: summaryAvailable ? "check" : "message", size: 12 }), summaryBadge), /* @__PURE__ */ import_react11.default.createElement(
         "select",
         {
           className: "pdfs-kb-row-group-select",
@@ -11892,9 +11928,9 @@ function LibraryWorkspace({
           onChange: (event) => void assignGroup(document2, event.target.value),
           onClick: (event) => event.stopPropagation()
         },
-        /* @__PURE__ */ import_react10.default.createElement("option", { value: "" }, "未分组"),
-        groups.map((group) => /* @__PURE__ */ import_react10.default.createElement("option", { key: group.id, value: String(group.id) }, group.name))
-      ), /* @__PURE__ */ import_react10.default.createElement(
+        /* @__PURE__ */ import_react11.default.createElement("option", { value: "" }, "未分组"),
+        groups.map((group) => /* @__PURE__ */ import_react11.default.createElement("option", { key: group.id, value: String(group.id) }, group.name))
+      ), /* @__PURE__ */ import_react11.default.createElement(
         "button",
         {
           type: "button",
@@ -11905,7 +11941,7 @@ function LibraryWorkspace({
         selected ? "查看详情中" : "查看详情"
       ))
     );
-  }))), /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-kb-list-foot" }, loadingMore ? /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), "正在加载下一页…") : hasMore ? `已加载 ${documents2.length} / ${total} 条 · 向下滚动加载更多` : `已加载全部 ${documents2.length} 条`))), selectedDoc ? /* @__PURE__ */ import_react10.default.createElement(
+  }))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-kb-list-foot" }, loadingMore ? /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), "正在加载下一页…") : hasMore ? `已加载 ${documents2.length} / ${total} 条 · 向下滚动加载更多` : `已加载全部 ${documents2.length} 条`))), selectedDoc ? /* @__PURE__ */ import_react11.default.createElement(
     DocumentDetailPanel,
     {
       document: selectedDoc,
@@ -11921,7 +11957,7 @@ function LibraryWorkspace({
         void onEnsureSummary?.(library.id, selectedDoc);
       }
     }
-  ) : groupChatEnabled ? /* @__PURE__ */ import_react10.default.createElement(
+  ) : groupChatEnabled ? /* @__PURE__ */ import_react11.default.createElement(
     GroupAgentDock,
     {
       key: `${library.id}:${activeGroup}`,
@@ -11935,7 +11971,7 @@ function LibraryWorkspace({
       onOpenSource: openRagSource,
       onNewConversation: startNewGroupAgentSession
     }
-  ) : null), editingDoc ? /* @__PURE__ */ import_react10.default.createElement(
+  ) : null), editingDoc ? /* @__PURE__ */ import_react11.default.createElement(
     DocumentMetaDialog,
     {
       libraryId: library.id,
@@ -11943,7 +11979,7 @@ function LibraryWorkspace({
       onClose: () => setEditingDoc(null),
       onChanged: handleDocumentChanged
     }
-  ) : null)), editingMarkdown ? /* @__PURE__ */ import_react10.default.createElement("div", { className: "pdfs-view-slot", hidden: !showMarkdownView }, /* @__PURE__ */ import_react10.default.createElement(
+  ) : null)), editingMarkdown ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-view-slot", hidden: !showMarkdownView }, /* @__PURE__ */ import_react11.default.createElement(
     MarkdownEditor,
     {
       key: `${library.id}:${editingMarkdown.id}`,
@@ -29052,9 +29088,9 @@ function emitNone(handler, isFn, self2) {
   if (isFn) handler.call(self2);
   else {
     var len5 = handler.length;
-    var listeners2 = arrayClone(handler, len5);
+    var listeners3 = arrayClone(handler, len5);
     for (var i5 = 0; i5 < len5; ++i5) {
-      listeners2[i5].call(self2);
+      listeners3[i5].call(self2);
     }
   }
 }
@@ -29062,9 +29098,9 @@ function emitOne(handler, isFn, self2, arg1) {
   if (isFn) handler.call(self2, arg1);
   else {
     var len5 = handler.length;
-    var listeners2 = arrayClone(handler, len5);
+    var listeners3 = arrayClone(handler, len5);
     for (var i5 = 0; i5 < len5; ++i5) {
-      listeners2[i5].call(self2, arg1);
+      listeners3[i5].call(self2, arg1);
     }
   }
 }
@@ -29072,9 +29108,9 @@ function emitTwo(handler, isFn, self2, arg1, arg2) {
   if (isFn) handler.call(self2, arg1, arg2);
   else {
     var len5 = handler.length;
-    var listeners2 = arrayClone(handler, len5);
+    var listeners3 = arrayClone(handler, len5);
     for (var i5 = 0; i5 < len5; ++i5) {
-      listeners2[i5].call(self2, arg1, arg2);
+      listeners3[i5].call(self2, arg1, arg2);
     }
   }
 }
@@ -29082,9 +29118,9 @@ function emitThree(handler, isFn, self2, arg1, arg2, arg3) {
   if (isFn) handler.call(self2, arg1, arg2, arg3);
   else {
     var len5 = handler.length;
-    var listeners2 = arrayClone(handler, len5);
+    var listeners3 = arrayClone(handler, len5);
     for (var i5 = 0; i5 < len5; ++i5) {
-      listeners2[i5].call(self2, arg1, arg2, arg3);
+      listeners3[i5].call(self2, arg1, arg2, arg3);
     }
   }
 }
@@ -29092,9 +29128,9 @@ function emitMany(handler, isFn, self2, args) {
   if (isFn) handler.apply(self2, args);
   else {
     var len5 = handler.length;
-    var listeners2 = arrayClone(handler, len5);
+    var listeners3 = arrayClone(handler, len5);
     for (var i5 = 0; i5 < len5; ++i5) {
-      listeners2[i5].apply(self2, args);
+      listeners3[i5].apply(self2, args);
     }
   }
 }
@@ -29265,7 +29301,7 @@ EventEmitter.prototype.removeListener = function removeListener(type, listener) 
   return this;
 };
 EventEmitter.prototype.removeAllListeners = function removeAllListeners(type) {
-  var listeners2, events;
+  var listeners3, events;
   events = this._events;
   if (!events) return this;
   if (!events.removeListener) {
@@ -29290,13 +29326,13 @@ EventEmitter.prototype.removeAllListeners = function removeAllListeners(type) {
     this._eventsCount = 0;
     return this;
   }
-  listeners2 = events[type];
-  if (typeof listeners2 === "function") {
-    this.removeListener(type, listeners2);
-  } else if (listeners2) {
+  listeners3 = events[type];
+  if (typeof listeners3 === "function") {
+    this.removeListener(type, listeners3);
+  } else if (listeners3) {
     do {
-      this.removeListener(type, listeners2[listeners2.length - 1]);
-    } while (listeners2[0]);
+      this.removeListener(type, listeners3[listeners3.length - 1]);
+    } while (listeners3[0]);
   }
   return this;
 };
@@ -60730,12 +60766,12 @@ function precompressFont(bytes) {
   if (!(bytes instanceof Uint8Array) || !canUseNativeDeflate()) return null;
   const cached2 = compressedFontCache.get(bytes);
   if (cached2) return cached2;
-  const pending = deflateFont(bytes);
-  compressedFontCache.set(bytes, pending);
-  pending.catch(() => {
-    if (compressedFontCache.get(bytes) === pending) compressedFontCache.delete(bytes);
+  const pending2 = deflateFont(bytes);
+  compressedFontCache.set(bytes, pending2);
+  pending2.catch(() => {
+    if (compressedFontCache.get(bytes) === pending2) compressedFontCache.delete(bytes);
   });
-  return pending;
+  return pending2;
 }
 function normalizeMeta(value) {
   return typeof value === "string" ? value : value == null ? "" : String(value);
@@ -61001,10 +61037,10 @@ async function buildEditedPdf({
   const compressedFonts = /* @__PURE__ */ new Map();
   for (const bytes of [fontBytes.regular, fontBytes.bold]) {
     if (!bytes) continue;
-    const pending = precompressFont(bytes);
-    if (!pending) continue;
+    const pending2 = precompressFont(bytes);
+    if (!pending2) continue;
     try {
-      compressedFonts.set(bytes, await pending);
+      compressedFonts.set(bytes, await pending2);
     } catch {
     }
   }
@@ -90374,7 +90410,7 @@ var FACTUR_X_NAMESPACE_URI = "urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p
 var FACTUR_X_EXTENSION_SCHEMA = `<rdf:Description rdf:about="" xmlns:pdfaExtension="http://www.aiim.org/pdfa/ns/extension/" xmlns:pdfaSchema="http://www.aiim.org/pdfa/ns/schema#" xmlns:pdfaProperty="http://www.aiim.org/pdfa/ns/property#"><pdfaExtension:schemas><rdf:Bag><rdf:li rdf:parseType="Resource"><pdfaSchema:schema>Factur-X PDFA Extension Schema</pdfaSchema:schema><pdfaSchema:namespaceURI>${FACTUR_X_NAMESPACE_URI}</pdfaSchema:namespaceURI><pdfaSchema:prefix>fx</pdfaSchema:prefix><pdfaSchema:property><rdf:Seq><rdf:li rdf:parseType="Resource"><pdfaProperty:name>DocumentFileName</pdfaProperty:name><pdfaProperty:valueType>Text</pdfaProperty:valueType><pdfaProperty:category>external</pdfaProperty:category><pdfaProperty:description>name of the embedded XML invoice file</pdfaProperty:description></rdf:li><rdf:li rdf:parseType="Resource"><pdfaProperty:name>DocumentType</pdfaProperty:name><pdfaProperty:valueType>Text</pdfaProperty:valueType><pdfaProperty:category>external</pdfaProperty:category><pdfaProperty:description>INVOICE</pdfaProperty:description></rdf:li><rdf:li rdf:parseType="Resource"><pdfaProperty:name>Version</pdfaProperty:name><pdfaProperty:valueType>Text</pdfaProperty:valueType><pdfaProperty:category>external</pdfaProperty:category><pdfaProperty:description>The actual version of the Factur-X XML schema</pdfaProperty:description></rdf:li><rdf:li rdf:parseType="Resource"><pdfaProperty:name>ConformanceLevel</pdfaProperty:name><pdfaProperty:valueType>Text</pdfaProperty:valueType><pdfaProperty:category>external</pdfaProperty:category><pdfaProperty:description>The conformance level of the embedded Factur-X data</pdfaProperty:description></rdf:li></rdf:Seq></pdfaSchema:property></rdf:li></rdf:Bag></pdfaExtension:schemas></rdf:Description>`;
 
 // src/document-tools.jsx
-var import_react11 = __toESM(require("react"), 1);
+var import_react12 = __toESM(require("react"), 1);
 var TYPE_LABELS = {
   text: "文本",
   checkbox: "复选框",
@@ -90405,32 +90441,32 @@ function DocumentTools({
   onProtect,
   onCreate
 }) {
-  const [tab, setTab] = (0, import_react11.useState)("bookmarks");
-  const [bookmarkTitle, setBookmarkTitle] = (0, import_react11.useState)("");
-  const [mergeFiles, setMergeFiles] = (0, import_react11.useState)(null);
-  const [splitSpec, setSplitSpec] = (0, import_react11.useState)(() => {
+  const [tab, setTab] = (0, import_react12.useState)("bookmarks");
+  const [bookmarkTitle, setBookmarkTitle] = (0, import_react12.useState)("");
+  const [mergeFiles, setMergeFiles] = (0, import_react12.useState)(null);
+  const [splitSpec, setSplitSpec] = (0, import_react12.useState)(() => {
     const count = edit.pages.length;
     if (count <= 1) return "1";
     const cut = Math.ceil(count / 2);
     return `1-${cut};${cut + 1}-${count}`;
   });
-  const [touchedSplit, setTouchedSplit] = (0, import_react11.useState)(false);
-  const [fields, setFields] = (0, import_react11.useState)([]);
-  const [fieldsLoading, setFieldsLoading] = (0, import_react11.useState)(false);
-  const [fieldsError, setFieldsError] = (0, import_react11.useState)("");
-  const [formValues, setFormValues] = (0, import_react11.useState)(() => edit.formValues || {});
-  const [signatureText, setSignatureText] = (0, import_react11.useState)("");
-  const [signaturePlace, setSignaturePlace] = (0, import_react11.useState)("current");
-  const [certificateFile, setCertificateFile] = (0, import_react11.useState)(null);
-  const [certificatePassphrase, setCertificatePassphrase] = (0, import_react11.useState)("");
-  const [certificateReason, setCertificateReason] = (0, import_react11.useState)("");
-  const [certificateError, setCertificateError] = (0, import_react11.useState)("");
-  const certificateRef = (0, import_react11.useRef)(null);
-  const [protectPassword, setProtectPassword] = (0, import_react11.useState)("");
-  const [protectConfirm, setProtectConfirm] = (0, import_react11.useState)("");
-  const [protectOwner, setProtectOwner] = (0, import_react11.useState)("");
-  const [protectError, setProtectError] = (0, import_react11.useState)("");
-  const [protectAllowed, setProtectAllowed] = (0, import_react11.useState)({
+  const [touchedSplit, setTouchedSplit] = (0, import_react12.useState)(false);
+  const [fields, setFields] = (0, import_react12.useState)([]);
+  const [fieldsLoading, setFieldsLoading] = (0, import_react12.useState)(false);
+  const [fieldsError, setFieldsError] = (0, import_react12.useState)("");
+  const [formValues, setFormValues] = (0, import_react12.useState)(() => edit.formValues || {});
+  const [signatureText, setSignatureText] = (0, import_react12.useState)("");
+  const [signaturePlace, setSignaturePlace] = (0, import_react12.useState)("current");
+  const [certificateFile, setCertificateFile] = (0, import_react12.useState)(null);
+  const [certificatePassphrase, setCertificatePassphrase] = (0, import_react12.useState)("");
+  const [certificateReason, setCertificateReason] = (0, import_react12.useState)("");
+  const [certificateError, setCertificateError] = (0, import_react12.useState)("");
+  const certificateRef = (0, import_react12.useRef)(null);
+  const [protectPassword, setProtectPassword] = (0, import_react12.useState)("");
+  const [protectConfirm, setProtectConfirm] = (0, import_react12.useState)("");
+  const [protectOwner, setProtectOwner] = (0, import_react12.useState)("");
+  const [protectError, setProtectError] = (0, import_react12.useState)("");
+  const [protectAllowed, setProtectAllowed] = (0, import_react12.useState)({
     print: true,
     copy: false,
     modify: false,
@@ -90438,16 +90474,16 @@ function DocumentTools({
     forms: false,
     assemble: false
   });
-  const [createKind, setCreateKind] = (0, import_react11.useState)("blank");
-  const [createText, setCreateText] = (0, import_react11.useState)("");
-  const createFileRef = (0, import_react11.useRef)(null);
-  const mergeRef = (0, import_react11.useRef)(null);
+  const [createKind, setCreateKind] = (0, import_react12.useState)("blank");
+  const [createText, setCreateText] = (0, import_react12.useState)("");
+  const createFileRef = (0, import_react12.useRef)(null);
+  const mergeRef = (0, import_react12.useRef)(null);
   const pages = edit.pages;
   const bookmarks = Array.isArray(edit.bookmarks) ? edit.bookmarks : [];
   const annotations = edit.annotations || [];
   const selected = annotations.find((ann) => ann.id === selectedId) || null;
   const currentIndex = Math.max(0, pages.findIndex((page) => page.id === currentPageId));
-  (0, import_react11.useEffect)(() => {
+  (0, import_react12.useEffect)(() => {
     if (touchedSplit) return;
     const count = pages.length;
     if (count <= 1) setSplitSpec("1");
@@ -90456,7 +90492,7 @@ function DocumentTools({
       setSplitSpec(`1-${cut};${cut + 1}-${count}`);
     }
   }, [pages.length, touchedSplit]);
-  (0, import_react11.useEffect)(() => {
+  (0, import_react12.useEffect)(() => {
     let dead = false;
     setFieldsLoading(true);
     setFieldsError("");
@@ -90474,7 +90510,7 @@ function DocumentTools({
       dead = true;
     };
   }, [doc.bytes]);
-  const commented = (0, import_react11.useMemo)(() => annotations.filter((ann) => ann.comment || ann.reviewStatus), [annotations]);
+  const commented = (0, import_react12.useMemo)(() => annotations.filter((ann) => ann.comment || ann.reviewStatus), [annotations]);
   const approvedCount = annotations.filter((ann) => ann.reviewStatus === "approved").length;
   function addBookmark() {
     const title2 = bookmarkTitle.trim() || `第 ${currentIndex + 1} 页`;
@@ -90568,16 +90604,16 @@ function DocumentTools({
       pageIndex: currentIndex
     });
   }
-  return /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-backdrop", role: "presentation", onMouseDown: (event) => {
+  return /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-backdrop", role: "presentation", onMouseDown: (event) => {
     if (event.target === event.currentTarget) onClose();
-  } }, /* @__PURE__ */ import_react11.default.createElement("section", { className: "pdfs-dt-modal", role: "dialog", "aria-modal": "true", "aria-label": "文档工具" }, /* @__PURE__ */ import_react11.default.createElement("header", { className: "pdfs-dt-head" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement("strong", null, "文档工具"), /* @__PURE__ */ import_react11.default.createElement("span", null, doc.name)), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-icon-btn", onClick: onClose, "aria-label": "关闭文档工具" }, "×")), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-tabs", role: "tablist", "aria-label": "文档工具分类" }, [
+  } }, /* @__PURE__ */ import_react12.default.createElement("section", { className: "pdfs-dt-modal", role: "dialog", "aria-modal": "true", "aria-label": "文档工具" }, /* @__PURE__ */ import_react12.default.createElement("header", { className: "pdfs-dt-head" }, /* @__PURE__ */ import_react12.default.createElement("div", null, /* @__PURE__ */ import_react12.default.createElement("strong", null, "文档工具"), /* @__PURE__ */ import_react12.default.createElement("span", null, doc.name)), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-icon-btn", onClick: onClose, "aria-label": "关闭文档工具" }, "×")), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-tabs", role: "tablist", "aria-label": "文档工具分类" }, [
     ["bookmarks", "书签"],
     ["organize", "页面组织"],
     ["review", "评论与批准"],
     ["forms", "表单与签名"],
     ["protect", "保护与脱敏"],
     ["create", "新建 PDF"]
-  ].map(([id, label]) => /* @__PURE__ */ import_react11.default.createElement(
+  ].map(([id, label]) => /* @__PURE__ */ import_react12.default.createElement(
     "button",
     {
       key: id,
@@ -90588,7 +90624,7 @@ function DocumentTools({
       onClick: () => setTab(id)
     },
     label
-  ))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-body" }, tab === "bookmarks" ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-pane" }, /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "书签会保存为 PDF 的大纲，可从这里或左侧页面栏快速跳到你关心的章节。"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-row" }, /* @__PURE__ */ import_react11.default.createElement("input", { className: "pdfs-input", value: bookmarkTitle, onChange: (event) => setBookmarkTitle(event.target.value), placeholder: `书签标题（默认：第 ${currentIndex + 1} 页）`, "aria-label": "新书签标题" }), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: addBookmark }, "添加当前页书签")), !bookmarks.length ? /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-empty" }, "还没有书签。读到这里时加一个，回来可以直接跳到那一页。") : /* @__PURE__ */ import_react11.default.createElement("ul", { className: "pdfs-dt-list" }, bookmarks.map((item, index) => /* @__PURE__ */ import_react11.default.createElement("li", { key: item.id, className: "pdfs-dt-item" }, /* @__PURE__ */ import_react11.default.createElement("span", { className: "pdfs-dt-ord" }, index + 1), /* @__PURE__ */ import_react11.default.createElement(
+  ))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-body" }, tab === "bookmarks" ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-pane" }, /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "书签会保存为 PDF 的大纲，可从这里或左侧页面栏快速跳到你关心的章节。"), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-row" }, /* @__PURE__ */ import_react12.default.createElement("input", { className: "pdfs-input", value: bookmarkTitle, onChange: (event) => setBookmarkTitle(event.target.value), placeholder: `书签标题（默认：第 ${currentIndex + 1} 页）`, "aria-label": "新书签标题" }), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: addBookmark }, "添加当前页书签")), !bookmarks.length ? /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-empty" }, "还没有书签。读到这里时加一个，回来可以直接跳到那一页。") : /* @__PURE__ */ import_react12.default.createElement("ul", { className: "pdfs-dt-list" }, bookmarks.map((item, index) => /* @__PURE__ */ import_react12.default.createElement("li", { key: item.id, className: "pdfs-dt-item" }, /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-dt-ord" }, index + 1), /* @__PURE__ */ import_react12.default.createElement(
     "input",
     {
       className: "pdfs-input",
@@ -90596,7 +90632,7 @@ function DocumentTools({
       "aria-label": `书签 ${index + 1} 标题`,
       onChange: (event) => updateBookmark(item.id, { title: event.target.value })
     }
-  ), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => onGoPage(item.pageId) }, "第 ", pageNumberFor(item.pageId, pages), " 页"), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => removeBookmark(item.id) }, "删除"))))) : null, tab === "organize" ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-pane" }, /* @__PURE__ */ import_react11.default.createElement("h4", null, "合并其它 PDF"), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "按选择顺序把其它 PDF 接在当前编辑结果后面，合并结果会作为新文件下载。当前文档的旋转、批注、表单值、书签会保留；其他文件的交互表单与书签不会合并。"), /* @__PURE__ */ import_react11.default.createElement("input", { ref: mergeRef, type: "file", accept: "application/pdf,.pdf", multiple: true, "aria-label": "选择要合并的 PDF", onChange: (event) => setMergeFiles(Array.from(event.target.files || [])) }), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn", disabled: busy || !mergeFiles?.length, onClick: () => onMerge(mergeFiles) }, "合并选中的 ", mergeFiles?.length || 0, " 个 PDF"), /* @__PURE__ */ import_react11.default.createElement("hr", null), /* @__PURE__ */ import_react11.default.createElement("h4", null, "拆分当前文档"), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "分号或换行分隔每个输出；逗号分隔同一份中的页面，例如 ", /* @__PURE__ */ import_react11.default.createElement("code", null, "1-3; 4,6-8"), "。拆分前会先应用当前的页面顺序与批注。"), /* @__PURE__ */ import_react11.default.createElement(
+  ), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => onGoPage(item.pageId) }, "第 ", pageNumberFor(item.pageId, pages), " 页"), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => removeBookmark(item.id) }, "删除"))))) : null, tab === "organize" ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-pane" }, /* @__PURE__ */ import_react12.default.createElement("h4", null, "合并其它 PDF"), /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "按选择顺序把其它 PDF 接在当前编辑结果后面，合并结果会作为新文件下载。当前文档的旋转、批注、表单值、书签会保留；其他文件的交互表单与书签不会合并。"), /* @__PURE__ */ import_react12.default.createElement("input", { ref: mergeRef, type: "file", accept: "application/pdf,.pdf", multiple: true, "aria-label": "选择要合并的 PDF", onChange: (event) => setMergeFiles(Array.from(event.target.files || [])) }), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn", disabled: busy || !mergeFiles?.length, onClick: () => onMerge(mergeFiles) }, "合并选中的 ", mergeFiles?.length || 0, " 个 PDF"), /* @__PURE__ */ import_react12.default.createElement("hr", null), /* @__PURE__ */ import_react12.default.createElement("h4", null, "拆分当前文档"), /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "分号或换行分隔每个输出；逗号分隔同一份中的页面，例如 ", /* @__PURE__ */ import_react12.default.createElement("code", null, "1-3; 4,6-8"), "。拆分前会先应用当前的页面顺序与批注。"), /* @__PURE__ */ import_react12.default.createElement(
     "textarea",
     {
       className: "pdfs-dt-textarea",
@@ -90608,20 +90644,20 @@ function DocumentTools({
       },
       rows: 3
     }
-  ), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn", disabled: busy, onClick: () => onSplit(splitSpec) }, "按页码拆分并下载")) : null, tab === "review" ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-pane" }, /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "对带评论的批注逐条标记批准、驳回或已解决。状态会随当前编辑保留，并写入导出的 PDF 批注状态。已统计批准 ", approvedCount, " 条。"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-row" }, /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn", onClick: () => onSetReview(null, "approved") }, "全部批准"), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => onSetReview(null, "") }, "清除全部审批")), !commented.length ? /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-empty" }, "还没有带评论的批注。先框选原文并添加文字标记（高亮、下划线、波浪线或删除线），写下评论后再来审批。") : /* @__PURE__ */ import_react11.default.createElement("ul", { className: "pdfs-dt-list" }, commented.map((ann) => /* @__PURE__ */ import_react11.default.createElement("li", { key: ann.id, className: "pdfs-dt-item pdfs-dt-comment" }, /* @__PURE__ */ import_react11.default.createElement("div", null, /* @__PURE__ */ import_react11.default.createElement("strong", null, "第 ", pageNumberFor(ann.page, pages), " 页"), /* @__PURE__ */ import_react11.default.createElement("span", null, ann.type === "markup" ? "文字标记" : ann.type === "text" ? "文本框" : "图形批注"), /* @__PURE__ */ import_react11.default.createElement("p", null, ann.comment || "（无文字评论）")), /* @__PURE__ */ import_react11.default.createElement(
+  ), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn", disabled: busy, onClick: () => onSplit(splitSpec) }, "按页码拆分并下载")) : null, tab === "review" ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-pane" }, /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "对带评论的批注逐条标记批准、驳回或已解决。状态会随当前编辑保留，并写入导出的 PDF 批注状态。已统计批准 ", approvedCount, " 条。"), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-row" }, /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn", onClick: () => onSetReview(null, "approved") }, "全部批准"), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => onSetReview(null, "") }, "清除全部审批")), !commented.length ? /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-empty" }, "还没有带评论的批注。先框选原文并添加文字标记（高亮、下划线、波浪线或删除线），写下评论后再来审批。") : /* @__PURE__ */ import_react12.default.createElement("ul", { className: "pdfs-dt-list" }, commented.map((ann) => /* @__PURE__ */ import_react12.default.createElement("li", { key: ann.id, className: "pdfs-dt-item pdfs-dt-comment" }, /* @__PURE__ */ import_react12.default.createElement("div", null, /* @__PURE__ */ import_react12.default.createElement("strong", null, "第 ", pageNumberFor(ann.page, pages), " 页"), /* @__PURE__ */ import_react12.default.createElement("span", null, ann.type === "markup" ? "文字标记" : ann.type === "text" ? "文本框" : "图形批注"), /* @__PURE__ */ import_react12.default.createElement("p", null, ann.comment || "（无文字评论）")), /* @__PURE__ */ import_react12.default.createElement(
     "select",
     {
       "aria-label": `审批状态：${ann.comment || ann.id}`,
       value: ann.reviewStatus || "",
       onChange: (event) => onSetReview(ann.id, event.target.value)
     },
-    /* @__PURE__ */ import_react11.default.createElement("option", { value: "" }, "待处理"),
-    /* @__PURE__ */ import_react11.default.createElement("option", { value: "approved" }, "批准"),
-    /* @__PURE__ */ import_react11.default.createElement("option", { value: "rejected" }, "驳回"),
-    /* @__PURE__ */ import_react11.default.createElement("option", { value: "resolved" }, "已解决")
-  ), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => onGoPage(ann.page) }, "定位"))))) : null, tab === "forms" ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-pane" }, /* @__PURE__ */ import_react11.default.createElement("h4", null, "可填写表单"), fieldsLoading ? /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-empty" }, "正在读取 PDF 表单字段…") : null, fieldsError ? /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-error" }, fieldsError) : null, !fieldsLoading && !fieldsError && !fields.length ? /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-empty" }, "这个 PDF 没有可填写的 AcroForm 文本、勾选项或选择项。平面 PDF 不会自动变成可填表单。") : null, fields.length ? /* @__PURE__ */ import_react11.default.createElement(import_react11.default.Fragment, null, /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-form" }, fields.map((field) => {
+    /* @__PURE__ */ import_react12.default.createElement("option", { value: "" }, "待处理"),
+    /* @__PURE__ */ import_react12.default.createElement("option", { value: "approved" }, "批准"),
+    /* @__PURE__ */ import_react12.default.createElement("option", { value: "rejected" }, "驳回"),
+    /* @__PURE__ */ import_react12.default.createElement("option", { value: "resolved" }, "已解决")
+  ), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => onGoPage(ann.page) }, "定位"))))) : null, tab === "forms" ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-pane" }, /* @__PURE__ */ import_react12.default.createElement("h4", null, "可填写表单"), fieldsLoading ? /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-empty" }, "正在读取 PDF 表单字段…") : null, fieldsError ? /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-error" }, fieldsError) : null, !fieldsLoading && !fieldsError && !fields.length ? /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-empty" }, "这个 PDF 没有可填写的 AcroForm 文本、勾选项或选择项。平面 PDF 不会自动变成可填表单。") : null, fields.length ? /* @__PURE__ */ import_react12.default.createElement(import_react12.default.Fragment, null, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-form" }, fields.map((field) => {
     const value = formValues[field.name] ?? (field.type === "checkbox" ? false : field.type === "radio" ? "" : Array.isArray(field.value) ? field.value : "");
-    if (field.type === "checkbox") return /* @__PURE__ */ import_react11.default.createElement("label", { key: field.name, className: "pdfs-dt-field pdfs-dt-check" }, /* @__PURE__ */ import_react11.default.createElement(
+    if (field.type === "checkbox") return /* @__PURE__ */ import_react12.default.createElement("label", { key: field.name, className: "pdfs-dt-field pdfs-dt-check" }, /* @__PURE__ */ import_react12.default.createElement(
       "input",
       {
         type: "checkbox",
@@ -90633,7 +90669,7 @@ function DocumentTools({
     if (field.type === "dropdown" || field.type === "radio" || field.type === "optionlist") {
       const multiple = field.type === "optionlist";
       const selectedValue = multiple ? Array.isArray(value) ? value : [] : String(value ?? "");
-      return /* @__PURE__ */ import_react11.default.createElement("label", { key: field.name, className: "pdfs-dt-field" }, /* @__PURE__ */ import_react11.default.createElement("span", null, field.name, " ", /* @__PURE__ */ import_react11.default.createElement("em", null, TYPE_LABELS[field.type])), /* @__PURE__ */ import_react11.default.createElement(
+      return /* @__PURE__ */ import_react12.default.createElement("label", { key: field.name, className: "pdfs-dt-field" }, /* @__PURE__ */ import_react12.default.createElement("span", null, field.name, " ", /* @__PURE__ */ import_react12.default.createElement("em", null, TYPE_LABELS[field.type])), /* @__PURE__ */ import_react12.default.createElement(
         "select",
         {
           multiple,
@@ -90641,15 +90677,15 @@ function DocumentTools({
           disabled: field.readOnly,
           onChange: (event) => updateFormValue(field, multiple ? Array.from(event.target.selectedOptions, (o) => o.value) : event.target.value)
         },
-        !multiple ? /* @__PURE__ */ import_react11.default.createElement("option", { value: "" }, "（未选择）") : null,
-        field.options.map((option) => /* @__PURE__ */ import_react11.default.createElement("option", { key: option, value: option }, option))
+        !multiple ? /* @__PURE__ */ import_react12.default.createElement("option", { value: "" }, "（未选择）") : null,
+        field.options.map((option) => /* @__PURE__ */ import_react12.default.createElement("option", { key: option, value: option }, option))
       ));
     }
-    return /* @__PURE__ */ import_react11.default.createElement("label", { key: field.name, className: "pdfs-dt-field" }, /* @__PURE__ */ import_react11.default.createElement("span", null, field.name), field.multiline ? /* @__PURE__ */ import_react11.default.createElement("textarea", { rows: 2, value: String(value ?? ""), disabled: field.readOnly, onChange: (event) => updateFormValue(field, event.target.value) }) : /* @__PURE__ */ import_react11.default.createElement("input", { value: String(value ?? ""), disabled: field.readOnly, onChange: (event) => updateFormValue(field, event.target.value) }));
-  })), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-row" }, /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: saveFormValues }, "写入表单（保存后生效）"), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: clearFormValues }, "清空填写"))) : null, /* @__PURE__ */ import_react11.default.createElement("hr", null), /* @__PURE__ */ import_react11.default.createElement("h4", null, "在页面上签名"), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "写入可编辑的签名文字，位置在当前页左下；签名只是页面上的文字，不是数字证书，也不会自动认证身份。可以像文本一样移动、修改或删除。"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-row" }, /* @__PURE__ */ import_react11.default.createElement("input", { className: "pdfs-input", placeholder: "输入签名文字，例如：王某某", value: signatureText, onChange: (event) => setSignatureText(event.target.value), "aria-label": "签名文字" }), /* @__PURE__ */ import_react11.default.createElement("select", { "aria-label": "签名位置", value: signaturePlace, onChange: (event) => setSignaturePlace(event.target.value) }, /* @__PURE__ */ import_react11.default.createElement("option", { value: "current" }, "当前页左下")), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn", onClick: () => {
+    return /* @__PURE__ */ import_react12.default.createElement("label", { key: field.name, className: "pdfs-dt-field" }, /* @__PURE__ */ import_react12.default.createElement("span", null, field.name), field.multiline ? /* @__PURE__ */ import_react12.default.createElement("textarea", { rows: 2, value: String(value ?? ""), disabled: field.readOnly, onChange: (event) => updateFormValue(field, event.target.value) }) : /* @__PURE__ */ import_react12.default.createElement("input", { value: String(value ?? ""), disabled: field.readOnly, onChange: (event) => updateFormValue(field, event.target.value) }));
+  })), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-row" }, /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: saveFormValues }, "写入表单（保存后生效）"), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: clearFormValues }, "清空填写"))) : null, /* @__PURE__ */ import_react12.default.createElement("hr", null), /* @__PURE__ */ import_react12.default.createElement("h4", null, "在页面上签名"), /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "写入可编辑的签名文字，位置在当前页左下；签名只是页面上的文字，不是数字证书，也不会自动认证身份。可以像文本一样移动、修改或删除。"), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-row" }, /* @__PURE__ */ import_react12.default.createElement("input", { className: "pdfs-input", placeholder: "输入签名文字，例如：王某某", value: signatureText, onChange: (event) => setSignatureText(event.target.value), "aria-label": "签名文字" }), /* @__PURE__ */ import_react12.default.createElement("select", { "aria-label": "签名位置", value: signaturePlace, onChange: (event) => setSignaturePlace(event.target.value) }, /* @__PURE__ */ import_react12.default.createElement("option", { value: "current" }, "当前页左下")), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn", onClick: () => {
     onAddSignature(signatureText, signaturePlace);
     setSignatureText("");
-  } }, "添加签名")), /* @__PURE__ */ import_react11.default.createElement("hr", null), /* @__PURE__ */ import_react11.default.createElement("h4", null, "数字证书签名（PKCS#7 / X.509）"), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "用本地 .p12 或 .pfx 证书给当前编辑结果添加真实的数字签名，签名区位于当前页右下角。证书和密码只在本机 DSH 后端处理，不会上传到云端；原文件不会被改写。阅读器是否显示“签名有效”取决于它是否信任你的证书（自签名证书通常显示“签名有效性未知”）。"), /* @__PURE__ */ import_react11.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react11.default.createElement("span", null, "证书文件（.p12 / .pfx）"), /* @__PURE__ */ import_react11.default.createElement(
+  } }, "添加签名")), /* @__PURE__ */ import_react12.default.createElement("hr", null), /* @__PURE__ */ import_react12.default.createElement("h4", null, "数字证书签名（PKCS#7 / X.509）"), /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "用本地 .p12 或 .pfx 证书给当前编辑结果添加真实的数字签名，签名区位于当前页右下角。证书和密码只在本机 DSH 后端处理，不会上传到云端；原文件不会被改写。阅读器是否显示“签名有效”取决于它是否信任你的证书（自签名证书通常显示“签名有效性未知”）。"), /* @__PURE__ */ import_react12.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "证书文件（.p12 / .pfx）"), /* @__PURE__ */ import_react12.default.createElement(
     "input",
     {
       ref: certificateRef,
@@ -90661,7 +90697,7 @@ function DocumentTools({
         setCertificateError("");
       }
     }
-  )), certificateFile ? /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "已选择：", certificateFile.name) : null, /* @__PURE__ */ import_react11.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react11.default.createElement("span", null, "证书密码"), /* @__PURE__ */ import_react11.default.createElement(
+  )), certificateFile ? /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "已选择：", certificateFile.name) : null, /* @__PURE__ */ import_react12.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "证书密码"), /* @__PURE__ */ import_react12.default.createElement(
     "input",
     {
       type: "password",
@@ -90673,7 +90709,7 @@ function DocumentTools({
       },
       "aria-label": "PDF 数字证书密码"
     }
-  )), /* @__PURE__ */ import_react11.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react11.default.createElement("span", null, "签名原因（可选）"), /* @__PURE__ */ import_react11.default.createElement(
+  )), /* @__PURE__ */ import_react12.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "签名原因（可选）"), /* @__PURE__ */ import_react12.default.createElement(
     "input",
     {
       className: "pdfs-input",
@@ -90683,7 +90719,7 @@ function DocumentTools({
       placeholder: "例如：已核对最终版本",
       "aria-label": "证书签名原因"
     }
-  )), certificateError ? /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-error", role: "alert" }, certificateError) : null, /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", disabled: busy, onClick: signWithCertificate }, "添加证书签名并下载副本")) : null, tab === "protect" ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-pane" }, /* @__PURE__ */ import_react11.default.createElement("h4", null, "脱敏遮盖"), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "先用矩形或椭圆工具框选敏感内容，再选中它并点“标记为脱敏”。脱敏形状始终不透明黑色，不带边框。"), selected ? /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "当前选中：", selected.type === "rect" ? "矩形" : selected.type === "ellipse" ? "椭圆" : "其它批注", "，", selected.redact ? "已标记为脱敏" : "尚未标记为脱敏", "。") : /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-empty" }, "当前没有选中的矩形或椭圆。"), /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-row" }, /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn", disabled: !selected || selected.type !== "rect" && selected.type !== "ellipse", onClick: () => onRedactSelected(true) }, "标记为脱敏"), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", disabled: !selected?.redact, onClick: () => onRedactSelected(false) }, "取消脱敏")), /* @__PURE__ */ import_react11.default.createElement("hr", null), /* @__PURE__ */ import_react11.default.createElement("h4", null, "生成不可还原的脱敏副本"), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "导出前会把含脱敏标记的页面转成不透明图片再写回 PDF，从而移除这些页底下原有的文字、图片和批注层。页面方向、其它附件和链接可能变成平面图像；原文件不会被改写。"), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", disabled: busy || !annotations.some((ann) => ann.redact && ann.page === currentPageId), onClick: onExportSanitized }, "下载脱敏副本"), /* @__PURE__ */ import_react11.default.createElement("hr", null), /* @__PURE__ */ import_react11.default.createElement("h4", null, "文件密码"), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "给当前编辑内容生成一个新的加密副本（AES-256）。打开密码用来打开文件；所有者密码用于权限控制，留空时沿用打开密码。权限由 PDF 阅读器遵守，不是防截屏或防转存的 DRM。"), /* @__PURE__ */ import_react11.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react11.default.createElement("span", null, "打开密码"), /* @__PURE__ */ import_react11.default.createElement("input", { type: "password", autoComplete: "new-password", value: protectPassword, onChange: (event) => setProtectPassword(event.target.value), "aria-label": "PDF 打开密码" })), /* @__PURE__ */ import_react11.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react11.default.createElement("span", null, "再输一次打开密码"), /* @__PURE__ */ import_react11.default.createElement("input", { type: "password", autoComplete: "new-password", value: protectConfirm, onChange: (event) => setProtectConfirm(event.target.value), "aria-label": "确认 PDF 打开密码" })), /* @__PURE__ */ import_react11.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react11.default.createElement("span", null, "所有者密码（可选）"), /* @__PURE__ */ import_react11.default.createElement("input", { type: "password", autoComplete: "new-password", value: protectOwner, onChange: (event) => setProtectOwner(event.target.value), "aria-label": "PDF 所有者密码" })), /* @__PURE__ */ import_react11.default.createElement("fieldset", { className: "pdfs-dt-permissions" }, /* @__PURE__ */ import_react11.default.createElement("legend", null, "允许的操作"), /* @__PURE__ */ import_react11.default.createElement("label", null, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", checked: protectAllowed.print, onChange: () => toggleProtectAllowed("print") }), "打印"), /* @__PURE__ */ import_react11.default.createElement("label", null, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", checked: protectAllowed.copy, onChange: () => toggleProtectAllowed("copy") }), "复制文字和图像"), /* @__PURE__ */ import_react11.default.createElement("label", null, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", checked: protectAllowed.modify, onChange: () => toggleProtectAllowed("modify") }), "修改内容"), /* @__PURE__ */ import_react11.default.createElement("label", null, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", checked: protectAllowed.annotate, onChange: () => toggleProtectAllowed("annotate") }), "添加或修改批注"), /* @__PURE__ */ import_react11.default.createElement("label", null, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", checked: protectAllowed.forms, onChange: () => toggleProtectAllowed("forms") }), "填写表单"), /* @__PURE__ */ import_react11.default.createElement("label", null, /* @__PURE__ */ import_react11.default.createElement("input", { type: "checkbox", checked: protectAllowed.assemble, onChange: () => toggleProtectAllowed("assemble") }), "组装页面")), protectError ? /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-error", role: "alert" }, protectError) : null, /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", disabled: busy, onClick: protectFromForm }, "下载受密码保护的副本")) : null, tab === "create" ? /* @__PURE__ */ import_react11.default.createElement("div", { className: "pdfs-dt-pane" }, /* @__PURE__ */ import_react11.default.createElement("h4", null, "从其它内容创建 PDF"), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "创建一个新的未命名 PDF，并作为单独标签打开。文本排版使用当前的中文字体，文字可选择。创建的 PDF 会像其它本地 PDF 一样，可保存或下载。"), /* @__PURE__ */ import_react11.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react11.default.createElement("span", null, "来源"), /* @__PURE__ */ import_react11.default.createElement("select", { value: createKind, onChange: (event) => setCreateKind(event.target.value), "aria-label": "创建 PDF 的来源" }, /* @__PURE__ */ import_react11.default.createElement("option", { value: "blank" }, "空白页"), /* @__PURE__ */ import_react11.default.createElement("option", { value: "images" }, "图片（PNG / JPEG，每张一页）"), /* @__PURE__ */ import_react11.default.createElement("option", { value: "txt" }, "TXT 文本"), /* @__PURE__ */ import_react11.default.createElement("option", { value: "md" }, "Markdown"), /* @__PURE__ */ import_react11.default.createElement("option", { value: "docx" }, "Word（.docx，Microsoft Office 原版式）"), /* @__PURE__ */ import_react11.default.createElement("option", { value: "doc" }, "Word（旧版 .doc，Microsoft Office 原版式）"), /* @__PURE__ */ import_react11.default.createElement("option", { value: "pptx" }, "PowerPoint（.pptx，Microsoft Office 原版式）"), /* @__PURE__ */ import_react11.default.createElement("option", { value: "ppt" }, "PowerPoint（旧版 .ppt，Microsoft Office 原版式）"))), createKind === "txt" || createKind === "md" ? /* @__PURE__ */ import_react11.default.createElement(
+  )), certificateError ? /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-error", role: "alert" }, certificateError) : null, /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", disabled: busy, onClick: signWithCertificate }, "添加证书签名并下载副本")) : null, tab === "protect" ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-pane" }, /* @__PURE__ */ import_react12.default.createElement("h4", null, "脱敏遮盖"), /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "先用矩形或椭圆工具框选敏感内容，再选中它并点“标记为脱敏”。脱敏形状始终不透明黑色，不带边框。"), selected ? /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "当前选中：", selected.type === "rect" ? "矩形" : selected.type === "ellipse" ? "椭圆" : "其它批注", "，", selected.redact ? "已标记为脱敏" : "尚未标记为脱敏", "。") : /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-empty" }, "当前没有选中的矩形或椭圆。"), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-row" }, /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn", disabled: !selected || selected.type !== "rect" && selected.type !== "ellipse", onClick: () => onRedactSelected(true) }, "标记为脱敏"), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", disabled: !selected?.redact, onClick: () => onRedactSelected(false) }, "取消脱敏")), /* @__PURE__ */ import_react12.default.createElement("hr", null), /* @__PURE__ */ import_react12.default.createElement("h4", null, "生成不可还原的脱敏副本"), /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "导出前会把含脱敏标记的页面转成不透明图片再写回 PDF，从而移除这些页底下原有的文字、图片和批注层。页面方向、其它附件和链接可能变成平面图像；原文件不会被改写。"), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", disabled: busy || !annotations.some((ann) => ann.redact && ann.page === currentPageId), onClick: onExportSanitized }, "下载脱敏副本"), /* @__PURE__ */ import_react12.default.createElement("hr", null), /* @__PURE__ */ import_react12.default.createElement("h4", null, "文件密码"), /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "给当前编辑内容生成一个新的加密副本（AES-256）。打开密码用来打开文件；所有者密码用于权限控制，留空时沿用打开密码。权限由 PDF 阅读器遵守，不是防截屏或防转存的 DRM。"), /* @__PURE__ */ import_react12.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "打开密码"), /* @__PURE__ */ import_react12.default.createElement("input", { type: "password", autoComplete: "new-password", value: protectPassword, onChange: (event) => setProtectPassword(event.target.value), "aria-label": "PDF 打开密码" })), /* @__PURE__ */ import_react12.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "再输一次打开密码"), /* @__PURE__ */ import_react12.default.createElement("input", { type: "password", autoComplete: "new-password", value: protectConfirm, onChange: (event) => setProtectConfirm(event.target.value), "aria-label": "确认 PDF 打开密码" })), /* @__PURE__ */ import_react12.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "所有者密码（可选）"), /* @__PURE__ */ import_react12.default.createElement("input", { type: "password", autoComplete: "new-password", value: protectOwner, onChange: (event) => setProtectOwner(event.target.value), "aria-label": "PDF 所有者密码" })), /* @__PURE__ */ import_react12.default.createElement("fieldset", { className: "pdfs-dt-permissions" }, /* @__PURE__ */ import_react12.default.createElement("legend", null, "允许的操作"), /* @__PURE__ */ import_react12.default.createElement("label", null, /* @__PURE__ */ import_react12.default.createElement("input", { type: "checkbox", checked: protectAllowed.print, onChange: () => toggleProtectAllowed("print") }), "打印"), /* @__PURE__ */ import_react12.default.createElement("label", null, /* @__PURE__ */ import_react12.default.createElement("input", { type: "checkbox", checked: protectAllowed.copy, onChange: () => toggleProtectAllowed("copy") }), "复制文字和图像"), /* @__PURE__ */ import_react12.default.createElement("label", null, /* @__PURE__ */ import_react12.default.createElement("input", { type: "checkbox", checked: protectAllowed.modify, onChange: () => toggleProtectAllowed("modify") }), "修改内容"), /* @__PURE__ */ import_react12.default.createElement("label", null, /* @__PURE__ */ import_react12.default.createElement("input", { type: "checkbox", checked: protectAllowed.annotate, onChange: () => toggleProtectAllowed("annotate") }), "添加或修改批注"), /* @__PURE__ */ import_react12.default.createElement("label", null, /* @__PURE__ */ import_react12.default.createElement("input", { type: "checkbox", checked: protectAllowed.forms, onChange: () => toggleProtectAllowed("forms") }), "填写表单"), /* @__PURE__ */ import_react12.default.createElement("label", null, /* @__PURE__ */ import_react12.default.createElement("input", { type: "checkbox", checked: protectAllowed.assemble, onChange: () => toggleProtectAllowed("assemble") }), "组装页面")), protectError ? /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-error", role: "alert" }, protectError) : null, /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", disabled: busy, onClick: protectFromForm }, "下载受密码保护的副本")) : null, tab === "create" ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-dt-pane" }, /* @__PURE__ */ import_react12.default.createElement("h4", null, "从其它内容创建 PDF"), /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "创建一个新的未命名 PDF，并作为单独标签打开。文本排版使用当前的中文字体，文字可选择。创建的 PDF 会像其它本地 PDF 一样，可保存或下载。"), /* @__PURE__ */ import_react12.default.createElement("label", { className: "pdfs-dt-field" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "来源"), /* @__PURE__ */ import_react12.default.createElement("select", { value: createKind, onChange: (event) => setCreateKind(event.target.value), "aria-label": "创建 PDF 的来源" }, /* @__PURE__ */ import_react12.default.createElement("option", { value: "blank" }, "空白页"), /* @__PURE__ */ import_react12.default.createElement("option", { value: "images" }, "图片（PNG / JPEG，每张一页）"), /* @__PURE__ */ import_react12.default.createElement("option", { value: "txt" }, "TXT 文本"), /* @__PURE__ */ import_react12.default.createElement("option", { value: "md" }, "Markdown"), /* @__PURE__ */ import_react12.default.createElement("option", { value: "docx" }, "Word（.docx，Microsoft Office 原版式）"), /* @__PURE__ */ import_react12.default.createElement("option", { value: "doc" }, "Word（旧版 .doc，Microsoft Office 原版式）"), /* @__PURE__ */ import_react12.default.createElement("option", { value: "pptx" }, "PowerPoint（.pptx，Microsoft Office 原版式）"), /* @__PURE__ */ import_react12.default.createElement("option", { value: "ppt" }, "PowerPoint（旧版 .ppt，Microsoft Office 原版式）"))), createKind === "txt" || createKind === "md" ? /* @__PURE__ */ import_react12.default.createElement(
     "textarea",
     {
       className: "pdfs-dt-textarea",
@@ -90693,7 +90729,7 @@ function DocumentTools({
       placeholder: createKind === "md" ? "# 标题\n\n输入 Markdown，会转换为可选择的排版文本" : "输入文本，每个换行都会保留",
       "aria-label": "PDF 正文"
     }
-  ) : null, ["images", "docx", "doc", "pptx", "ppt"].includes(createKind) ? /* @__PURE__ */ import_react11.default.createElement(
+  ) : null, ["images", "docx", "doc", "pptx", "ppt"].includes(createKind) ? /* @__PURE__ */ import_react12.default.createElement(
     "input",
     {
       ref: createFileRef,
@@ -90702,7 +90738,7 @@ function DocumentTools({
       accept: createKind === "images" ? "image/png,image/jpeg,.png,.jpg,.jpeg" : createKind === "docx" ? ".docx" : createKind === "doc" ? ".doc" : createKind === "pptx" ? ".pptx" : ".ppt",
       multiple: createKind === "images"
     }
-  ) : null, /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", disabled: busy, onClick: createFromForm }, "创建并打开 PDF"), /* @__PURE__ */ import_react11.default.createElement("p", { className: "pdfs-dt-help" }, "在装有 Microsoft Office 的 Windows 上，Word/PowerPoint（含旧版 .doc/.ppt）会优先用本机 Office 导出，保留原版式、图片、表格和图表（转换在本机完成，不上传）。Office 不可用或转换失败时，.docx/.pptx 才回退到纯文字重建，并会明确提示。图片创建按原始比例缩放，不识别图片文字。")) : null)));
+  ) : null, /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", disabled: busy, onClick: createFromForm }, "创建并打开 PDF"), /* @__PURE__ */ import_react12.default.createElement("p", { className: "pdfs-dt-help" }, "在装有 Microsoft Office 的 Windows 上，Word/PowerPoint（含旧版 .doc/.ppt）会优先用本机 Office 导出，保留原版式、图片、表格和图表（转换在本机完成，不上传）。Office 不可用或转换失败时，.docx/.pptx 才回退到纯文字重建，并会明确提示。图片创建按原始比例缩放，不识别图片文字。")) : null)));
 }
 
 // src/page-organize.js
@@ -91369,6 +91405,36 @@ async function createImportPdf(options = {}) {
   }
 }
 
+// src/external-open-client.js
+var pending = [];
+var listeners2 = /* @__PURE__ */ new Set();
+function deliverExternalOpen(request) {
+  if (!request || typeof request.path !== "string") return;
+  pending.push(request);
+  for (const listener of Array.from(listeners2)) {
+    try {
+      listener(request);
+    } catch {
+    }
+  }
+}
+function consumePendingExternalOpen() {
+  return pending.length ? pending.shift() : null;
+}
+function subscribeExternalOpen(listener) {
+  listeners2.add(listener);
+  return () => listeners2.delete(listener);
+}
+async function pollExternalOpenOnce() {
+  const response = await fetch("/api/pdf-studio/external-open/next", { cache: "no-store" });
+  if (response.status === 204) return null;
+  if (!response.ok) return null;
+  const body = await response.json().catch(() => null);
+  if (!body?.request?.path) return null;
+  deliverExternalOpen(body.request);
+  return body.request;
+}
+
 // src/styles.css
 var styles_default = `/* DSH PDF Studio — a calm, paper-like PDF workspace.
    All rules are scoped under .pdfs-root so the plugin cannot leak into the host. */
@@ -91582,6 +91648,7 @@ var styles_default = `/* DSH PDF Studio — a calm, paper-like PDF workspace.
   letter-spacing: -.04em;
   box-shadow: 0 14px 30px color-mix(in srgb, var(--pdfs-accent) 30%, transparent), inset 0 1px 0 rgba(255, 255, 255, .25);
 }
+.pdfs-boot-mark-studio { overflow: hidden; background: transparent; box-shadow: 0 14px 30px rgba(9, 22, 37, .24); }
 .pdfs-boot-mark-error { background: var(--pdfs-danger-strong); box-shadow: 0 14px 30px color-mix(in srgb, var(--pdfs-danger-strong) 26%, transparent); }
 .pdfs-boot-title { font-family: var(--pdfs-display); font-size: 18px; font-weight: 700; letter-spacing: -.015em; }
 .pdfs-boot p { max-width: 460px; color: var(--pdfs-text3); font-size: 12px; line-height: 1.75; text-align: center; }
@@ -91791,9 +91858,10 @@ var styles_default = `/* DSH PDF Studio — a calm, paper-like PDF workspace.
   display: grid; place-items: center;
   width: 31px; height: 31px;
   border-radius: 9px;
-  background: linear-gradient(145deg, var(--pdfs-accent-strong), color-mix(in srgb, var(--pdfs-accent-strong) 82%, #000000));
+  overflow: hidden;
+  background: transparent;
   color: #ffffff;
-  box-shadow: 0 5px 12px color-mix(in srgb, var(--pdfs-accent) 23%, transparent), inset 0 1px 0 rgba(255, 255, 255, .22);
+  box-shadow: 0 5px 12px rgba(9, 22, 37, .18);
 }
 .pdfs-brand-name { color: var(--pdfs-text); font-family: var(--pdfs-display); font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
 .pdfs-topbar-sep { flex: none; width: 1px; height: 21px; background: var(--pdfs-border); }
@@ -92469,6 +92537,45 @@ var styles_default = `/* DSH PDF Studio — a calm, paper-like PDF workspace.
 .pdfs-conflict-path { display: flex; align-items: center; gap: 7px; margin-top: 10px; padding: 8px 10px; border: 1px solid var(--pdfs-border); border-radius: 8px; background: var(--pdfs-surface-2); color: var(--pdfs-text2); font-family: var(--pdfs-mono); font-size: 10.5px; line-height: 1.6; word-break: break-all; }
 .pdfs-conflict-path svg { color: var(--pdfs-text3); }
 .pdfs-modal .pdfs-btn-ghost { background: transparent; }
+.pdfs-external-dialog-backdrop {
+  position: fixed; inset: 0; z-index: 2147482100;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: color-mix(in srgb, #191919 44%, transparent);
+  backdrop-filter: blur(4px);
+  animation: pdfs-fade .15s ease-out;
+}
+.pdfs-external-dialog {
+  width: min(560px, 100%);
+  padding: 22px 22px 18px;
+  border: 1px solid var(--pdfs-border-strong);
+  border-radius: 16px;
+  background: var(--pdfs-surface);
+  color: var(--pdfs-text);
+  box-shadow: 0 28px 80px rgba(14, 14, 14, .33), 0 3px 12px rgba(14, 14, 14, .15);
+  animation: pdfs-pop .18s ease-out;
+}
+.pdfs-external-dialog h2 {
+  margin: 0 0 10px;
+  font-family: var(--pdfs-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.35;
+}
+.pdfs-external-dialog p {
+  margin: 0;
+  color: var(--pdfs-text2);
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+.pdfs-external-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.pdfs-external-dialog-actions .pdfs-btn { white-space: nowrap; }
 
 /* file browser */
 .pdfs-file-browser { max-width: 100%; height: min(650px, 88vh); }
@@ -94317,68 +94424,70 @@ function decodeHeader(value) {
   }
 }
 function App({ agentHost } = {}) {
-  const [meta, setMeta] = (0, import_react12.useState)(null);
-  const [bootState, setBootState] = (0, import_react12.useState)("loading");
-  const [bootError, setBootError] = (0, import_react12.useState)("");
-  const [tabs, setTabs] = (0, import_react12.useState)([]);
-  const tabsRef = (0, import_react12.useRef)([]);
-  const [activeTabId, setActiveTabId] = (0, import_react12.useState)(null);
-  const activeTabIdRef = (0, import_react12.useRef)(null);
-  const [doc, setDoc] = (0, import_react12.useState)(null);
-  const [pdfDoc, setPdfDoc] = (0, import_react12.useState)(null);
-  const docRef = (0, import_react12.useRef)(null);
-  const pdfDocRef = (0, import_react12.useRef)(null);
-  const [edit, setEdit] = (0, import_react12.useState)(null);
-  const editRef = (0, import_react12.useRef)(null);
-  const baselineRef = (0, import_react12.useRef)("");
-  const historyRef = (0, import_react12.useRef)({ past: [], future: [] });
-  const coalesceRef = (0, import_react12.useRef)({ key: null, time: 0 });
-  const dragBaseRef = (0, import_react12.useRef)(null);
-  const [historyVersion, setHistoryVersion] = (0, import_react12.useState)(0);
-  const [currentPageId, setCurrentPageId] = (0, import_react12.useState)(null);
-  const currentPageIdRef = (0, import_react12.useRef)(null);
-  const [pageJump, setPageJump] = (0, import_react12.useState)("1");
-  const [tool, setTool] = (0, import_react12.useState)("select");
-  const toolRef = (0, import_react12.useRef)("select");
-  const [selectedId, setSelectedId] = (0, import_react12.useState)(null);
-  const selectedIdRef = (0, import_react12.useRef)(null);
-  const [focusTextId, setFocusTextId] = (0, import_react12.useState)(null);
-  const [styles, setStyles] = (0, import_react12.useState)(DEFAULT_STYLES);
-  const [zoomMode, setZoomMode] = (0, import_react12.useState)("fit");
-  const [zoom, setZoom] = (0, import_react12.useState)(1);
-  const [scaleInfo, setScaleInfo] = (0, import_react12.useState)({ scale: 1, fitScale: 1, baseWidth: 595, baseHeight: 842 });
-  const [showPages, setShowPages] = (0, import_react12.useState)(true);
-  const [showProps, setShowProps] = (0, import_react12.useState)(() => typeof window === "undefined" ? true : window.innerWidth > 640);
-  const [documentToolsOpen, setDocumentToolsOpen] = (0, import_react12.useState)(false);
-  const [fileBrowser, setFileBrowser] = (0, import_react12.useState)(null);
-  const [confirmDialog, setConfirmDialog] = (0, import_react12.useState)(null);
-  const [closeDialog, setCloseDialog] = (0, import_react12.useState)(null);
-  const [conflict, setConflict] = (0, import_react12.useState)(null);
-  const [toast, setToast] = (0, import_react12.useState)(null);
-  const toastTimerRef = (0, import_react12.useRef)(null);
-  const [lastOpenError, setLastOpenError] = (0, import_react12.useState)("");
-  const [library, setLibrary] = (0, import_react12.useState)(null);
-  const libraryRef = (0, import_react12.useRef)(null);
-  const [showLibrary, setShowLibrary] = (0, import_react12.useState)(false);
-  const [libraryMounted, setLibraryMounted] = (0, import_react12.useState)(false);
-  const showLibraryRef = (0, import_react12.useRef)(false);
-  const [libraryRevision, setLibraryRevision] = (0, import_react12.useState)(0);
-  const [summaryJobs, setSummaryJobs] = (0, import_react12.useState)({});
-  const summaryJobsRef = (0, import_react12.useRef)(/* @__PURE__ */ new Map());
-  const summaryQueueRef = (0, import_react12.useRef)(null);
-  const summaryQueueResetRef = (0, import_react12.useRef)(null);
-  const runLibrarySummaryTaskRef = (0, import_react12.useRef)(null);
-  const memorySampleRef = (0, import_react12.useRef)(null);
-  const memoryLimitRef = (0, import_react12.useRef)(STARTUP_AUTO_CONCURRENCY);
-  const memoryReservationsRef = (0, import_react12.useRef)(/* @__PURE__ */ new Map());
-  const libraryImportOnlyRef = (0, import_react12.useRef)(false);
-  const [busy, setBusy] = (0, import_react12.useState)(null);
-  const busyRef = (0, import_react12.useRef)(null);
-  const [openingName, setOpeningName] = (0, import_react12.useState)("");
-  const [agentAsk, setAgentAsk] = (0, import_react12.useState)(null);
-  const agentHostRef = (0, import_react12.useRef)(agentHost);
-  const summaryRequestRef = (0, import_react12.useRef)({ seq: 0, controller: null });
-  const [summaryState, setSummaryState] = (0, import_react12.useState)({
+  const [meta, setMeta] = (0, import_react13.useState)(null);
+  const [bootState, setBootState] = (0, import_react13.useState)("loading");
+  const [bootError, setBootError] = (0, import_react13.useState)("");
+  const [tabs, setTabs] = (0, import_react13.useState)([]);
+  const tabsRef = (0, import_react13.useRef)([]);
+  const [activeTabId, setActiveTabId] = (0, import_react13.useState)(null);
+  const activeTabIdRef = (0, import_react13.useRef)(null);
+  const [doc, setDoc] = (0, import_react13.useState)(null);
+  const [pdfDoc, setPdfDoc] = (0, import_react13.useState)(null);
+  const docRef = (0, import_react13.useRef)(null);
+  const pdfDocRef = (0, import_react13.useRef)(null);
+  const [edit, setEdit] = (0, import_react13.useState)(null);
+  const editRef = (0, import_react13.useRef)(null);
+  const baselineRef = (0, import_react13.useRef)("");
+  const historyRef = (0, import_react13.useRef)({ past: [], future: [] });
+  const coalesceRef = (0, import_react13.useRef)({ key: null, time: 0 });
+  const dragBaseRef = (0, import_react13.useRef)(null);
+  const [historyVersion, setHistoryVersion] = (0, import_react13.useState)(0);
+  const [currentPageId, setCurrentPageId] = (0, import_react13.useState)(null);
+  const currentPageIdRef = (0, import_react13.useRef)(null);
+  const [pageJump, setPageJump] = (0, import_react13.useState)("1");
+  const [tool, setTool] = (0, import_react13.useState)("select");
+  const toolRef = (0, import_react13.useRef)("select");
+  const [selectedId, setSelectedId] = (0, import_react13.useState)(null);
+  const selectedIdRef = (0, import_react13.useRef)(null);
+  const [focusTextId, setFocusTextId] = (0, import_react13.useState)(null);
+  const [styles, setStyles] = (0, import_react13.useState)(DEFAULT_STYLES);
+  const [zoomMode, setZoomMode] = (0, import_react13.useState)("fit");
+  const [zoom, setZoom] = (0, import_react13.useState)(1);
+  const [scaleInfo, setScaleInfo] = (0, import_react13.useState)({ scale: 1, fitScale: 1, baseWidth: 595, baseHeight: 842 });
+  const [showPages, setShowPages] = (0, import_react13.useState)(true);
+  const [showProps, setShowProps] = (0, import_react13.useState)(() => typeof window === "undefined" ? true : window.innerWidth > 640);
+  const [documentToolsOpen, setDocumentToolsOpen] = (0, import_react13.useState)(false);
+  const [fileBrowser, setFileBrowser] = (0, import_react13.useState)(null);
+  const [confirmDialog, setConfirmDialog] = (0, import_react13.useState)(null);
+  const [closeDialog, setCloseDialog] = (0, import_react13.useState)(null);
+  const [conflict, setConflict] = (0, import_react13.useState)(null);
+  const [toast, setToast] = (0, import_react13.useState)(null);
+  const toastTimerRef = (0, import_react13.useRef)(null);
+  const [externalCitePrompt, setExternalCitePrompt] = (0, import_react13.useState)(null);
+  const [externalCiteBusy, setExternalCiteBusy] = (0, import_react13.useState)("");
+  const [lastOpenError, setLastOpenError] = (0, import_react13.useState)("");
+  const [library, setLibrary] = (0, import_react13.useState)(null);
+  const libraryRef = (0, import_react13.useRef)(null);
+  const [showLibrary, setShowLibrary] = (0, import_react13.useState)(false);
+  const [libraryMounted, setLibraryMounted] = (0, import_react13.useState)(false);
+  const showLibraryRef = (0, import_react13.useRef)(false);
+  const [libraryRevision, setLibraryRevision] = (0, import_react13.useState)(0);
+  const [summaryJobs, setSummaryJobs] = (0, import_react13.useState)({});
+  const summaryJobsRef = (0, import_react13.useRef)(/* @__PURE__ */ new Map());
+  const summaryQueueRef = (0, import_react13.useRef)(null);
+  const summaryQueueResetRef = (0, import_react13.useRef)(null);
+  const runLibrarySummaryTaskRef = (0, import_react13.useRef)(null);
+  const memorySampleRef = (0, import_react13.useRef)(null);
+  const memoryLimitRef = (0, import_react13.useRef)(STARTUP_AUTO_CONCURRENCY);
+  const memoryReservationsRef = (0, import_react13.useRef)(/* @__PURE__ */ new Map());
+  const libraryImportOnlyRef = (0, import_react13.useRef)(false);
+  const [busy, setBusy] = (0, import_react13.useState)(null);
+  const busyRef = (0, import_react13.useRef)(null);
+  const [openingName, setOpeningName] = (0, import_react13.useState)("");
+  const [agentAsk, setAgentAsk] = (0, import_react13.useState)(null);
+  const agentHostRef = (0, import_react13.useRef)(agentHost);
+  const summaryRequestRef = (0, import_react13.useRef)({ seq: 0, controller: null });
+  const [summaryState, setSummaryState] = (0, import_react13.useState)({
     status: "idle",
     text: "",
     model: "",
@@ -94387,11 +94496,11 @@ function App({ agentHost } = {}) {
     cached: false,
     fixed: false
   });
-  const [dragActive, setDragActive] = (0, import_react12.useState)(false);
-  const dragDepthRef = (0, import_react12.useRef)(0);
-  const fileInputRef = (0, import_react12.useRef)(null);
-  const lastDirRef = (0, import_react12.useRef)("");
-  const lossAcknowledgedRef = (0, import_react12.useRef)(false);
+  const [dragActive, setDragActive] = (0, import_react13.useState)(false);
+  const dragDepthRef = (0, import_react13.useRef)(0);
+  const fileInputRef = (0, import_react13.useRef)(null);
+  const lastDirRef = (0, import_react13.useRef)("");
+  const lossAcknowledgedRef = (0, import_react13.useRef)(false);
   selectedIdRef.current = selectedId;
   currentPageIdRef.current = currentPageId;
   toolRef.current = tool;
@@ -94400,7 +94509,7 @@ function App({ agentHost } = {}) {
   libraryRef.current = library;
   showLibraryRef.current = showLibrary;
   const activeAgentSessionId = tabs.find((tab) => tab.id === activeTabId)?.agentSessionId || null;
-  const surviveRef = (0, import_react12.useRef)(null);
+  const surviveRef = (0, import_react13.useRef)(null);
   surviveRef.current = {
     doc: docRef.current,
     pdfDoc: pdfDocRef.current,
@@ -94418,7 +94527,7 @@ function App({ agentHost } = {}) {
     scaleInfo,
     lossAcknowledged: lossAcknowledgedRef.current
   };
-  const showToast = (0, import_react12.useCallback)((text, kind = "info", duration) => {
+  const showToast = (0, import_react13.useCallback)((text, kind = "info", duration) => {
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     setToast({ text, kind, id: Date.now() });
     toastTimerRef.current = window.setTimeout(
@@ -94426,7 +94535,7 @@ function App({ agentHost } = {}) {
       duration || (kind === "error" ? 6e3 : 3400)
     );
   }, []);
-  const rememberLibrary = (0, import_react12.useCallback)((nextLibrary, visible = Boolean(nextLibrary)) => {
+  const rememberLibrary = (0, import_react13.useCallback)((nextLibrary, visible = Boolean(nextLibrary)) => {
     const previousId = libraryRef.current?.id || "";
     const nextId = nextLibrary?.id || "";
     if (previousId !== nextId) summaryQueueResetRef.current?.();
@@ -94436,44 +94545,44 @@ function App({ agentHost } = {}) {
     showLibraryRef.current = nextVisible;
     setShowLibrary(nextVisible);
   }, []);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     if (!library) {
       setLibraryMounted(false);
     } else if (showLibrary) {
       setLibraryMounted(true);
     }
   }, [library, showLibrary]);
-  const returnToLibrary = (0, import_react12.useCallback)(() => {
+  const returnToLibrary = (0, import_react13.useCallback)(() => {
     if (!libraryRef.current) return;
     showLibraryRef.current = true;
     setShowLibrary(true);
   }, []);
-  const createLocalLibrary = (0, import_react12.useCallback)(async (selectedPath, name6) => {
+  const createLocalLibrary = (0, import_react13.useCallback)(async (selectedPath, name6) => {
     const result = name6 ? await libraryFetch("/libraries/create", jsonOptions("POST", { parentPath: selectedPath, name: name6 })) : await libraryFetch("/libraries/create-here", jsonOptions("POST", { path: selectedPath }));
     rememberLibrary(result.library, true);
     setLastOpenError("");
     showToast(`已创建知识库「${result.library.name}」`, "success");
     return result.library;
   }, [rememberLibrary, showToast]);
-  const openLocalLibrary = (0, import_react12.useCallback)(async (path) => {
+  const openLocalLibrary = (0, import_react13.useCallback)(async (path) => {
     const result = await libraryFetch("/libraries/open", jsonOptions("POST", { path }));
     rememberLibrary(result.library, true);
     setLastOpenError("");
     showToast(`已打开知识库「${result.library.name}」`, "success");
     return result.library;
   }, [rememberLibrary, showToast]);
-  const readDocumentText = (0, import_react12.useCallback)((targetPdf) => {
-    let pending = documentTextCache.get(targetPdf);
-    if (!pending) {
-      pending = collectDocumentText(targetPdf).catch((error3) => {
+  const readDocumentText = (0, import_react13.useCallback)((targetPdf) => {
+    let pending2 = documentTextCache.get(targetPdf);
+    if (!pending2) {
+      pending2 = collectDocumentText(targetPdf).catch((error3) => {
         documentTextCache.delete(targetPdf);
         throw error3;
       });
-      documentTextCache.set(targetPdf, pending);
+      documentTextCache.set(targetPdf, pending2);
     }
-    return pending;
+    return pending2;
   }, []);
-  const runDocumentSummary = (0, import_react12.useCallback)(async (targetPdf, force = false) => {
+  const runDocumentSummary = (0, import_react13.useCallback)(async (targetPdf, force = false) => {
     if (!targetPdf) return;
     const request = summaryRequestRef.current;
     request.controller?.abort();
@@ -94559,10 +94668,10 @@ function App({ agentHost } = {}) {
       });
     }
   }, [readDocumentText]);
-  const refreshSummary = (0, import_react12.useCallback)(() => {
+  const refreshSummary = (0, import_react13.useCallback)(() => {
     if (pdfDocRef.current) runDocumentSummary(pdfDocRef.current, true);
   }, [runDocumentSummary]);
-  const generateLibrarySummary = (0, import_react12.useCallback)(async (libraryId, document2) => {
+  const generateLibrarySummary = (0, import_react13.useCallback)(async (libraryId, document2) => {
     if (!libraryId || !document2?.id) return null;
     const key2 = `${libraryId}:${document2.id}`;
     let loadedPdf = null;
@@ -94671,17 +94780,17 @@ function App({ agentHost } = {}) {
     summaryJobsRef.current.clear();
     setSummaryJobs({});
   };
-  const ensureLibrarySummary = (0, import_react12.useCallback)((libraryId, document2) => {
+  const ensureLibrarySummary = (0, import_react13.useCallback)((libraryId, document2) => {
     if (!libraryId || !document2?.id) return null;
     const key2 = `${libraryId}:${document2.id}`;
-    const pending = summaryJobsRef.current.get(key2);
-    if (pending) return pending;
+    const pending2 = summaryJobsRef.current.get(key2);
+    if (pending2) return pending2;
     setSummaryJobs((prev) => ({ ...prev, [key2]: { status: "queued", message: "" } }));
     const promise = summaryQueueRef.current.enqueue(key2, { libraryId, document: document2 });
     summaryJobsRef.current.set(key2, promise);
     return promise;
   }, []);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     let active = true;
     const readMemory = async () => {
       try {
@@ -94708,7 +94817,7 @@ function App({ agentHost } = {}) {
       window.clearInterval(timer);
     };
   }, []);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     if (!pdfDoc) {
       summaryRequestRef.current.controller?.abort();
       summaryRequestRef.current.seq += 1;
@@ -94721,7 +94830,7 @@ function App({ agentHost } = {}) {
       summaryRequestRef.current.seq += 1;
     };
   }, [pdfDoc, runDocumentSummary]);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     if (!activeAgentSessionId || !pdfDoc) return void 0;
     const controller = new AbortController();
     const targetTitle = doc?.name || "PDF 文档";
@@ -94745,13 +94854,13 @@ function App({ agentHost } = {}) {
     })();
     return () => controller.abort();
   }, [activeAgentSessionId, pdfDoc, doc?.name, readDocumentText]);
-  const askAgent = (0, import_react12.useCallback)((text) => {
+  const askAgent = (0, import_react13.useCallback)((text) => {
     const value = String(text || "").trim().slice(0, 12e3);
     if (!value) return;
     setAgentAsk({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, text: value });
     setShowProps(true);
   }, []);
-  (0, import_react12.useEffect)(() => () => {
+  (0, import_react13.useEffect)(() => () => {
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     const current = captureActiveTab();
     const activeLibrary = libraryRef.current;
@@ -94769,7 +94878,7 @@ function App({ agentHost } = {}) {
       panelDraft = null;
     }
   }, []);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     const onPageHide = () => {
       const current = libraryRef.current;
       if (current?.kind !== "temporary") return;
@@ -94784,15 +94893,15 @@ function App({ agentHost } = {}) {
     window.addEventListener("pagehide", onPageHide);
     return () => window.removeEventListener("pagehide", onPageHide);
   }, []);
-  const applyEdit = (0, import_react12.useCallback)((next) => {
+  const applyEdit = (0, import_react13.useCallback)((next) => {
     editRef.current = next;
     setEdit(next);
   }, []);
-  const isDirty = (0, import_react12.useCallback)(() => {
+  const isDirty = (0, import_react13.useCallback)(() => {
     if (!editRef.current) return false;
     return JSON.stringify(editRef.current) !== baselineRef.current;
   }, []);
-  const loadMeta = (0, import_react12.useCallback)(async () => {
+  const loadMeta = (0, import_react13.useCallback)(async () => {
     setBootState("loading");
     setBootError("");
     try {
@@ -94806,17 +94915,17 @@ function App({ agentHost } = {}) {
       setBootState("error");
     }
   }, []);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     void loadMeta();
   }, [loadMeta]);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     if (bootState !== "ready" || typeof document === "undefined" || !document.fonts?.load) return;
     document.fonts.load('400 16px "PDF Studio Noto"').catch(() => {
     });
     document.fonts.load('700 16px "PDF Studio Noto"').catch(() => {
     });
   }, [bootState]);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     if (bootState !== "ready") return void 0;
     let idleId = null;
     let timer = null;
@@ -94834,15 +94943,15 @@ function App({ agentHost } = {}) {
       if (timer !== null) window.clearTimeout(timer);
     };
   }, [bootState]);
-  const beginBusy = (0, import_react12.useCallback)((kind) => {
+  const beginBusy = (0, import_react13.useCallback)((kind) => {
     busyRef.current = kind;
     setBusy(kind);
   }, []);
-  const endBusy = (0, import_react12.useCallback)(() => {
+  const endBusy = (0, import_react13.useCallback)(() => {
     busyRef.current = null;
     setBusy(null);
   }, []);
-  const bumpHistory = (0, import_react12.useCallback)(() => setHistoryVersion((v2) => v2 + 1), []);
+  const bumpHistory = (0, import_react13.useCallback)(() => setHistoryVersion((v2) => v2 + 1), []);
   const captureActiveTab = () => {
     const id = activeTabIdRef.current;
     if (!id || !docRef.current || !editRef.current || !pdfDocRef.current) return null;
@@ -94878,7 +94987,7 @@ function App({ agentHost } = {}) {
     setTabs(next);
     return next;
   };
-  const commit = (0, import_react12.useCallback)((updater, options = {}) => {
+  const commit = (0, import_react13.useCallback)((updater, options = {}) => {
     const previous = editRef.current;
     if (!previous) return false;
     const next = typeof updater === "function" ? updater(previous) : updater;
@@ -94903,13 +95012,13 @@ function App({ agentHost } = {}) {
     bumpHistory();
     return true;
   }, [applyEdit, bumpHistory]);
-  const resetHistory = (0, import_react12.useCallback)(() => {
+  const resetHistory = (0, import_react13.useCallback)(() => {
     historyRef.current = { past: [], future: [] };
     coalesceRef.current = { key: null, time: 0 };
     dragBaseRef.current = null;
     bumpHistory();
   }, [bumpHistory]);
-  const clearEditorState = (0, import_react12.useCallback)(() => {
+  const clearEditorState = (0, import_react13.useCallback)(() => {
     panelDraft = null;
     surviveRef.current = null;
     docRef.current = null;
@@ -94952,7 +95061,7 @@ function App({ agentHost } = {}) {
       }
     }, 0);
   };
-  const activateTab = (0, import_react12.useCallback)((tab) => {
+  const activateTab = (0, import_react13.useCallback)((tab) => {
     if (!tab?.doc || !tab.edit || !tab.pdfDoc) return;
     activeTabIdRef.current = tab.id;
     setActiveTabId(tab.id);
@@ -94991,7 +95100,7 @@ function App({ agentHost } = {}) {
     setLastOpenError("");
     bumpHistory();
   }, [bumpHistory]);
-  const switchTab = (0, import_react12.useCallback)((tabId) => {
+  const switchTab = (0, import_react13.useCallback)((tabId) => {
     if (busyRef.current) return false;
     if (tabId === activeTabIdRef.current) return true;
     const records = flushActiveTab();
@@ -95001,7 +95110,7 @@ function App({ agentHost } = {}) {
     activateTab(target);
     return true;
   }, [activateTab]);
-  const closeTabNow = (0, import_react12.useCallback)((tabId, message = "已关闭 PDF 标签。") => {
+  const closeTabNow = (0, import_react13.useCallback)((tabId, message = "已关闭 PDF 标签。") => {
     const records = tabsRef.current;
     const index = records.findIndex((tab) => tab.id === tabId);
     if (index < 0) return;
@@ -95045,7 +95154,7 @@ function App({ agentHost } = {}) {
     destroyPdfLater(target.pdfDoc);
     showToast(message, "info");
   }, [activateTab, clearEditorState, rememberLibrary, showToast]);
-  const requestCloseTab = (0, import_react12.useCallback)((tabId) => {
+  const requestCloseTab = (0, import_react13.useCallback)((tabId) => {
     if (busyRef.current) return;
     const records = tabsRef.current;
     const tab = records.find((item) => item.id === tabId);
@@ -95064,7 +95173,7 @@ function App({ agentHost } = {}) {
     }
     setCloseDialog(tabId);
   }, [closeTabNow, isDirty, switchTab]);
-  const closeLocalLibrary = (0, import_react12.useCallback)(async () => {
+  const closeLocalLibrary = (0, import_react13.useCallback)(async () => {
     const current = libraryRef.current;
     if (!current) {
       rememberLibrary(null, false);
@@ -95080,7 +95189,7 @@ function App({ agentHost } = {}) {
       }
     }
   }, [closeTabNow, rememberLibrary]);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     const draft = panelDraft;
     if (!draft) return;
     if (draft.library) {
@@ -95107,21 +95216,21 @@ function App({ agentHost } = {}) {
       showToast(`已恢复 ${records.length} 个标签页，并保留了未保存的修改。`, "info", 4600);
     }
   }, [activateTab, showToast]);
-  const ensureCurrentPage = (0, import_react12.useCallback)((target) => {
+  const ensureCurrentPage = (0, import_react13.useCallback)((target) => {
     const currentId = currentPageIdRef.current;
     if (target.pages.some((page) => page.id === currentId)) return;
     const fallback = target.pages[0]?.id || null;
     currentPageIdRef.current = fallback;
     setCurrentPageId(fallback);
   }, []);
-  const restoreHistory = (0, import_react12.useCallback)((target, id) => {
+  const restoreHistory = (0, import_react13.useCallback)((target, id) => {
     applyEdit(target);
     ensureCurrentPage(target);
     setSelectedId((current) => current && target.annotations.some((ann) => ann.id === id) ? current : null);
     coalesceRef.current = { key: null, time: 0 };
     bumpHistory();
   }, [applyEdit, ensureCurrentPage, bumpHistory]);
-  const undo = (0, import_react12.useCallback)(() => {
+  const undo = (0, import_react13.useCallback)(() => {
     if (busyRef.current || !editRef.current) return;
     const history = historyRef.current;
     if (!history.past.length) return;
@@ -95130,7 +95239,7 @@ function App({ agentHost } = {}) {
     history.future = [editRef.current, ...history.future].slice(0, MAX_HISTORY);
     restoreHistory(previous, selectedIdRef.current);
   }, [restoreHistory]);
-  const redo = (0, import_react12.useCallback)(() => {
+  const redo = (0, import_react13.useCallback)(() => {
     if (busyRef.current || !editRef.current) return;
     const history = historyRef.current;
     if (!history.future.length) return;
@@ -95139,7 +95248,7 @@ function App({ agentHost } = {}) {
     history.past = [...history.past.slice(-(MAX_HISTORY - 1)), editRef.current];
     restoreHistory(next, selectedIdRef.current);
   }, [restoreHistory]);
-  const addDocumentTab = (0, import_react12.useCallback)(async (payload, info, nextPdf) => {
+  const addDocumentTab = (0, import_react13.useCallback)(async (payload, info, nextPdf) => {
     primeDocumentText(nextPdf);
     const pages2 = Array.from({ length: info.pageCount }, (_2, index) => ({
       id: makeId("page"),
@@ -95225,7 +95334,7 @@ function App({ agentHost } = {}) {
     activateTab(initialTab);
     if (payload.path) lastDirRef.current = parentDir(payload.path);
   }, [activateTab]);
-  const openLibraryDocument = (0, import_react12.useCallback)(async (libraryDocument, options = {}) => {
+  const openLibraryDocument = (0, import_react13.useCallback)(async (libraryDocument, options = {}) => {
     const owner = libraryRef.current;
     if (!owner) throw new Error("请先打开一个知识库。");
     if (!libraryDocument || busyRef.current) throw new Error("正在处理另一个操作，请稍候。");
@@ -95310,7 +95419,7 @@ function App({ agentHost } = {}) {
       endBusy();
     }
   }, [addDocumentTab, beginBusy, endBusy, showToast, switchTab]);
-  const openFileObject = (0, import_react12.useCallback)(async (file, options = {}) => {
+  const openFileObject = (0, import_react13.useCallback)(async (file, options = {}) => {
     if (!file || busyRef.current) return;
     const lowerName = String(file.name || "").toLowerCase();
     const isCitationFile = /\.(ris|nbib|bib|enw|citation|json|txt)$/i.test(lowerName);
@@ -95444,7 +95553,7 @@ function App({ agentHost } = {}) {
       endBusy();
     }
   }, [addDocumentTab, beginBusy, endBusy, ensureLibrarySummary, rememberLibrary, showToast]);
-  const openPath = (0, import_react12.useCallback)(async (path) => {
+  const openPath = (0, import_react13.useCallback)(async (path) => {
     if (!path || busyRef.current) return;
     const existing = flushActiveTab().find((tab) => tab.doc?.path && normalizeFileKey(tab.doc.path) === normalizeFileKey(path));
     if (existing) {
@@ -95500,12 +95609,12 @@ function App({ agentHost } = {}) {
       endBusy();
     }
   }, [addDocumentTab, beginBusy, endBusy, showToast, switchTab]);
-  const defaultOpenDir = (0, import_react12.useCallback)(() => {
+  const defaultOpenDir = (0, import_react13.useCallback)(() => {
     if (docRef.current?.path) return parentDir(docRef.current.path);
     if (lastDirRef.current) return lastDirRef.current;
     return meta?.homedir || meta?.cwd || "";
   }, [meta]);
-  const openBrowser = (0, import_react12.useCallback)((mode, options = {}) => {
+  const openBrowser = (0, import_react13.useCallback)((mode, options = {}) => {
     setFileBrowser({
       mode,
       initialPath: options.initialPath ?? defaultOpenDir(),
@@ -95513,11 +95622,11 @@ function App({ agentHost } = {}) {
       closeOnSuccess: Boolean(options.closeOnSuccess)
     });
   }, [defaultOpenDir]);
-  const requestOpen = (0, import_react12.useCallback)(() => {
+  const requestOpen = (0, import_react13.useCallback)(() => {
     if (busyRef.current || !meta) return;
     openBrowser("open");
   }, [meta, openBrowser]);
-  const onPickOpen = (0, import_react12.useCallback)(async (path) => {
+  const onPickOpen = (0, import_react13.useCallback)(async (path) => {
     setFileBrowser(null);
     const owner = libraryRef.current;
     if (!owner) {
@@ -95559,7 +95668,84 @@ function App({ agentHost } = {}) {
       showToast(message, "error");
     }
   }, [beginBusy, endBusy, openLibraryDocument, openPath, showToast]);
-  const buildOutputFor = (0, import_react12.useCallback)(async (editSnapshot, docSnapshot) => {
+  const importExternalCitation = (0, import_react13.useCallback)(async (owner, filePath) => {
+    if (!owner?.id) throw new Error("请先打开要添加引文的知识库。");
+    const saved = await libraryFetch("/libraries/import", jsonOptions("POST", {
+      id: owner.id,
+      path: filePath
+    }));
+    const total = Array.isArray(saved.documents) ? saved.documents.length : 0;
+    setLibraryRevision((value) => value + 1);
+    showLibraryRef.current = true;
+    setShowLibrary(true);
+    showToast(
+      saved.duplicates ? `已从引文文件加入 ${total} 条引用记录；${saved.duplicates} 条已经存在。` : `已从引文文件加入 ${total} 条引用记录（仅题录，暂无 PDF）。`,
+      "success"
+    );
+    return saved;
+  }, [showToast]);
+  const handleExternalOpen = (0, import_react13.useCallback)(async (request) => {
+    if (!request?.path) return;
+    if (request.kind === "pdf" || /\.pdf$/i.test(request.path)) {
+      showLibraryRef.current = false;
+      setShowLibrary(false);
+      await openPath(request.path);
+      return;
+    }
+    if (request.kind === "citation") {
+      const owner = libraryRef.current;
+      if (!owner) {
+        setExternalCitePrompt(request);
+        return;
+      }
+      try {
+        await importExternalCitation(owner, request.path);
+      } catch (error3) {
+        const message = error3?.message || "导入引文文件失败。";
+        setLastOpenError(message);
+        showToast(message, "error");
+      }
+      return;
+    }
+    showToast("这个文件不是 PDF 或可识别的引文格式。", "info");
+  }, [importExternalCitation, openPath, showToast]);
+  (0, import_react13.useEffect)(() => {
+    let alive = true;
+    const drain = () => {
+      if (!alive) return;
+      let request;
+      while (request = consumePendingExternalOpen()) void handleExternalOpen(request);
+    };
+    const unsubscribe = subscribeExternalOpen(drain);
+    drain();
+    return () => {
+      alive = false;
+      unsubscribe();
+    };
+  }, [handleExternalOpen]);
+  const chooseExternalCitationLibrary = (0, import_react13.useCallback)(async (mode) => {
+    if (!externalCitePrompt || externalCiteBusy) return;
+    const picker = window.__DSH_DIRECTORY_PICKER__;
+    if (typeof picker?.pick !== "function") {
+      showToast("当前环境没有文件夹选择窗口，请先从首页打开或新建知识库。", "info");
+      return;
+    }
+    setExternalCiteBusy(mode);
+    try {
+      const picked = await picker.pick();
+      if (!picked) return;
+      const owner = mode === "create" ? await createLocalLibrary(picked) : await openLocalLibrary(picked);
+      await importExternalCitation(owner, externalCitePrompt.path);
+      setExternalCitePrompt(null);
+    } catch (error3) {
+      const message = error3?.message || "无法为引文选择知识库。";
+      setLastOpenError(message);
+      showToast(message, "error");
+    } finally {
+      setExternalCiteBusy("");
+    }
+  }, [createLocalLibrary, externalCiteBusy, externalCitePrompt, importExternalCitation, openLocalLibrary, showToast]);
+  const buildOutputFor = (0, import_react13.useCallback)(async (editSnapshot, docSnapshot) => {
     return buildEditedPdf({
       sourceBytes: docSnapshot.bytes,
       present: editSnapshot,
@@ -95568,7 +95754,7 @@ function App({ agentHost } = {}) {
       fontSubset: false
     });
   }, []);
-  const guardStructureLoss = (0, import_react12.useCallback)((action) => {
+  const guardStructureLoss = (0, import_react13.useCallback)((action) => {
     const kinds = lossyStructureKinds(docRef.current, editRef.current);
     if (!kinds) {
       lossAcknowledgedRef.current = false;
@@ -95592,7 +95778,7 @@ function App({ agentHost } = {}) {
       }
     });
   }, []);
-  const saveToPath = (0, import_react12.useCallback)(async (targetPath, options = {}) => {
+  const saveToPath = (0, import_react13.useCallback)(async (targetPath, options = {}) => {
     const currentDoc = docRef.current;
     const editAtStart = editRef.current;
     if (!currentDoc || !editAtStart || busyRef.current) return;
@@ -95682,7 +95868,7 @@ function App({ agentHost } = {}) {
       endBusy();
     }
   }, [beginBusy, buildOutputFor, closeTabNow, endBusy, guardStructureLoss, showToast]);
-  const downloadCurrent = (0, import_react12.useCallback)(async (options = {}) => {
+  const downloadCurrent = (0, import_react13.useCallback)(async (options = {}) => {
     const currentDoc = docRef.current;
     const editAtStart = editRef.current;
     if (!currentDoc || !editAtStart || busyRef.current) return;
@@ -95713,7 +95899,7 @@ function App({ agentHost } = {}) {
       endBusy();
     }
   }, [beginBusy, buildOutputFor, endBusy, guardStructureLoss, showToast]);
-  const requestSaveAs = (0, import_react12.useCallback)(() => {
+  const requestSaveAs = (0, import_react13.useCallback)(() => {
     const currentDoc = docRef.current;
     if (!currentDoc || busyRef.current) return;
     const currentPath = currentDoc.path;
@@ -95721,12 +95907,12 @@ function App({ agentHost } = {}) {
     const initialFileName = currentPath ? currentDoc.name : suggestEditedName(currentDoc.name);
     openBrowser("saveAs", { initialPath, initialFileName });
   }, [meta, openBrowser]);
-  const onPickSave = (0, import_react12.useCallback)((path) => {
+  const onPickSave = (0, import_react13.useCallback)((path) => {
     const closeOnSuccess = Boolean(fileBrowser?.closeOnSuccess);
     setFileBrowser(null);
     void saveToPath(path, { overwrite: false, closeOnSuccess });
   }, [fileBrowser?.closeOnSuccess, saveToPath]);
-  const saveCurrent = (0, import_react12.useCallback)(() => {
+  const saveCurrent = (0, import_react13.useCallback)(() => {
     const currentDoc = docRef.current;
     if (!currentDoc || busyRef.current) return;
     if (!isDirty()) {
@@ -95739,7 +95925,7 @@ function App({ agentHost } = {}) {
       void downloadCurrent();
     }
   }, [downloadCurrent, isDirty, saveToPath, showToast]);
-  const saveAndClose = (0, import_react12.useCallback)(() => {
+  const saveAndClose = (0, import_react13.useCallback)(() => {
     const currentDoc = docRef.current;
     if (!currentDoc || busyRef.current) return;
     if (!isDirty()) {
@@ -95760,13 +95946,13 @@ function App({ agentHost } = {}) {
       closeOnSuccess: true
     });
   }, [closeTabNow, isDirty, meta, openBrowser, saveToPath]);
-  const overwriteConflict = (0, import_react12.useCallback)(() => {
+  const overwriteConflict = (0, import_react13.useCallback)(() => {
     const current = conflict;
     if (!current) return;
     setConflict(null);
     void saveToPath(current.path, { overwrite: true, closeOnSuccess: Boolean(current.closeOnSuccess) });
   }, [conflict, saveToPath]);
-  const saveConflictAs = (0, import_react12.useCallback)(() => {
+  const saveConflictAs = (0, import_react13.useCallback)(() => {
     const current = conflict;
     if (!current) return;
     setConflict(null);
@@ -95776,7 +95962,7 @@ function App({ agentHost } = {}) {
       closeOnSuccess: Boolean(current.closeOnSuccess)
     });
   }, [conflict, meta, openBrowser]);
-  const updateAnnotation = (0, import_react12.useCallback)((annotation, options = {}) => {
+  const updateAnnotation = (0, import_react13.useCallback)((annotation, options = {}) => {
     if (!annotation) return;
     if (options.transient) {
       const previous = editRef.current;
@@ -95792,7 +95978,7 @@ function App({ agentHost } = {}) {
       annotations: previous.annotations.map((ann) => ann.id === annotation.id ? annotation : ann)
     }), { coalesceKey: options.coalesceKey });
   }, [applyEdit, commit]);
-  const addAnnotation = (0, import_react12.useCallback)((annotationOrList, options = {}) => {
+  const addAnnotation = (0, import_react13.useCallback)((annotationOrList, options = {}) => {
     const list = (Array.isArray(annotationOrList) ? annotationOrList : [annotationOrList]).filter(Boolean);
     if (!list.length) return;
     commit((previous) => ({
@@ -95803,19 +95989,19 @@ function App({ agentHost } = {}) {
     setShowProps(true);
     if (options.focusText) setFocusTextId(list[0].id);
   }, [commit]);
-  const selectAnnotation = (0, import_react12.useCallback)((id) => {
+  const selectAnnotation = (0, import_react13.useCallback)((id) => {
     setSelectedId(id);
     if (id) setShowProps(true);
   }, []);
-  const focusMarkupComment = (0, import_react12.useCallback)((id) => {
+  const focusMarkupComment = (0, import_react13.useCallback)((id) => {
     setSelectedId(id);
     setShowProps(true);
     setFocusTextId(id);
   }, []);
-  const beginDrag = (0, import_react12.useCallback)(() => {
+  const beginDrag = (0, import_react13.useCallback)(() => {
     dragBaseRef.current = editRef.current;
   }, []);
-  const endDrag = (0, import_react12.useCallback)(() => {
+  const endDrag = (0, import_react13.useCallback)(() => {
     const base = dragBaseRef.current;
     dragBaseRef.current = null;
     const current = editRef.current;
@@ -95826,7 +96012,7 @@ function App({ agentHost } = {}) {
     coalesceRef.current = { key: null, time: 0 };
     bumpHistory();
   }, [bumpHistory]);
-  const patchSelected = (0, import_react12.useCallback)((patch, coalesceKey) => {
+  const patchSelected = (0, import_react13.useCallback)((patch, coalesceKey) => {
     const id = selectedIdRef.current;
     const previous = editRef.current;
     if (!id || !previous) return;
@@ -95838,7 +96024,7 @@ function App({ agentHost } = {}) {
     }
     updateAnnotation(merged, { coalesceKey });
   }, [updateAnnotation]);
-  const deleteSelected = (0, import_react12.useCallback)(() => {
+  const deleteSelected = (0, import_react13.useCallback)(() => {
     const id = selectedIdRef.current;
     if (!id || busyRef.current) return;
     commit((previous) => ({
@@ -95848,7 +96034,7 @@ function App({ agentHost } = {}) {
     setSelectedId(null);
     setFocusTextId(null);
   }, [commit]);
-  const duplicateSelected = (0, import_react12.useCallback)(() => {
+  const duplicateSelected = (0, import_react13.useCallback)(() => {
     const id = selectedIdRef.current;
     const previous = editRef.current;
     if (!id || !previous) return;
@@ -95875,7 +96061,7 @@ function App({ agentHost } = {}) {
     setSelectedId(copy.id);
     showToast("已复制选中的批注。", "success");
   }, [commit, showToast]);
-  const nudgeSelected = (0, import_react12.useCallback)((dx, dy) => {
+  const nudgeSelected = (0, import_react13.useCallback)((dx, dy) => {
     const id = selectedIdRef.current;
     const previous = editRef.current;
     if (!id || !previous) return;
@@ -95883,13 +96069,13 @@ function App({ agentHost } = {}) {
     if (!current) return;
     updateAnnotation(translateAnnotation(current, dx, dy), { coalesceKey: "nudge:" + id });
   }, [updateAnnotation]);
-  const changeMeta = (0, import_react12.useCallback)((field, value) => {
+  const changeMeta = (0, import_react13.useCallback)((field, value) => {
     const previous = editRef.current;
     if (!previous) return;
     if ((previous.meta?.[field] || "") === value) return;
     commit((state) => ({ ...state, meta: { ...state.meta, [field]: value } }), { coalesceKey: "meta:" + field });
   }, [commit]);
-  const changeStyle = (0, import_react12.useCallback)((kind, patch) => {
+  const changeStyle = (0, import_react13.useCallback)((kind, patch) => {
     setStyles((previous) => {
       const key2 = kind === "rect" || kind === "ellipse" ? "shape" : kind;
       if (!Object.prototype.hasOwnProperty.call(previous, key2)) return previous;
@@ -95899,7 +96085,7 @@ function App({ agentHost } = {}) {
       };
     });
   }, []);
-  const chooseTool = (0, import_react12.useCallback)((nextTool) => {
+  const chooseTool = (0, import_react13.useCallback)((nextTool) => {
     if (!editRef.current) return;
     if (nextTool !== "select" && !TOOL_DEFS.some((item) => item.id === nextTool)) return;
     if (nextTool === toolRef.current) return;
@@ -95908,14 +96094,14 @@ function App({ agentHost } = {}) {
     setFocusTextId(null);
     if (nextTool !== "select") setSelectedId(null);
   }, []);
-  const selectPage = (0, import_react12.useCallback)((pageId) => {
+  const selectPage = (0, import_react13.useCallback)((pageId) => {
     if (!pageId || pageId === currentPageIdRef.current) return;
     currentPageIdRef.current = pageId;
     setCurrentPageId(pageId);
     setSelectedId(null);
     setFocusTextId(null);
   }, []);
-  const rotateCurrent = (0, import_react12.useCallback)((delta) => {
+  const rotateCurrent = (0, import_react13.useCallback)((delta) => {
     const id = currentPageIdRef.current;
     const previous = editRef.current;
     if (!id || !previous) return;
@@ -95924,7 +96110,7 @@ function App({ agentHost } = {}) {
       pages: state.pages.map((page) => page.id === id ? { ...page, extraRotation: rotatePageStep(page.extraRotation, delta) } : page)
     }));
   }, [commit]);
-  const moveCurrentPage = (0, import_react12.useCallback)((direction2) => {
+  const moveCurrentPage = (0, import_react13.useCallback)((direction2) => {
     const id = currentPageIdRef.current;
     const previous = editRef.current;
     if (!id || !previous) return;
@@ -95937,7 +96123,7 @@ function App({ agentHost } = {}) {
       return { ...state, pages: pages2 };
     });
   }, [commit]);
-  const duplicateCurrentPage = (0, import_react12.useCallback)(() => {
+  const duplicateCurrentPage = (0, import_react13.useCallback)(() => {
     const id = currentPageIdRef.current;
     const previous = editRef.current;
     if (!id || !previous) return;
@@ -95962,7 +96148,7 @@ function App({ agentHost } = {}) {
     setFocusTextId(null);
     showToast("已复制当前页。", "success");
   }, [commit, showToast]);
-  const deleteCurrentPage = (0, import_react12.useCallback)(() => {
+  const deleteCurrentPage = (0, import_react13.useCallback)(() => {
     const id = currentPageIdRef.current;
     const previous = editRef.current;
     if (!id || !previous) return;
@@ -95986,7 +96172,7 @@ function App({ agentHost } = {}) {
     setFocusTextId(null);
     showToast(`已删除第 ${index + 1} 页，可按 Ctrl+Z 撤销。`, "info");
   }, [commit, showToast]);
-  const jumpToPage = (0, import_react12.useCallback)((number) => {
+  const jumpToPage = (0, import_react13.useCallback)((number) => {
     const previous = editRef.current;
     if (!previous) return;
     const index = previous.pages.findIndex((page) => page.id === currentPageIdRef.current);
@@ -96002,7 +96188,7 @@ function App({ agentHost } = {}) {
     setSelectedId(null);
     setFocusTextId(null);
   }, []);
-  const stepPage = (0, import_react12.useCallback)((delta) => {
+  const stepPage = (0, import_react13.useCallback)((delta) => {
     const previous = editRef.current;
     if (!previous) return;
     const index = previous.pages.findIndex((page) => page.id === currentPageIdRef.current);
@@ -96014,7 +96200,7 @@ function App({ agentHost } = {}) {
     setSelectedId(null);
     setFocusTextId(null);
   }, []);
-  const navigateToLinkedPage = (0, import_react12.useCallback)((sourcePageIndex) => {
+  const navigateToLinkedPage = (0, import_react13.useCallback)((sourcePageIndex) => {
     const previous = editRef.current;
     if (!previous) return;
     const target = previous.pages.find((page) => page.srcIndex === sourcePageIndex);
@@ -96027,10 +96213,10 @@ function App({ agentHost } = {}) {
     setSelectedId(null);
     setFocusTextId(null);
   }, [showToast]);
-  const onViewInfo = (0, import_react12.useCallback)((info) => {
+  const onViewInfo = (0, import_react13.useCallback)((info) => {
     setScaleInfo((previous) => previous.scale === info.scale && previous.fitScale === info.fitScale && previous.baseWidth === info.baseWidth && previous.baseHeight === info.baseHeight ? previous : info);
   }, []);
-  const zoomBy = (0, import_react12.useCallback)((factor2) => {
+  const zoomBy = (0, import_react13.useCallback)((factor2) => {
     setZoomMode("custom");
     setZoom((current) => {
       const currentDisplay = zoomModeRef.current === "fit" ? scaleInfoRef.current.fitScale : scaleInfoRef.current.scale;
@@ -96038,18 +96224,18 @@ function App({ agentHost } = {}) {
       return Math.round(next * 1e3) / 1e3;
     });
   }, []);
-  const setActualSize = (0, import_react12.useCallback)(() => {
+  const setActualSize = (0, import_react13.useCallback)(() => {
     setZoomMode("custom");
     setZoom(1);
   }, []);
-  const fitPage = (0, import_react12.useCallback)(() => {
+  const fitPage = (0, import_react13.useCallback)(() => {
     setZoomMode("fit");
   }, []);
-  const zoomModeRef = (0, import_react12.useRef)(zoomMode);
-  const scaleInfoRef = (0, import_react12.useRef)(scaleInfo);
+  const zoomModeRef = (0, import_react13.useRef)(zoomMode);
+  const scaleInfoRef = (0, import_react13.useRef)(scaleInfo);
   zoomModeRef.current = zoomMode;
   scaleInfoRef.current = scaleInfo;
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     if (!edit) {
       setPageJump("1");
       return;
@@ -96057,12 +96243,12 @@ function App({ agentHost } = {}) {
     const index = edit.pages.findIndex((page) => page.id === currentPageId);
     setPageJump(String(index >= 0 ? index + 1 : 1));
   }, [edit, currentPageId]);
-  const handleDocumentToolGoPage = (0, import_react12.useCallback)((pageId) => {
+  const handleDocumentToolGoPage = (0, import_react13.useCallback)((pageId) => {
     if (!pageId || !editRef.current?.pages.some((page) => page.id === pageId)) return;
     selectPage(pageId);
     setDocumentToolsOpen(false);
   }, [selectPage]);
-  const handleDocumentToolReview = (0, import_react12.useCallback)((annotationId, status) => {
+  const handleDocumentToolReview = (0, import_react13.useCallback)((annotationId, status) => {
     const nextStatus = ["approved", "rejected", "resolved"].includes(status) ? status : "";
     commit((state) => ({
       ...state,
@@ -96077,7 +96263,7 @@ function App({ agentHost } = {}) {
       })
     }));
   }, [commit]);
-  const handleDocumentToolAddSignature = (0, import_react12.useCallback)(async (text) => {
+  const handleDocumentToolAddSignature = (0, import_react13.useCallback)(async (text) => {
     const pageId = currentPageIdRef.current;
     const currentEdit = editRef.current;
     const currentPdf = pdfDocRef.current;
@@ -96118,10 +96304,10 @@ function App({ agentHost } = {}) {
       showToast(`无法在当前页添加签名：${describeError(error3)}`, "error");
     }
   }, [addAnnotation, showToast]);
-  const handleDocumentToolRedactSelected = (0, import_react12.useCallback)((enabled) => {
+  const handleDocumentToolRedactSelected = (0, import_react13.useCallback)((enabled) => {
     patchSelected({ redact: Boolean(enabled) });
   }, [patchSelected]);
-  const handleDocumentToolExportSanitized = (0, import_react12.useCallback)(async () => {
+  const handleDocumentToolExportSanitized = (0, import_react13.useCallback)(async () => {
     const currentDoc = docRef.current;
     const currentEdit = editRef.current;
     if (!currentDoc || !currentEdit || busyRef.current) return;
@@ -96187,7 +96373,7 @@ function App({ agentHost } = {}) {
       endBusy();
     }
   }, [beginBusy, buildOutputFor, endBusy, showToast]);
-  const handleDocumentToolsMerge = (0, import_react12.useCallback)(async (files) => {
+  const handleDocumentToolsMerge = (0, import_react13.useCallback)(async (files) => {
     const currentDoc = docRef.current;
     const currentEdit = editRef.current;
     if (!currentDoc || !currentEdit || busyRef.current) return;
@@ -96214,7 +96400,7 @@ function App({ agentHost } = {}) {
       endBusy();
     }
   }, [beginBusy, buildOutputFor, endBusy, showToast]);
-  const handleDocumentToolsProtect = (0, import_react12.useCallback)(async (options = {}) => {
+  const handleDocumentToolsProtect = (0, import_react13.useCallback)(async (options = {}) => {
     const currentDoc = docRef.current;
     const currentEdit = editRef.current;
     if (!currentDoc || !currentEdit || busyRef.current) return;
@@ -96252,7 +96438,7 @@ function App({ agentHost } = {}) {
       endBusy();
     }
   }, [beginBusy, buildOutputFor, endBusy, showToast]);
-  const handleDocumentToolsSignCertificate = (0, import_react12.useCallback)(async (options = {}) => {
+  const handleDocumentToolsSignCertificate = (0, import_react13.useCallback)(async (options = {}) => {
     const currentDoc = docRef.current;
     const currentEdit = editRef.current;
     const certificateFile = options.certificateFile;
@@ -96299,7 +96485,7 @@ function App({ agentHost } = {}) {
       endBusy();
     }
   }, [beginBusy, buildOutputFor, endBusy, showToast]);
-  const handleDocumentToolsSplit = (0, import_react12.useCallback)(async (spec) => {
+  const handleDocumentToolsSplit = (0, import_react13.useCallback)(async (spec) => {
     const currentDoc = docRef.current;
     const currentEdit = editRef.current;
     if (!currentDoc || !currentEdit || busyRef.current) return;
@@ -96316,7 +96502,7 @@ function App({ agentHost } = {}) {
       endBusy();
     }
   }, [beginBusy, buildOutputFor, endBusy, showToast]);
-  const handleDocumentToolCreate = (0, import_react12.useCallback)(async (request = {}) => {
+  const handleDocumentToolCreate = (0, import_react13.useCallback)(async (request = {}) => {
     if (busyRef.current) return;
     const kind = String(request.kind || "").toLowerCase();
     const labels = {
@@ -96432,11 +96618,11 @@ function App({ agentHost } = {}) {
   const pages = edit?.pages || [];
   const currentIndex = pages.findIndex((page) => page.id === currentPageId);
   const currentPage = currentIndex >= 0 ? pages[currentIndex] : null;
-  const pageAnnotations = (0, import_react12.useMemo)(
+  const pageAnnotations = (0, import_react13.useMemo)(
     () => (edit?.annotations || []).filter((ann) => ann.page === currentPage?.id),
     [edit, currentPage?.id]
   );
-  const selected = (0, import_react12.useMemo)(
+  const selected = (0, import_react13.useMemo)(
     () => (edit?.annotations || []).find((ann) => ann.id === selectedId) || null,
     [edit, selectedId]
   );
@@ -96450,7 +96636,7 @@ function App({ agentHost } = {}) {
     };
   });
   const hasUnsavedTabs = displayTabs.some((tab) => tab.unsaved);
-  const handleFileInput = (0, import_react12.useCallback)((event) => {
+  const handleFileInput = (0, import_react13.useCallback)((event) => {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
@@ -96458,12 +96644,12 @@ function App({ agentHost } = {}) {
     libraryImportOnlyRef.current = false;
     void openFileObject(file, { importOnly: importOnly && Boolean(libraryRef.current) });
   }, [openFileObject]);
-  const pickLocalFile = (0, import_react12.useCallback)(() => {
+  const pickLocalFile = (0, import_react13.useCallback)(() => {
     if (busyRef.current) return;
     libraryImportOnlyRef.current = false;
     fileInputRef.current?.click();
   }, []);
-  const pickLibraryImportFile = (0, import_react12.useCallback)(() => {
+  const pickLibraryImportFile = (0, import_react13.useCallback)(() => {
     if (busyRef.current) return;
     libraryImportOnlyRef.current = true;
     fileInputRef.current?.click();
@@ -96493,7 +96679,7 @@ function App({ agentHost } = {}) {
     if (busyRef.current) return;
     void openFileObject(file);
   };
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     if (!hasUnsavedTabs) return void 0;
     const handleBeforeUnload = (event) => {
       event.preventDefault();
@@ -96503,7 +96689,7 @@ function App({ agentHost } = {}) {
     window.addEventListener("beforeunload", handleBeforeUnload);
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [hasUnsavedTabs]);
-  const actionsRef = (0, import_react12.useRef)({});
+  const actionsRef = (0, import_react13.useRef)({});
   actionsRef.current = {
     isBlocked: () => Boolean(fileBrowser || confirmDialog || closeDialog || conflict || bootState !== "ready"),
     hasSelection: () => Boolean(selectedIdRef.current),
@@ -96528,7 +96714,7 @@ function App({ agentHost } = {}) {
       }
     }
   };
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     const handleKeyDown = (event) => {
       const actions = actionsRef.current;
       if (actions.isBlocked()) return;
@@ -96597,8 +96783,8 @@ function App({ agentHost } = {}) {
     onDragLeave: onWindowDragLeave,
     onDrop: onWindowDrop
   };
-  const styleTag = /* @__PURE__ */ import_react12.default.createElement("style", { dangerouslySetInnerHTML: { __html: styles_default } });
-  const hiddenFileInput = /* @__PURE__ */ import_react12.default.createElement(
+  const styleTag = /* @__PURE__ */ import_react13.default.createElement("style", { dangerouslySetInnerHTML: { __html: styles_default } });
+  const hiddenFileInput = /* @__PURE__ */ import_react13.default.createElement(
     "input",
     {
       ref: fileInputRef,
@@ -96611,14 +96797,14 @@ function App({ agentHost } = {}) {
     }
   );
   if (bootState === "loading") {
-    return /* @__PURE__ */ import_react12.default.createElement("div", { ...rootProps }, styleTag, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-boot", role: "status" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-boot-mark" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "file", size: 26 })), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-boot-title" }, "文献知识库"), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react12.default.createElement("p", null, "正在准备知识库与编辑器…")));
+    return /* @__PURE__ */ import_react13.default.createElement("div", { ...rootProps }, styleTag, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-boot", role: "status" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-boot-mark pdfs-boot-mark-studio" }, /* @__PURE__ */ import_react13.default.createElement(StudioIcon, { size: 58 })), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-boot-title" }, "文献知识库"), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react13.default.createElement("p", null, "正在准备知识库与编辑器…")));
   }
   if (bootState === "error") {
-    return /* @__PURE__ */ import_react12.default.createElement("div", { ...rootProps }, styleTag, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-boot", role: "alert" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-boot-mark pdfs-boot-mark-error" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "alert", size: 26 })), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-boot-title" }, "没能连接到 文献知识库"), /* @__PURE__ */ import_react12.default.createElement("p", null, bootError), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: () => void loadMeta() }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "refresh", size: 16 }), "重试")));
+    return /* @__PURE__ */ import_react13.default.createElement("div", { ...rootProps }, styleTag, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-boot", role: "alert" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-boot-mark pdfs-boot-mark-error" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "alert", size: 26 })), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-boot-title" }, "没能连接到 文献知识库"), /* @__PURE__ */ import_react13.default.createElement("p", null, bootError), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: () => void loadMeta() }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "refresh", size: 16 }), "重试")));
   }
   const hasDocument = Boolean(doc && edit && pdfDoc);
   const libraryVisible = Boolean(library && showLibrary);
-  return /* @__PURE__ */ import_react12.default.createElement("div", { ...rootProps }, styleTag, hiddenFileInput, library && (showLibrary || libraryMounted) ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-view-slot", hidden: !showLibrary }, /* @__PURE__ */ import_react12.default.createElement(
+  return /* @__PURE__ */ import_react13.default.createElement("div", { ...rootProps }, styleTag, hiddenFileInput, library && (showLibrary || libraryMounted) ? /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-view-slot", hidden: !showLibrary }, /* @__PURE__ */ import_react13.default.createElement(
     LibraryWorkspace,
     {
       key: library.id,
@@ -96632,7 +96818,7 @@ function App({ agentHost } = {}) {
       onImportLocal: pickLibraryImportFile,
       onChanged: () => setLastOpenError("")
     }
-  )) : null, !hasDocument && !libraryVisible ? /* @__PURE__ */ import_react12.default.createElement(
+  )) : null, !hasDocument && !libraryVisible ? /* @__PURE__ */ import_react13.default.createElement(
     LibraryLauncher,
     {
       meta,
@@ -96642,7 +96828,7 @@ function App({ agentHost } = {}) {
       onCreateLibrary: createLocalLibrary,
       onPickLocal: pickLocalFile
     }
-  ) : null, hasDocument ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-view-slot", hidden: libraryVisible }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-app" }, /* @__PURE__ */ import_react12.default.createElement("header", { className: "pdfs-topbar" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-brand" }, /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-brand-mark" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "file", size: 18 })), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-brand-name" }, "文献知识库")), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-topbar-sep", "aria-hidden": "true" }), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-workspace-summary", title: doc.path || doc.name }, /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-workspace-title" }, tabs.length, " 个标签"), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-doc-status" }, busy === "saving" ? "正在保存…" : dirty ? "有未保存的修改" : doc.path ? "本地文件 · 已保存" : "浏览器本地副本")), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-topbar-spacer" }), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-topbar-actions" }, /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: requestOpen, disabled: Boolean(busy), title: "打开另一个 PDF (Ctrl+O)" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "folderOpen", size: 16 }), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-btn-label" }, "打开")), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: requestSaveAs, disabled: Boolean(busy), title: "另存为新的文件" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "save", size: 16 }), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-btn-label" }, "另存为")), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => void downloadCurrent(), disabled: Boolean(busy), title: "下载编辑后的 PDF 副本" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "download", size: 16 }), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-btn-label" }, "下载")), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => setDocumentToolsOpen(true), disabled: Boolean(busy), title: "书签、页面整理、审阅、表单与签名、脱敏和创建 PDF" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "stack", size: 16 }), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-btn-label" }, "文档工具")), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-topbar-action-sep", "aria-hidden": "true" }), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: saveCurrent, disabled: Boolean(busy) || !dirty, title: "保存到原文件 (Ctrl+S)" }, busy === "saving" ? /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-spinner pdfs-spinner-small", "aria-hidden": "true" }) : /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "save", size: 16 }), /* @__PURE__ */ import_react12.default.createElement("span", null, busy === "saving" ? "保存中…" : "保存")))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-tabbar" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-tabs", role: "tablist", "aria-label": "已打开的 PDF 标签页" }, displayTabs.map((tab) => /* @__PURE__ */ import_react12.default.createElement(
+  ) : null, hasDocument ? /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-view-slot", hidden: libraryVisible }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-app" }, /* @__PURE__ */ import_react13.default.createElement("header", { className: "pdfs-topbar" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-brand" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-brand-mark" }, /* @__PURE__ */ import_react13.default.createElement(StudioIcon, { size: 31 })), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-brand-name" }, "文献知识库")), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-topbar-sep", "aria-hidden": "true" }), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-workspace-summary", title: doc.path || doc.name }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-workspace-title" }, tabs.length, " 个标签"), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-doc-status" }, busy === "saving" ? "正在保存…" : dirty ? "有未保存的修改" : doc.path ? "本地文件 · 已保存" : "浏览器本地副本")), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-topbar-spacer" }), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-topbar-actions" }, /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: requestOpen, disabled: Boolean(busy), title: "打开另一个 PDF (Ctrl+O)" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "folderOpen", size: 16 }), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-btn-label" }, "打开")), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: requestSaveAs, disabled: Boolean(busy), title: "另存为新的文件" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "save", size: 16 }), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-btn-label" }, "另存为")), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => void downloadCurrent(), disabled: Boolean(busy), title: "下载编辑后的 PDF 副本" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "download", size: 16 }), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-btn-label" }, "下载")), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", onClick: () => setDocumentToolsOpen(true), disabled: Boolean(busy), title: "书签、页面整理、审阅、表单与签名、脱敏和创建 PDF" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "stack", size: 16 }), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-btn-label" }, "文档工具")), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-topbar-action-sep", "aria-hidden": "true" }), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: saveCurrent, disabled: Boolean(busy) || !dirty, title: "保存到原文件 (Ctrl+S)" }, busy === "saving" ? /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-spinner pdfs-spinner-small", "aria-hidden": "true" }) : /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "save", size: 16 }), /* @__PURE__ */ import_react13.default.createElement("span", null, busy === "saving" ? "保存中…" : "保存")))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-tabbar" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-tabs", role: "tablist", "aria-label": "已打开的 PDF 标签页" }, displayTabs.map((tab) => /* @__PURE__ */ import_react13.default.createElement(
     "div",
     {
       key: tab.id,
@@ -96651,7 +96837,7 @@ function App({ agentHost } = {}) {
       "data-dirty": tab.unsaved ? "true" : "false",
       title: tab.doc?.path || tab.displayName
     },
-    /* @__PURE__ */ import_react12.default.createElement(
+    /* @__PURE__ */ import_react13.default.createElement(
       "button",
       {
         type: "button",
@@ -96664,11 +96850,11 @@ function App({ agentHost } = {}) {
         onClick: () => switchTab(tab.id),
         disabled: Boolean(busy)
       },
-      /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "file", size: 14 }),
-      /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-tab-name" }, tab.displayName),
-      tab.unsaved ? /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-tab-unsaved", "aria-hidden": "true" }) : null
+      /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "file", size: 14 }),
+      /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-tab-name" }, tab.displayName),
+      tab.unsaved ? /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-tab-unsaved", "aria-hidden": "true" }) : null
     ),
-    /* @__PURE__ */ import_react12.default.createElement(
+    /* @__PURE__ */ import_react13.default.createElement(
       "button",
       {
         type: "button",
@@ -96678,9 +96864,9 @@ function App({ agentHost } = {}) {
         onClick: () => requestCloseTab(tab.id),
         disabled: Boolean(busy)
       },
-      /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "x", size: 13 })
+      /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "x", size: 13 })
     )
-  ))), /* @__PURE__ */ import_react12.default.createElement(
+  ))), /* @__PURE__ */ import_react13.default.createElement(
     "button",
     {
       type: "button",
@@ -96690,8 +96876,8 @@ function App({ agentHost } = {}) {
       "aria-label": "打开新 PDF 标签",
       title: "打开新 PDF 标签 (Ctrl+O)"
     },
-    /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "plus", size: 16 })
-  ), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-tabbar-hint" }, "打开多个 PDF，分别保留各自的修改与撤销记录")), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-body" }, /* @__PURE__ */ import_react12.default.createElement("nav", { className: "pdfs-rail", "aria-label": "编辑工具" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-rail-tools" }, TOOL_DEFS.map((item) => /* @__PURE__ */ import_react12.default.createElement(
+    /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "plus", size: 16 })
+  ), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-tabbar-hint" }, "打开多个 PDF，分别保留各自的修改与撤销记录")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-body" }, /* @__PURE__ */ import_react13.default.createElement("nav", { className: "pdfs-rail", "aria-label": "编辑工具" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-rail-tools" }, TOOL_DEFS.map((item) => /* @__PURE__ */ import_react13.default.createElement(
     "button",
     {
       key: item.id,
@@ -96701,9 +96887,9 @@ function App({ agentHost } = {}) {
       title: `${item.id === "highlight" ? "荧光笔" : item.label} (${item.key})`,
       onClick: () => chooseTool(item.id)
     },
-    /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: item.icon, size: 19 }),
-    /* @__PURE__ */ import_react12.default.createElement("span", null, item.label)
-  ))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-rail-bottom" }, /* @__PURE__ */ import_react12.default.createElement(
+    /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: item.icon, size: 19 }),
+    /* @__PURE__ */ import_react13.default.createElement("span", null, item.label)
+  ))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-rail-bottom" }, /* @__PURE__ */ import_react13.default.createElement(
     "button",
     {
       type: "button",
@@ -96713,9 +96899,9 @@ function App({ agentHost } = {}) {
       title: "撤销 (Ctrl+Z)",
       "aria-label": "撤销"
     },
-    /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "undo", size: 18 }),
-    /* @__PURE__ */ import_react12.default.createElement("span", null, "撤销")
-  ), /* @__PURE__ */ import_react12.default.createElement(
+    /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "undo", size: 18 }),
+    /* @__PURE__ */ import_react13.default.createElement("span", null, "撤销")
+  ), /* @__PURE__ */ import_react13.default.createElement(
     "button",
     {
       type: "button",
@@ -96725,9 +96911,9 @@ function App({ agentHost } = {}) {
       title: "重做 (Ctrl+Y)",
       "aria-label": "重做"
     },
-    /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "redo", size: 18 }),
-    /* @__PURE__ */ import_react12.default.createElement("span", null, "重做")
-  ))), showPages ? /* @__PURE__ */ import_react12.default.createElement("aside", { className: "pdfs-pages", "aria-label": "页面列表" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-pages-head" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-pages-title" }, /* @__PURE__ */ import_react12.default.createElement("span", null, "页面"), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-pages-count" }, pages.length)), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => setShowPages(false), title: "收起页面栏", "aria-label": "收起页面栏" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "panelLeft", size: 16 }))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-page-ops", role: "toolbar", "aria-label": "当前页操作" }, /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-page-op", onClick: () => rotateCurrent(-90), title: "向左旋转 90°", "aria-label": "向左旋转当前页" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "rotateCcw", size: 15 })), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-page-op", onClick: () => rotateCurrent(90), title: "向右旋转 90°", "aria-label": "向右旋转当前页" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "rotateCw", size: 15 })), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-page-op", onClick: () => moveCurrentPage(-1), disabled: currentIndex <= 0, title: "上移一页", "aria-label": "当前页上移一页" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "arrowUp", size: 15 })), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-page-op", onClick: () => moveCurrentPage(1), disabled: currentIndex < 0 || currentIndex >= pages.length - 1, title: "下移一页", "aria-label": "当前页下移一页" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "arrowDown", size: 15 })), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-page-op", onClick: duplicateCurrentPage, title: "复制这一页", "aria-label": "复制当前页" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "copy", size: 15 })), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-page-op", onClick: deleteCurrentPage, disabled: pages.length <= 1, title: "删除这一页", "aria-label": "删除当前页" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "trash", size: 15 }))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-thumb-list" }, pages.map((page, index) => /* @__PURE__ */ import_react12.default.createElement(
+    /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "redo", size: 18 }),
+    /* @__PURE__ */ import_react13.default.createElement("span", null, "重做")
+  ))), showPages ? /* @__PURE__ */ import_react13.default.createElement("aside", { className: "pdfs-pages", "aria-label": "页面列表" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-pages-head" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-pages-title" }, /* @__PURE__ */ import_react13.default.createElement("span", null, "页面"), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-pages-count" }, pages.length)), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => setShowPages(false), title: "收起页面栏", "aria-label": "收起页面栏" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "panelLeft", size: 16 }))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-page-ops", role: "toolbar", "aria-label": "当前页操作" }, /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-page-op", onClick: () => rotateCurrent(-90), title: "向左旋转 90°", "aria-label": "向左旋转当前页" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "rotateCcw", size: 15 })), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-page-op", onClick: () => rotateCurrent(90), title: "向右旋转 90°", "aria-label": "向右旋转当前页" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "rotateCw", size: 15 })), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-page-op", onClick: () => moveCurrentPage(-1), disabled: currentIndex <= 0, title: "上移一页", "aria-label": "当前页上移一页" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "arrowUp", size: 15 })), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-page-op", onClick: () => moveCurrentPage(1), disabled: currentIndex < 0 || currentIndex >= pages.length - 1, title: "下移一页", "aria-label": "当前页下移一页" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "arrowDown", size: 15 })), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-page-op", onClick: duplicateCurrentPage, title: "复制这一页", "aria-label": "复制当前页" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "copy", size: 15 })), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-page-op", onClick: deleteCurrentPage, disabled: pages.length <= 1, title: "删除这一页", "aria-label": "删除当前页" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "trash", size: 15 }))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-thumb-list" }, pages.map((page, index) => /* @__PURE__ */ import_react13.default.createElement(
     PageThumb,
     {
       key: page.id,
@@ -96737,7 +96923,7 @@ function App({ agentHost } = {}) {
       active: page.id === currentPageId,
       onSelect: selectPage
     }
-  ))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-pages-foot" }, "Ctrl+Z 可撤销页面修改")) : null, /* @__PURE__ */ import_react12.default.createElement(
+  ))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-pages-foot" }, "Ctrl+Z 可撤销页面修改")) : null, /* @__PURE__ */ import_react13.default.createElement(
     "main",
     {
       className: "pdfs-center",
@@ -96745,7 +96931,7 @@ function App({ agentHost } = {}) {
       role: "tabpanel",
       "aria-labelledby": activeTabId ? `pdfs-tab-${activeTabId}` : void 0
     },
-    currentPage ? /* @__PURE__ */ import_react12.default.createElement(
+    currentPage ? /* @__PURE__ */ import_react13.default.createElement(
       PageStage,
       {
         pdfDoc,
@@ -96772,8 +96958,8 @@ function App({ agentHost } = {}) {
         onZoomBy: zoomBy,
         onCommentRequest: focusMarkupComment
       }
-    ) : /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-stage-empty" }, "没有可显示的页面"),
-    /* @__PURE__ */ import_react12.default.createElement("footer", { className: "pdfs-statusbar", "aria-label": "页面与缩放" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-status-left" }, /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => setShowPages((value) => !value), title: showPages ? "隐藏页面栏" : "显示页面栏", "aria-label": showPages ? "隐藏页面栏" : "显示页面栏" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "panelLeft", size: 16 })), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => setShowProps((value) => !value), title: showProps ? "隐藏属性面板" : "显示属性面板", "aria-label": showProps ? "隐藏属性面板" : "显示属性面板" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "panelRight", size: 16 })), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-status-sep", "aria-hidden": "true" }), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => stepPage(-1), disabled: currentIndex <= 0, title: "上一页", "aria-label": "上一页" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "chevronLeft", size: 17 })), /* @__PURE__ */ import_react12.default.createElement("label", { className: "pdfs-page-jump" }, /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-visually-hidden" }, "跳到页码"), /* @__PURE__ */ import_react12.default.createElement(
+    ) : /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-stage-empty" }, "没有可显示的页面"),
+    /* @__PURE__ */ import_react13.default.createElement("footer", { className: "pdfs-statusbar", "aria-label": "页面与缩放" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-status-left" }, /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => setShowPages((value) => !value), title: showPages ? "隐藏页面栏" : "显示页面栏", "aria-label": showPages ? "隐藏页面栏" : "显示页面栏" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "panelLeft", size: 16 })), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => setShowProps((value) => !value), title: showProps ? "隐藏属性面板" : "显示属性面板", "aria-label": showProps ? "隐藏属性面板" : "显示属性面板" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "panelRight", size: 16 })), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-status-sep", "aria-hidden": "true" }), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => stepPage(-1), disabled: currentIndex <= 0, title: "上一页", "aria-label": "上一页" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "chevronLeft", size: 17 })), /* @__PURE__ */ import_react13.default.createElement("label", { className: "pdfs-page-jump" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-visually-hidden" }, "跳到页码"), /* @__PURE__ */ import_react13.default.createElement(
       "input",
       {
         value: pageJump,
@@ -96789,8 +96975,8 @@ function App({ agentHost } = {}) {
           }
         }
       }
-    ), /* @__PURE__ */ import_react12.default.createElement("span", null, "/ ", pages.length)), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => stepPage(1), disabled: currentIndex < 0 || currentIndex >= pages.length - 1, title: "下一页", "aria-label": "下一页" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "chevronRight", size: 17 }))), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-status-center" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "shield", size: 13 }), /* @__PURE__ */ import_react12.default.createElement("span", null, "PDFium · 本地处理 · 不上传云端")), /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-status-right" }, /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => zoomBy(1 / 1.15), disabled: scaleInfo.scale <= 0.2501, title: "缩小", "aria-label": "缩小" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "zoomOut", size: 17 })), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-zoom-percent", onClick: setActualSize, title: "点击切换到实际大小（100%）" }, Math.round((scaleInfo.scale || 1) * 100), "%"), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => zoomBy(1.15), disabled: scaleInfo.scale >= 3.999, title: "放大", "aria-label": "放大" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "zoomIn", size: 17 })), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: `pdfs-fit-btn${zoomMode === "fit" ? " is-active" : ""}`, onClick: fitPage, title: "适合页面" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "fit", size: 15 }), /* @__PURE__ */ import_react12.default.createElement("span", null, "适合页面"))))
-  ), showProps ? /* @__PURE__ */ import_react12.default.createElement(
+    ), /* @__PURE__ */ import_react13.default.createElement("span", null, "/ ", pages.length)), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => stepPage(1), disabled: currentIndex < 0 || currentIndex >= pages.length - 1, title: "下一页", "aria-label": "下一页" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "chevronRight", size: 17 }))), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-status-center" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "shield", size: 13 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "PDFium · 本地处理 · 不上传云端")), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-status-right" }, /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => zoomBy(1 / 1.15), disabled: scaleInfo.scale <= 0.2501, title: "缩小", "aria-label": "缩小" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "zoomOut", size: 17 })), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-zoom-percent", onClick: setActualSize, title: "点击切换到实际大小（100%）" }, Math.round((scaleInfo.scale || 1) * 100), "%"), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-icon-btn pdfs-icon-btn-small", onClick: () => zoomBy(1.15), disabled: scaleInfo.scale >= 3.999, title: "放大", "aria-label": "放大" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "zoomIn", size: 17 })), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: `pdfs-fit-btn${zoomMode === "fit" ? " is-active" : ""}`, onClick: fitPage, title: "适合页面" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "fit", size: 15 }), /* @__PURE__ */ import_react13.default.createElement("span", null, "适合页面"))))
+  ), showProps ? /* @__PURE__ */ import_react13.default.createElement(
     PropertyPanel,
     {
       edit,
@@ -96814,7 +97000,7 @@ function App({ agentHost } = {}) {
       onAgentAskHandled: () => setAgentAsk(null),
       onReturnToLibrary: library ? returnToLibrary : null
     }
-  ) : null), documentToolsOpen ? /* @__PURE__ */ import_react12.default.createElement(
+  ) : null), documentToolsOpen ? /* @__PURE__ */ import_react13.default.createElement(
     DocumentTools,
     {
       key: activeTabId,
@@ -96836,7 +97022,7 @@ function App({ agentHost } = {}) {
       onProtect: handleDocumentToolsProtect,
       onCreate: handleDocumentToolCreate
     }
-  ) : null, dragActive ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-drop-overlay", "aria-hidden": "true" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-drop-overlay-card" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "file", size: 30 }), /* @__PURE__ */ import_react12.default.createElement("strong", null, "松开以打开 PDF"), /* @__PURE__ */ import_react12.default.createElement("span", null, "文件会作为新标签打开，当前标签保持不变"))) : null)) : null, dragActive && (!doc || !edit || !pdfDoc) ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-drop-overlay", "aria-hidden": "true" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-drop-overlay-card" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "file", size: 30 }), /* @__PURE__ */ import_react12.default.createElement("strong", null, "松开以打开 PDF"), /* @__PURE__ */ import_react12.default.createElement("span", null, "也可以在稍后把文件拖进来"))) : null, busy === "opening" ? /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-opening-mask", role: "status", "aria-live": "polite" }, /* @__PURE__ */ import_react12.default.createElement("div", { className: "pdfs-opening-card" }, /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react12.default.createElement("div", null, /* @__PURE__ */ import_react12.default.createElement("strong", null, "正在打开 PDF"), /* @__PURE__ */ import_react12.default.createElement("span", null, openingName || "请稍候…")))) : null, fileBrowser ? /* @__PURE__ */ import_react12.default.createElement(
+  ) : null, dragActive ? /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-drop-overlay", "aria-hidden": "true" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-drop-overlay-card" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "file", size: 30 }), /* @__PURE__ */ import_react13.default.createElement("strong", null, "松开以打开 PDF"), /* @__PURE__ */ import_react13.default.createElement("span", null, "文件会作为新标签打开，当前标签保持不变"))) : null)) : null, dragActive && (!doc || !edit || !pdfDoc) ? /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-drop-overlay", "aria-hidden": "true" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-drop-overlay-card" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "file", size: 30 }), /* @__PURE__ */ import_react13.default.createElement("strong", null, "松开以打开 PDF"), /* @__PURE__ */ import_react13.default.createElement("span", null, "也可以在稍后把文件拖进来"))) : null, busy === "opening" ? /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-opening-mask", role: "status", "aria-live": "polite" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-opening-card" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-spinner", "aria-hidden": "true" }), /* @__PURE__ */ import_react13.default.createElement("div", null, /* @__PURE__ */ import_react13.default.createElement("strong", null, "正在打开 PDF"), /* @__PURE__ */ import_react13.default.createElement("span", null, openingName || "请稍候…")))) : null, fileBrowser ? /* @__PURE__ */ import_react13.default.createElement(
     FileBrowser,
     {
       mode: fileBrowser.mode,
@@ -96851,7 +97037,7 @@ function App({ agentHost } = {}) {
         window.setTimeout(() => fileInputRef.current?.click(), 0);
       }
     }
-  ) : null, confirmDialog ? /* @__PURE__ */ import_react12.default.createElement(
+  ) : null, confirmDialog ? /* @__PURE__ */ import_react13.default.createElement(
     ConfirmDialog,
     {
       title: confirmDialog.title,
@@ -96867,7 +97053,7 @@ function App({ agentHost } = {}) {
         window.setTimeout(() => action?.(), 0);
       }
     }
-  ) : null, closeDialog ? /* @__PURE__ */ import_react12.default.createElement(
+  ) : null, closeDialog ? /* @__PURE__ */ import_react13.default.createElement(
     CloseUnsavedDialog,
     {
       fileName: doc?.name,
@@ -96882,7 +97068,7 @@ function App({ agentHost } = {}) {
         saveAndClose();
       }
     }
-  ) : null, conflict ? /* @__PURE__ */ import_react12.default.createElement(
+  ) : null, conflict ? /* @__PURE__ */ import_react13.default.createElement(
     ConflictDialog,
     {
       title: conflict.title,
@@ -96892,7 +97078,7 @@ function App({ agentHost } = {}) {
       onOverwrite: overwriteConflict,
       onSaveAs: saveConflictAs
     }
-  ) : null, toast ? /* @__PURE__ */ import_react12.default.createElement("div", { className: `pdfs-toast pdfs-toast-${toast.kind || "info"}`, role: toast.kind === "error" ? "alert" : "status" }, /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-toast-icon" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: toast.kind === "error" ? "alert" : toast.kind === "success" ? "check" : "info", size: 16 })), /* @__PURE__ */ import_react12.default.createElement("span", { className: "pdfs-toast-text" }, toast.text), /* @__PURE__ */ import_react12.default.createElement("button", { type: "button", className: "pdfs-toast-close", onClick: () => setToast(null), "aria-label": "关闭通知" }, /* @__PURE__ */ import_react12.default.createElement(icons_default, { name: "x", size: 14 }))) : null);
+  ) : null, externalCitePrompt ? /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-external-dialog-backdrop" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-external-dialog", role: "dialog", "aria-modal": "true", "aria-labelledby": "pdfs-external-dialog-title" }, /* @__PURE__ */ import_react13.default.createElement("h2", { id: "pdfs-external-dialog-title" }, "要把这引文文件加到哪个知识库？"), /* @__PURE__ */ import_react13.default.createElement("p", null, "「", externalCitePrompt.name || baseName(externalCitePrompt.path), "」现在还没有打开的知识库。你可以新建一个知识库，或者选择已有知识库来添加它。"), /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-external-dialog-actions" }, /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", disabled: Boolean(externalCiteBusy), onClick: () => void chooseExternalCitationLibrary("create") }, externalCiteBusy === "create" ? "正在选择文件夹…" : "新建知识库"), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-btn", disabled: Boolean(externalCiteBusy), onClick: () => void chooseExternalCitationLibrary("open") }, externalCiteBusy === "open" ? "正在选择文件夹…" : "选择已有知识库"), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-ghost", disabled: Boolean(externalCiteBusy), onClick: () => setExternalCitePrompt(null) }, "取消")))) : null, toast ? /* @__PURE__ */ import_react13.default.createElement("div", { className: `pdfs-toast pdfs-toast-${toast.kind || "info"}`, role: toast.kind === "error" ? "alert" : "status" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-toast-icon" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: toast.kind === "error" ? "alert" : toast.kind === "success" ? "check" : "info", size: 16 })), /* @__PURE__ */ import_react13.default.createElement("span", { className: "pdfs-toast-text" }, toast.text), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-toast-close", onClick: () => setToast(null), "aria-label": "关闭通知" }, /* @__PURE__ */ import_react13.default.createElement(icons_default, { name: "x", size: 14 }))) : null);
 }
 
 // src/main.jsx
@@ -96909,28 +97095,9 @@ if (typeof document !== "undefined") {
 }
 function SidebarIcon({ size = 18 } = {}) {
   const px3 = Number(size) || 18;
-  return /* @__PURE__ */ import_react13.default.createElement(
-    "svg",
-    {
-      xmlns: "http://www.w3.org/2000/svg",
-      width: px3,
-      height: px3,
-      viewBox: "0 0 24 24",
-      fill: "none",
-      stroke: "currentColor",
-      strokeWidth: "1.75",
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      "aria-hidden": "true",
-      focusable: "false"
-    },
-    /* @__PURE__ */ import_react13.default.createElement("path", { d: "M6.5 3.25h6.9l4.6 4.6v12.4a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V4.25a1 1 0 0 1 1-1Z" }),
-    /* @__PURE__ */ import_react13.default.createElement("path", { d: "M13.4 3.5v4.35h4.35" }),
-    /* @__PURE__ */ import_react13.default.createElement("path", { d: "M8.4 12.15h5.6M8.4 15.05h4.5M8.4 17.9h2.45" }),
-    /* @__PURE__ */ import_react13.default.createElement("path", { d: "m15.4 14.1 2.3-2.3 1.1 1.1-2.3 2.3-1.45.35Z" })
-  );
+  return /* @__PURE__ */ import_react14.default.createElement(StudioIcon, { size: px3 });
 }
-var PdfStudioBoundary = class extends import_react13.default.Component {
+var PdfStudioBoundary = class extends import_react14.default.Component {
   constructor(props) {
     super(props);
     this.state = { error: null };
@@ -96940,7 +97107,7 @@ var PdfStudioBoundary = class extends import_react13.default.Component {
   }
   render() {
     if (this.state.error) {
-      return /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-root" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-boot", role: "alert" }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "pdfs-boot-mark pdfs-boot-mark-error" }, "!"), /* @__PURE__ */ import_react13.default.createElement("strong", { className: "pdfs-boot-title" }, "文献知识库遇到了一点问题"), /* @__PURE__ */ import_react13.default.createElement("p", null, this.state.error?.message || "界面渲染失败。"), /* @__PURE__ */ import_react13.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: () => this.setState({ error: null }) }, "重新载入界面")));
+      return /* @__PURE__ */ import_react14.default.createElement("div", { className: "pdfs-root" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "pdfs-boot", role: "alert" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "pdfs-boot-mark pdfs-boot-mark-error" }, "!"), /* @__PURE__ */ import_react14.default.createElement("strong", { className: "pdfs-boot-title" }, "文献知识库遇到了一点问题"), /* @__PURE__ */ import_react14.default.createElement("p", null, this.state.error?.message || "界面渲染失败。"), /* @__PURE__ */ import_react14.default.createElement("button", { type: "button", className: "pdfs-btn pdfs-btn-primary", onClick: () => this.setState({ error: null }) }, "重新载入界面")));
     }
     return this.props.children;
   }
@@ -96962,10 +97129,10 @@ function PdfStudioMain(owner) {
     connectAgentSession: owner.connectAgentSession,
     archiveAgentSession: owner.archiveAgentSession
   } : null;
-  return import_react13.default.createElement(
+  return import_react14.default.createElement(
     PdfStudioBoundary,
     null,
-    import_react13.default.createElement(App, { agentHost })
+    import_react14.default.createElement(App, { agentHost })
   );
 }
 function apply4(ctx) {
@@ -97098,7 +97265,7 @@ function apply4(ctx) {
           label: () => "文献知识库",
           locale: ""
         },
-        (owner) => import_react13.default.createElement(SidebarIcon, owner || {})
+        (owner) => import_react14.default.createElement(SidebarIcon, owner || {})
       );
       yield slots.register(
         {
@@ -97112,7 +97279,7 @@ function apply4(ctx) {
             "pdfStudio.agentSession": { kind: "single", scope: "session" }
           }
         },
-        (owner) => import_react13.default.createElement(PdfStudioMain, {
+        (owner) => import_react14.default.createElement(PdfStudioMain, {
           ...owner || {},
           connectAgentSession,
           archiveAgentSession
@@ -97120,10 +97287,43 @@ function apply4(ctx) {
       );
       yield slots.register(
         { name: "pdfStudio.agentSession" },
-        (owner) => import_react13.default.createElement(AgentSessionPanel, owner || {})
+        (owner) => import_react14.default.createElement(AgentSessionPanel, owner || {})
       );
     });
   });
+  const layout = ctx.get?.("layout") || ctx.layout;
+  if (layout) {
+    const beginPolling = () => {
+      let stopped = false;
+      let timer = null;
+      let running = false;
+      const tick = async () => {
+        if (stopped || running) return;
+        running = true;
+        try {
+          if (await pollExternalOpenOnce()) {
+            try {
+              layout.selectPanel?.(PANEL_ID);
+            } catch {
+            }
+          }
+        } catch {
+        }
+        running = false;
+        if (!stopped) timer = window.setTimeout(tick, 900);
+      };
+      timer = window.setTimeout(tick, 500);
+      return () => {
+        stopped = true;
+        if (timer) window.clearTimeout(timer);
+      };
+    };
+    if (typeof ctx.effect === "function") {
+      ctx.effect(beginPolling, "pdf-studio external file opening");
+    } else if (typeof ctx.on === "function") {
+      ctx.on("dispose", beginPolling());
+    }
+  }
 }
 var main_default = { inject: [], apply: apply4 };
 

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './icons.jsx';
+import StudioIcon from './studio-icon.jsx';
 import { MarkdownView } from './markdown-preview.jsx';
 
 const API_ROOT = '/api/pdf-studio';
@@ -159,7 +160,7 @@ export default function MarkdownEditor({ library, document, onClose, onBack, onS
     <main className="pdfs-kb pdfs-md-editor" aria-label="Markdown 编辑器">
       <header className="pdfs-kb-toolbar pdfs-md-toolbar">
         <div className="pdfs-brand">
-          <span className="pdfs-brand-mark"><Icon name="file" size={18} /></span>
+          <span className="pdfs-brand-mark"><StudioIcon size={31} /></span>
           <span className="pdfs-brand-name">Markdown 笔记</span>
         </div>
         <div className="pdfs-kb-library-identity">

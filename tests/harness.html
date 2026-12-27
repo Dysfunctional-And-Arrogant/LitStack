@@ -170,12 +170,21 @@
           session.blank = false;
           notifyList();
         };
+        const useExternal = new URLSearchParams(location.search).has('external');
+        const fakeLayout = window.__dshPDFTest.layout = {
+          selectedPanels: [],
+          selectPanel(id) { this.selectedPanels.push(id); },
+        };
         mod.apply({
           inject(deps, cb) { cb({ slots }); },
           get(name) {
             if (name === 'uiWorkspace') return fakeWorkspace;
             if (name === 'sessions') return fakeSessions;
+            if (name === 'layout' && useExternal) return fakeLayout;
             return undefined;
+          },
+          effect(fn) {
+            if (useExternal) window.__dshPDFTest.layoutDispose = fn();
           },
         });
         window.__dshPDFTest.registrations = captured;

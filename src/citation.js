@@ -256,6 +256,162 @@ function parsePubMedXml(text) {
   });
 }
 
+function readBibBalanced(text, start, open = '{', close = '}') {
+  let depth = 0;
+  let quote = false;
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '\\') { i++; continue; }
+    if (ch === '"' && open === '{') quote = !quote;
+    if (quote) continue;
+    if (ch === open) depth++;
+    else if (ch === close) {
+      depth--;
+      if (depth === 0) return { body: text.slice(start + 1, i), end: i };
+    }
+  }
+  return null;
+}
+
+function parseBibFields(body) {
+  const fields = {};
+  let i = 0;
+  while (i < body.length) {
+    const name = body.slice(i).match(/^\s*,?\s*([A-Za-z][\w-]*)\s*=/);
+    if (!name) break;
+    i += name[0].length;
+    while (/\s/.test(body[i] || '')) i++;
+    let value = '';
+    if (body[i] === '{') {
+      const got = readBibBalanced(body, i);
+      if (!got) break;
+      value = got.body;
+      i = got.end + 1;
+    } else if (body[i] === '"') {
+      let j = i + 1;
+      while (j < body.length && body[j] !== '"') j += body[j] === '\\' ? 2 : 1;
+      value = body.slice(i + 1, j);
+      i = j + 1;
+    } else {
+      let j = i;
+      while (j < body.length && body[j] !== ',' && body[j] !== '\n') j++;
+      value = body.slice(i, j);
+      i = j;
+    }
+    fields[name[1].toLowerCase()] = value.replace(/\s+/g, ' ').trim();
+    while (i < body.length && !/[\w]/.test(body[i])) i++;
+  }
+  return fields;
+}
+
+function cleanBibValue(value) {
+  return decodeEntities(String(value || '')
+    .replace(/[{}]/g, '')
+    .replace(/\\&/g, '&')
+    .replace(/\\%/g, '%')
+    .replace(/\\_/g, '_')
+    .replace(/\\textendash\b/g, '–')
+    .replace(/~/g, ' '));
+}
+
+function parseBibTeX(text) {
+  const records = [];
+  const head = /@([A-Za-z]+)\s*\{/g;
+  let match;
+  while ((match = head.exec(text))) {
+    const got = readBibBalanced(text, match.index + match[0].length - 1);
+    if (!got) continue;
+    const body = got.body;
+    const comma = body.indexOf(',');
+    const fields = parseBibFields(comma >= 0 ? body.slice(comma + 1) : body);
+    const authors = cleanBibValue(fields.author || fields.editor || '')
+      .split(/\s+and\s+/i)
+      .map((author) => author.trim())
+      .filter(Boolean);
+    records.push(finishRecord({
+      title: cleanBibValue(fields.title),
+      authors,
+      journal: cleanBibValue(fields.journal || fields.booktitle || ''),
+      publicationDate: cleanBibValue(fields.date || fields.year || ''),
+      doi: cleanBibValue(fields.doi || ''),
+      pmid: cleanBibValue(fields.pmid || ''),
+      volume: cleanBibValue(fields.volume || ''),
+      issue: cleanBibValue(fields.number || fields.issue || ''),
+      pages: cleanBibValue(fields.pages || '').replace(/--+/g, '-'),
+      abstract: cleanBibValue(fields.abstract || ''),
+      url: cleanBibValue(fields.url || ''),
+    }, 'bibtex'));
+    head.lastIndex = got.end + 1;
+  }
+  return records;
+}
+
+function parseEndNote(text) {
+  const records = [];
+  let current = [];
+  const commit = () => {
+    if (!current.length) return;
+    const get = (tag) => current.find((line) => line.tag === tag)?.value || '';
+    const all = (tag) => current.filter((line) => line.tag === tag).map((line) => line.value);
+    records.push(finishRecord({
+      title: get('T'),
+      authors: all('A'),
+      journal: get('J') || get('B'),
+      publicationDate: get('D') || get('8'),
+      doi: get('R'),
+      pmid: get('M'),
+      volume: get('V'),
+      issue: get('N'),
+      pages: get('P'),
+      abstract: get('X'),
+      url: get('U'),
+    }, 'endnote'));
+    current = [];
+  };
+  for (const line of text.split('\n')) {
+    if (!line.trim()) { commit(); continue; }
+    const got = line.match(/^%(\S+)\s?(.*)$/);
+    if (got) current.push({ tag: got[1], value: got[2] });
+  }
+  commit();
+  return records;
+}
+
+function parseWosTagged(text) {
+  const records = [];
+  let current = [];
+  const commit = () => {
+    if (!current.length) return;
+    const get = (tag) => current.find((line) => line.tag === tag)?.value || '';
+    const all = (tag) => current.filter((line) => line.tag === tag).map((line) => line.value);
+    records.push(finishRecord({
+      title: get('TI') || get('T1'),
+      authors: all('AU'),
+      journal: get('SO') || get('J2'),
+      publicationDate: get('DA') || get('PY'),
+      doi: get('DI'),
+      pmid: get('PM'),
+      volume: get('VL'),
+      issue: get('IS'),
+      pages: get('BP') ? `${get('BP')}${get('EP') ? `-${get('EP')}` : ''}` : '',
+      abstract: get('AB'),
+      url: get('UR'),
+    }, 'wos'));
+    current = [];
+  };
+  for (const line of text.split('\n')) {
+    if (/^PT\s+/.test(line)) current = [];
+    const got = line.match(/^([A-Z][A-Z0-9])\s(.*)$/);
+    if (got) current.push({ tag: got[1], value: got[2] });
+    else if (/^\s{3,}\S/.test(line) && current.length) {
+      current[current.length - 1].value += ` ${line.trim()}`;
+    }
+    if (/^ER\s*$/.test(line) || /^ER\s+/.test(line)) commit();
+  }
+  commit();
+  return records;
+}
+
 export function parseCitationText(rawText, fileName = '') {
   const text = String(rawText ?? '').replace(/^\ufeff/, '').replace(/\r\n?/g, '\n');
   if (!text.trim()) throw new Error('引用文件是空的。');
@@ -266,10 +422,19 @@ export function parseCitationText(rawText, fileName = '') {
     records = parseRis(text);
   } else if (/(^|\n)PMID\s{0,2}-\s?\d+/.test(text) || /(^|\n)TI\s{0,2}-\s?/.test(text)) {
     records = parseNbib(text);
+  } else if (/^[ \t]*@[A-Za-z]+\s*[{(]/m.test(text)) {
+    records = parseBibTeX(text);
+  } else if (/^%[0-9A-Z@+]\s/m.test(text)) {
+    records = parseEndNote(text);
+  } else if (/^PT\s+/m.test(text) && /(^|\n)ER(?:\s|$)/m.test(text)) {
+    records = parseWosTagged(text);
   } else {
     const ext = String(fileName || '').toLowerCase();
     if (ext.endsWith('.ris')) records = parseRis(text);
-    else throw new Error('无法识别引用文件格式。支持 RIS、PubMed MEDLINENBIB 文本和 PubMed XML。');
+    else if (ext.endsWith('.bib')) records = parseBibTeX(text);
+    else if (ext.endsWith('.enw')) records = parseEndNote(text);
+    else if (ext.endsWith('.ciw') || ext.endsWith('.isi')) records = parseWosTagged(text);
+    else throw new Error('无法识别引用文件格式。支持 RIS、PubMed NBIB/XML、BibTeX、EndNote 和 Web of Science 导出。');
   }
   const cleaned = records.filter((record) => record.title || record.doi || record.pmid);
   if (!cleaned.length) throw new Error('这个引用文件里没有找到可导入的文献记录。');

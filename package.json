@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-pdf-studio",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "type": "module",
   "description": "文献知识库 — 在 DeepSeek Harness 中管理本地文献、Markdown 笔记与文章总结，并阅读、批注和保存 PDF。",
   "license": "MIT",
@@ -32,6 +32,7 @@
   "files": [
     "index.js",
     "host.js",
+    "external-open.js",
     "library.js",
     "rag.js",
     "rag-discovery.js",
@@ -45,6 +46,7 @@
     "locale/*.json",
     "assets/**",
     "docs/**",
+    "scripts/**",
     "README.md"
   ],
   "scripts": {
@@ -71,6 +73,9 @@
     "test:ui:pdfjs-cleanup": "node tests/e2e-pdfjs-cleanup.mjs",
     "test:ui:cache": "node tests/e2e-render-cache.mjs",
     "test:ui:links": "node tests/e2e-links.mjs",
+    "test:ui:external-open": "node tests/e2e-external-open.mjs",
+    "setup:file-associations": "node scripts/windows/associations-cli.mjs setup",
+    "remove:file-associations": "node scripts/windows/associations-cli.mjs remove",
     "perf:ui:continuous": "node tests/perf-continuous.mjs",
     "check": "npm run build && npm test"
   },

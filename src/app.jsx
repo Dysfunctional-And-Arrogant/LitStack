@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Icon from './icons.jsx';
+import StudioIcon from './studio-icon.jsx';
 import PageStage, { PageThumb, clearPageBitmapCache } from './page-stage.jsx';
 import PropertyPanel from './properties.jsx';
 import { CloseUnsavedDialog, ConfirmDialog, ConflictDialog, FileBrowser } from './file-browser.jsx';
@@ -36,6 +37,7 @@ import DocumentTools from './document-tools.jsx';
 import { mergePdfBytes, splitPdfBytes } from './page-organize.js';
 import { createImportPdf } from './pdf-create.js';
 import { redactPdfPagesInPlace } from './pdf-structure.js';
+import { consumePendingExternalOpen, subscribeExternalOpen } from './external-open-client.js';
 import editorCss from './styles.css';
 
 const API_ROOT = '/api/pdf-studio';
@@ -428,6 +430,8 @@ export default function App({ agentHost } = {}) {
   const [conflict, setConflict] = useState(null);
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
+  const [externalCitePrompt, setExternalCitePrompt] = useState(null);
+  const [externalCiteBusy, setExternalCiteBusy] = useState('');
   const [lastOpenError, setLastOpenError] = useState('');
   const [library, setLibrary] = useState(null);
   const libraryRef = useRef(null);
@@ -1740,6 +1744,89 @@ export default function App({ agentHost } = {}) {
     }
   }, [beginBusy, endBusy, openLibraryDocument, openPath, showToast]);
 
+  const importExternalCitation = useCallback(async (owner, filePath) => {
+    if (!owner?.id) throw new Error('请先打开要添加引文的知识库。');
+    const saved = await libraryFetch('/libraries/import', jsonOptions('POST', {
+      id: owner.id,
+      path: filePath,
+    }));
+    const total = Array.isArray(saved.documents) ? saved.documents.length : 0;
+    setLibraryRevision((value) => value + 1);
+    showLibraryRef.current = true;
+    setShowLibrary(true);
+    showToast(
+      saved.duplicates
+        ? `已从引文文件加入 ${total} 条引用记录；${saved.duplicates} 条已经存在。`
+        : `已从引文文件加入 ${total} 条引用记录（仅题录，暂无 PDF）。`,
+      'success',
+    );
+    return saved;
+  }, [showToast]);
+
+  const handleExternalOpen = useCallback(async (request) => {
+    if (!request?.path) return;
+    if (request.kind === 'pdf' || /\.pdf$/i.test(request.path)) {
+      // Double-clicking a PDF is a plain open: no library record is created.
+      showLibraryRef.current = false;
+      setShowLibrary(false);
+      await openPath(request.path);
+      return;
+    }
+    if (request.kind === 'citation') {
+      const owner = libraryRef.current;
+      if (!owner) {
+        setExternalCitePrompt(request);
+        return;
+      }
+      try {
+        await importExternalCitation(owner, request.path);
+      } catch (error) {
+        const message = error?.message || '导入引文文件失败。';
+        setLastOpenError(message);
+        showToast(message, 'error');
+      }
+      return;
+    }
+    showToast('这个文件不是 PDF 或可识别的引文格式。', 'info');
+  }, [importExternalCitation, openPath, showToast]);
+
+  useEffect(() => {
+    let alive = true;
+    const drain = () => {
+      if (!alive) return;
+      let request;
+      while ((request = consumePendingExternalOpen())) void handleExternalOpen(request);
+    };
+    const unsubscribe = subscribeExternalOpen(drain);
+    drain();
+    return () => { alive = false; unsubscribe(); };
+  }, [handleExternalOpen]);
+
+  const chooseExternalCitationLibrary = useCallback(async (mode) => {
+    if (!externalCitePrompt || externalCiteBusy) return;
+    const picker = window.__DSH_DIRECTORY_PICKER__;
+    if (typeof picker?.pick !== 'function') {
+      showToast('当前环境没有文件夹选择窗口，请先从首页打开或新建知识库。', 'info');
+      return;
+    }
+    setExternalCiteBusy(mode);
+    try {
+      const picked = await picker.pick();
+      if (!picked) return;
+      const owner = mode === 'create'
+        ? await createLocalLibrary(picked)
+        : await openLocalLibrary(picked);
+      await importExternalCitation(owner, externalCitePrompt.path);
+      setExternalCitePrompt(null);
+    } catch (error) {
+      const message = error?.message || '无法为引文选择知识库。';
+      setLastOpenError(message);
+      showToast(message, 'error');
+    } finally {
+      setExternalCiteBusy('');
+    }
+  }, [createLocalLibrary, externalCiteBusy, externalCitePrompt, importExternalCitation, openLocalLibrary, showToast]);
+
   const buildOutputFor = useCallback(async (editSnapshot, docSnapshot) => {
     return buildEditedPdf({
       sourceBytes: docSnapshot.bytes,
@@ -2877,7 +2964,7 @@ export default function App({ agentHost } = {}) {
       <div {...rootProps}>
         {styleTag}
         <div className="pdfs-boot" role="status">
-          <div className="pdfs-boot-mark"><Icon name="file" size={26} /></div>
+          <div className="pdfs-boot-mark pdfs-boot-mark-studio"><StudioIcon size={58} /></div>
           <div className="pdfs-boot-title">文献知识库</div>
           <span className="pdfs-spinner" aria-hidden="true" />
           <p>正在准备知识库与编辑器…</p>
@@ -2944,7 +3031,7 @@ export default function App({ agentHost } = {}) {
         <div className="pdfs-app">
           <header className="pdfs-topbar">
             <div className="pdfs-brand">
-              <span className="pdfs-brand-mark"><Icon name="file" size={18} /></span>
+              <span className="pdfs-brand-mark"><StudioIcon size={31} /></span>
               <span className="pdfs-brand-name">文献知识库</span>
             </div>
             <span className="pdfs-topbar-sep" aria-hidden="true" />
@@ -3350,6 +3437,26 @@ export default function App({ agentHost } = {}) {
           onOverwrite={overwriteConflict}
           onSaveAs={saveConflictAs}
         />
+      ) : null}
+
+      {externalCitePrompt ? (
+        <div className="pdfs-external-dialog-backdrop">
+          <div className="pdfs-external-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfs-external-dialog-title">
+            <h2 id="pdfs-external-dialog-title">要把这引文文件加到哪个知识库？</h2>
+            <p>「{externalCitePrompt.name || baseName(externalCitePrompt.path)}」现在还没有打开的知识库。你可以新建一个知识库，或者选择已有知识库来添加它。</p>
+            <div className="pdfs-external-dialog-actions">
+              <button type="button" className="pdfs-btn pdfs-btn-primary" disabled={Boolean(externalCiteBusy)} onClick={() => void chooseExternalCitationLibrary('create')}>
+                {externalCiteBusy === 'create' ? '正在选择文件夹…' : '新建知识库'}
+              </button>
+              <button type="button" className="pdfs-btn" disabled={Boolean(externalCiteBusy)} onClick={() => void chooseExternalCitationLibrary('open')}>
+                {externalCiteBusy === 'open' ? '正在选择文件夹…' : '选择已有知识库'}
+              </button>
+              <button type="button" className="pdfs-btn pdfs-btn-ghost" disabled={Boolean(externalCiteBusy)} onClick={() => setExternalCitePrompt(null)}>
+                取消
+              </button>
+            </div>
+          </div>
+        </div>
       ) : null}
 
       {toast ? (

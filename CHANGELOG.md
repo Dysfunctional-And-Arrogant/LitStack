@@ -2,6 +2,19 @@
 
 本项目按日期记录对用户可见的变化；版本号遵循语义化版本。
 
+## [0.12.1] - 2026-12-26
+
+### 新增
+
+- **正式图标换成「双书签」极简版**：一枚线框书签在后、一枚实心书签在前的 `#242C2A` 近黑图形叠在 `#F5F3EF` 浅暖白圆角底上；侧栏、知识库工作区、Markdown 笔记、启动加载画面及插件 `icon.svg` 全部统一，Windows 文件关联/桌面文件图标使用同一徽标的透明多尺寸 `assets/icon.ico`。同日早些时候曾短暂采用蓝黑版「问书气泡」，后按用户最终选择改为本图标。
+- **Windows 默认打开 PDF 与引文文件**：插件首次在 DSH Desktop 加载时（每用户、每个安装位置一次）会注册「文献知识库」的 PDF 与引文 ProgID，并把 `.pdf`、`.ris`、`.nbib`、`.nb`、`.bib`、`.enw`、`.ciw`、`.isi` 设为当前用户的默认打开方式；手动安装/移除命令为 `npm run setup:file-associations` / `npm run remove:file-associations`。旧的默认程序选择保存在 `%LOCALAPPDATA%\DSH-PDF-Studio\association-backup.json`；`setup` 使用 PS-SFTA 处理 Windows 10/11 的 UserChoice。文件双击由本机启动器写入 `%LOCALAPPDATA%\DSH-PDF-Studio\open-queue`，DSH 客户端领取并按顺序处理。
+- **双击文件的不同含义**：外部 PDF 只作为普通临时文档打开，不加入任何知识库；外部引文文件则导入当前知识库。还没有打开知识库时会弹出选择框，询问「新建知识库」或「选择已有知识库」，选定后自动加入这条引文并显示在列表里。知识库已打开时直接导入；关闭知识库后重新外部打开引文仍会走选择框。支持新增 BibTeX、EndNote（`.enw`）与 Web of Science（`.ciw` / `.isi` 文本）导出；RIS、NBIB、PubMed XML 行为保持。
+
+### 测试
+
+- 单元测试增至 111 项：新增 BibTeX / EndNote / Web of Science 解析；外部打开仅接受 PDF 与常见引文导出、队列只保留有效路径并按顺序取出、自动关联只在 Electron 宿主启用且 ProgID 稳定。
+- 新增 `tests/e2e-external-open.mjs`：外部 PDF 不导入；无库引文弹窗→新建知识库→导入；有库 ENW 直接导入；关库后 NBIB 再次弹窗→选择已有库→导入。`tests/harness.html` 提供对应的假目录选择器与面板切换上下文。
+
 ## [0.12.0] - 2026-12-24
 
 ### 新增

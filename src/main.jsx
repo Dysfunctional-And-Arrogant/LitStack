@@ -2,6 +2,8 @@ import React from 'react';
 import App from './app.jsx';
 import { AgentSessionPanel } from './agent-dock.jsx';
 import { makeId } from './geometry.js';
+import StudioIcon from './studio-icon.jsx';
+import { pollExternalOpenOnce } from './external-open-client.js';
 import styles from './styles.css';
 
 export const PANEL_ID = 'pdf-studio';
@@ -25,26 +27,7 @@ if (typeof document !== 'undefined') {
  */
 export function SidebarIcon({ size = 18 } = {}) {
   const px = Number(size) || 18;
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={px}
-      height={px}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M6.5 3.25h6.9l4.6 4.6v12.4a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V4.25a1 1 0 0 1 1-1Z" />
-      <path d="M13.4 3.5v4.35h4.35" />
-      <path d="M8.4 12.15h5.6M8.4 15.05h4.5M8.4 17.9h2.45" />
-      <path d="m15.4 14.1 2.3-2.3 1.1 1.1-2.3 2.3-1.45.35Z" />
-    </svg>
-  );
+  return <StudioIcon size={px} />;
 }
 
 class PdfStudioBoundary extends React.Component {
@@ -297,6 +280,38 @@ export function apply(ctx) {
       );
     });
   });
+
+  // The poller lives outside App so opening a file can bring the knowledge
+  // base panel forward even when the user was on another DSH page.
+  const layout = ctx.get?.('layout') || ctx.layout;
+  if (layout) {
+    const beginPolling = () => {
+      let stopped = false;
+      let timer = null;
+      let running = false;
+      const tick = async () => {
+        if (stopped || running) return;
+        running = true;
+        try {
+          if (await pollExternalOpenOnce()) {
+            try { layout.selectPanel?.(PANEL_ID); } catch { /* already visible */ }
+          }
+        } catch { /* server waking up or plugin reloading */ }
+        running = false;
+        if (!stopped) timer = window.setTimeout(tick, 900);
+      };
+      timer = window.setTimeout(tick, 500);
+      return () => {
+        stopped = true;
+        if (timer) window.clearTimeout(timer);
+      };
+    };
+    if (typeof ctx.effect === 'function') {
+      ctx.effect(beginPolling, 'pdf-studio external file opening');
+    } else if (typeof ctx.on === 'function') {
+      ctx.on('dispose', beginPolling());
+    }
+  }
 }
 
 export default { inject: [], apply };
