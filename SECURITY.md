@@ -6,7 +6,7 @@
 
 优先使用 GitHub 仓库的私密漏洞报告入口：
 
-<https://github.com/Dysfunctional-And-Arrogant/dsh-pdf-studio/security/advisories/new>
+<https://github.com/Dysfunctional-And-Arrogant/LitStack/security/advisories/new>
 
 如果该入口不可用，请先创建一个不包含敏感细节的 Issue，说明“需要私下报告安全问题”，由维护者提供后续渠道。
 

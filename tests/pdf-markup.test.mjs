@@ -39,7 +39,7 @@ test('markup export writes standard PDF annotations and imports them without dup
   const sourceBytes = await makeSource();
   const out = await buildEditedPdf({
     sourceBytes,
-    present: { pages, annotations: marks, meta: { title: 'markup test', author: 'PDF Studio' } },
+    present: { pages, annotations: marks, meta: { title: 'markup test', author: 'LitStack' } },
     loadFont: async () => { throw new Error('markup only export must not require a font'); },
   });
   const loadingTask = pdfjs.getDocument({ data: new Uint8Array(out), useSystemFonts: false });
@@ -78,7 +78,7 @@ test('markup export writes standard PDF annotations and imports them without dup
       const parsed = await task.promise;
       try { return await readPdfMarkupAnnotations(parsed, pages); } finally { await task.destroy(); }
     })(),
-    meta: { title: 'markup test', author: 'PDF Studio' },
+    meta: { title: 'markup test', author: 'LitStack' },
   };
   const again = await buildEditedPdf({ sourceBytes: out, present, loadFont: async () => { throw new Error('no font'); } });
   const againDoc = await PDFDocument.load(again);

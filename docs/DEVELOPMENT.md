@@ -194,7 +194,7 @@ npm run test:ui
 ## 发布前公开检查
 
 - [ ] 用本地维护的敏感词清单扫描个人目录、云盘名称、访问令牌前缀、真实姓名等结果并逐项确认；路径样例和公开依赖的固定浏览器路径应能解释。
-- [ ] `docs/screenshots` 中没有个人会话栏、用户名、通知、任务栏或其他私有内容。
+- [ ] `docs/marketplace` 中没有个人会话栏、用户名、通知、任务栏或其他私有内容。
 - [ ] README、`locale/*.json`、`package.json` 的描述与实际行为一致，特别是 AI 数据去向。
 - [ ] MIT `LICENSE`、第三方声明与 `docs/licenses/` 完整。
 - [ ] GitHub 仓库可见性为 public，description/topics 与README相符，默认分支可正常克隆。

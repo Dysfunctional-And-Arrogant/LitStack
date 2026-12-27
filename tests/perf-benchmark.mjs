@@ -1,4 +1,4 @@
-// Repeatable browser benchmark for the PDF Studio hot paths.
+// Repeatable browser benchmark for the LitStack hot paths.
 // Usage: node tests/perf-benchmark.mjs --out artifacts/perf-before.json
 // Optional: PDF_STUDIO_PERF_PDF=C:\path\to\long-document.pdf
 import { chromium } from 'playwright-core';

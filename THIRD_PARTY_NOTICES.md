@@ -1,6 +1,6 @@
 # 第三方组件与许可证
 
-PDF Studio 的原创源代码以 [MIT License](LICENSE) 许可（Copyright © 2026 Dysfunctional-And-Arrogant）。
+LitStack 的原创源代码以 [MIT License](LICENSE) 许可（Copyright © 2026 Dysfunctional-And-Arrogant）。
 
 本仓库包含或随构建产物分发的第三方软件、字体与内容仍归其各自作者所有，并按其自身许可证使用。以下汇总不是法律意见；遇到冲突时以各组件的完整许可证文本为准。
 
@@ -23,6 +23,6 @@ PDF Studio 的原创源代码以 [MIT License](LICENSE) 许可（Copyright © 20
 
 `@hyzyla/pdfium` 的 `THIRD_PARTY_NOTICES.md` 说明其 WebAssembly 构建来自 `pdfium-lib` release 8046d，基于 PDFium `chromium/8046`，并列出所有包含的许可证文本。本仓库完整复制了该声明与包装层许可证；再分发 `assets/pdfium.wasm` 或 `assets/pdfium-text.worker.js` 时请保留这些文件。
 
-## 截图中的示例论文页面
+## 截图说明
 
-`docs/screenshots/underline-baseline.png` 展示了一个已公开发表的论文页面，用于说明多行下划线与文字基线对齐。论文文字、图形和商标归原作者/出版方所有，不适用本项目的 MIT 许可证；如果移除该截图或更换为合成内容，请同步更新 README 与截图说明。
+0.12.2 起，文档与插件市场仅引用 `docs/marketplace/` 中六个当前界面的截图：使用本仓库的合成示例与测试数据，不含第三方论文页面或真实个人信息。早期带第三方论文页面的旧截图已从当前版本移除（仍可在 Git 历史中查看，相关权利归原作者/出版方）。

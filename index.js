@@ -1,4 +1,4 @@
-// Host entry for PDF Studio. It serves the plugin's local web assets and
+// Host entry for LitStack. It serves the plugin's local web assets and
 // contributes the active PDF's text to the matching embedded Agent session.
 import crypto from 'node:crypto';
 import {
@@ -38,7 +38,7 @@ export function apply(ctx) {
           required: false,
           interpolate: false,
           // A session id is the only routing key: conversations opened from
-          // ordinary DSH chat never receive PDF Studio context.
+          // ordinary DSH chat never receive LitStack context.
           text: ({ session, agent }) => readAgentDocumentContext(session?.id || agent?.session?.id),
         });
       } catch (error) {

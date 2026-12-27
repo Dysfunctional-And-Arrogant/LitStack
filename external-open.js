@@ -28,7 +28,7 @@ export function externalOpenQueueDir(options = {}) {
 export async function enqueueExternalOpen(filePath, options = {}) {
   const absolute = path.resolve(String(filePath || ''));
   const kind = fileKindFromPath(absolute);
-  if (!kind) throw new Error('文献知识库只接收 PDF 与常见引文文件。');
+  if (!kind) throw new Error('文献栈只接收 PDF 与常见引文文件。');
   const stat = await fsp.stat(absolute);
   if (!stat.isFile()) throw new Error('要打开的不是文件。');
   const dir = externalOpenQueueDir(options);

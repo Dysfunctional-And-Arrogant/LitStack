@@ -240,7 +240,7 @@ try {
     await page.screenshot({ path: path.join(artifacts, 'kb-detail.png') });
     return page.locator('.pdfs-kb-detail-summary-text').innerText();
   })();
-  assert(pinnedText.includes('PDF 工作室示例文档'), 'the pinned summary should be displayed on reopen');
+  assert(pinnedText.includes('文献栈示例文档'), 'the pinned summary should be displayed on reopen');
   await page.waitForTimeout(300);
   assert(summaryPosts === 1, `reopening a pinned summary should not generate again, got ${summaryPosts}`);
   await page.locator('.pdfs-kb-detail-open').click();
@@ -436,7 +436,7 @@ try {
     'the Markdown editor should also offer a return-to-library control');
   await markdownEditor.locator('.pdfs-md-return').click();
   await page.waitForFunction(() => document.querySelector('.pdfs-md-editor')?.closest('.pdfs-view-slot')?.hidden === true);
-  assert(await page.locator('.pdfs-kb[aria-label="文献知识库"]').isVisible(),
+  assert(await page.locator('.pdfs-kb[aria-label="文献栈"]').isVisible(),
     'returning from a note should reveal the library');
   assert(!(await page.locator('.pdfs-md-editor').isVisible()), 'returning from a note should hide the editor without closing it');
   assert(await markdownEditor.locator('.mdn-markdown h1').count() === 1,
@@ -492,7 +492,7 @@ try {
 
   if (errors.length) throw new Error(`browser errors: ${JSON.stringify(errors)}`);
 
-  // Closing the whole PDF Studio page must also dispose of a temporary
+  // Closing the whole LitStack page must also dispose of a temporary
   // library that is still open. This exercises the pagehide keepalive path.
   temporaryLibraryPath = '';
   await page.setInputFiles('input[type=file]', demoPath);

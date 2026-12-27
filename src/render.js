@@ -8,7 +8,7 @@ import {
   distancePointToSegment,
 } from './geometry.js';
 
-export const FONT_STACK = '"PDF Studio Noto", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif';
+export const FONT_STACK = '"LitStack Noto", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif';
 
 let measureCanvas = null;
 

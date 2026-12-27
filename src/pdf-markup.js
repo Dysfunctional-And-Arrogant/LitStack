@@ -144,7 +144,7 @@ export function removeTextMarkupAnnotations(doc, page) {
  * Add one editable text-markup annotation plus a normal Form XObject
  * appearance. Returns the annotation reference, or null if it has no geometry.
  */
-export function addTextMarkupAnnotation(doc, page, ann, { now = new Date(), author = 'PDF Studio' } = {}) {
+export function addTextMarkupAnnotation(doc, page, ann, { now = new Date(), author = 'LitStack' } = {}) {
   const subtype = MARKUP_SUBTYPES[ann?.kind];
   if (!subtype) return null;
   const rects = cleanRects(ann.rects);
@@ -171,7 +171,7 @@ export function addTextMarkupAnnotation(doc, page, ann, { now = new Date(), auth
     C: numberArray(color),
     CA: fix(opacity),
     F: 4, // printable
-    T: PDFHexString.fromText(String(ann.author || author || 'PDF Studio')),
+    T: PDFHexString.fromText(String(ann.author || author || 'LitStack')),
     M: PDFString.of(pdfDate(ann.updatedAt || now)),
     NM: PDFString.of(String(ann.id || `markup-${Date.now()}`)),
     Subj: PDFHexString.fromText(MARKUP_SUBJECTS[ann.kind]),

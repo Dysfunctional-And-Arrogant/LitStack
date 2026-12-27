@@ -343,7 +343,7 @@ export function LibraryLauncher({
     <section className="pdfs-welcome pdfs-kb-home">
       <div className="pdfs-kb-home-inner">
         <div className="pdfs-kb-home-copy">
-          <span className="pdfs-eyebrow"><span className="pdfs-eyebrow-dot" />文献知识库</span>
+          <span className="pdfs-eyebrow"><span className="pdfs-eyebrow-dot" />文献栈</span>
           <h1>把文献收进<br /><em>你的知识库。</em></h1>
           <p className="pdfs-welcome-lede">
             固定每次阅读的概述，按标题、作者、摘要与标签检索。
@@ -801,7 +801,7 @@ export function LibraryWorkspace({
           void onEnsureSummary(library.id, document);
         }
       })
-      .catch((err) => console.warn('[PDF Studio] 无法读取自动任务队列：', err));
+      .catch((err) => console.warn('[LitStack] 无法读取自动任务队列：', err));
     return () => { active = false; };
   }, [library.id, onEnsureSummary, refreshTick]);
 
@@ -1016,7 +1016,7 @@ export function LibraryWorkspace({
   return (
     <>
     <div className="pdfs-view-slot" hidden={Boolean(editingMarkdown) && showMarkdownView}>
-    <main className="pdfs-kb" aria-label="文献知识库">
+    <main className="pdfs-kb" aria-label="文献栈">
       <input
         ref={attachInputRef}
         type="file"
@@ -1028,7 +1028,7 @@ export function LibraryWorkspace({
       <header className="pdfs-kb-toolbar">
         <div className="pdfs-brand">
           <span className="pdfs-brand-mark"><StudioIcon size={31} /></span>
-          <span className="pdfs-brand-name">文献知识库</span>
+          <span className="pdfs-brand-name">文献栈</span>
         </div>
         <div className="pdfs-kb-library-identity">
           <span className={`pdfs-kb-kind${library.kind === 'temporary' ? ' is-temp' : ''}`}>

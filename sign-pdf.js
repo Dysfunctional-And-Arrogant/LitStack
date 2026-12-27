@@ -214,7 +214,7 @@ export async function signPdfWithP12({
       signingTime: normalizedTime,
       signatureLength: SIGNATURE_PLACEHOLDER,
       widgetRect: [boxX, boxY, boxX + boxWidth, boxY + boxHeight],
-      appName: 'DSH Literature Knowledge Base',
+      appName: 'DSH LitStack',
     });
     // Register a readable name on the signature widget. The original library
     // uses Signature1; changing it helps the viewer's Signatures panel.

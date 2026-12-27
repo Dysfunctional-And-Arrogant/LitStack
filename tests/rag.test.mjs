@@ -376,7 +376,7 @@ test('the group Agent message retrieves only original-paper evidence for the use
     const evidence = await buildAgentGroupRagMessage(sessionId, [userMessage], {
       getCredentials: () => ({ resolve: async () => null }),
     });
-    assert.match(evidence, /\[文献知识库检索证据\]/);
+    assert.match(evidence, /\[文献栈检索证据\]/);
     assert.match(evidence, /\[S1\]/);
     assert.match(evidence, /第 2 页/);
     assert.match(evidence, /Mitochondrial calcium controls perforin granule trafficking/);
@@ -484,7 +484,7 @@ test('discovery mode widens recall and lets the selected DSH model merge method 
       id: 'discovery-no-model', role: 'user', source: { kind: 'user' },
       content: [{ type: 'text', text: 'How can NK cells be activated with IL-12 and IL-18?' }],
     }], { getCredentials: () => ({ resolve: async () => null }) });
-    assert.match(fallback, /\[文献知识库检索证据\]/);
+    assert.match(fallback, /\[文献栈检索证据\]/);
     assert.match(fallback, /当前没有可用的 DSH 默认模型/);
     assert.match(fallback, /IL-12 and IL-18/);
     const missing = getAgentGroupRagEvidence(noModelSessionId);
@@ -604,7 +604,7 @@ test('the DSH pre-step hook appends retrieved evidence only for the current grou
     assert.equal(decision.messages.length, 2, 'the hook should append one synthetic evidence message');
     assert.equal(decision.messages[0], question, 'the user question must be preserved unchanged');
     assert.equal(decision.messages[1].source.kind, 'pdf-studio-rag');
-    assert.match(decision.messages[1].content[0].text, /\[文献知识库检索证据\]/);
+    assert.match(decision.messages[1].content[0].text, /\[文献栈检索证据\]/);
     assert.match(decision.messages[1].content[0].text, /\[S1\]/);
     assert.match(decision.messages[1].content[0].text, /第 2 页/);
     assert.match(decision.messages[1].content[0].text, /mitochondrial calcium/i);
@@ -701,7 +701,7 @@ test('the pre-step hook releases a provisional session only when a real prompt r
     assert.deepEqual(calls.at(-1), ['archive', sessionId, { stopActivity: true }]);
 
     // A different archived session is never released merely because it shares
-    // the same harness: only sessions with a PDF Studio context qualify.
+    // the same harness: only sessions with a LitStack context qualify.
     const before = calls.length;
     await preStep({
       agent: { session: { id: otherSessionId } }, messages: [], turn: 1, step: 1,

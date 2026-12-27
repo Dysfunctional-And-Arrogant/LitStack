@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PDF Studio — test harness</title>
+  <title>LitStack — test harness</title>
   <link rel="icon" href="data:," />
   <style>
     html, body, #root { margin: 0; width: 100%; height: 100%; }
@@ -150,7 +150,7 @@
           },
         };
         const fakeWorkspace = {
-          async connectWorkspace() { throw new Error('the PDF Studio UI should create its own sessions'); },
+          async connectWorkspace() { throw new Error('the LitStack UI should create its own sessions'); },
           async archiveSession(sessionId, options) {
             const session = fake.sessions.get(sessionId);
             if (session) session.archived = true;

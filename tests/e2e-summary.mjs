@@ -56,7 +56,7 @@ try {
   const title = page.locator('.pdfs-summary-title');
   const authors = page.locator('.pdfs-summary-authors');
   const keyPoint = page.locator('.pdfs-summary-key');
-  assert(await title.count() === 1 && await title.innerText() === 'PDF 工作室示例文档', 'title should use the blue title span');
+  assert(await title.count() === 1 && await title.innerText() === '文献栈示例文档', 'title should use the blue title span');
   assert(await authors.count() === 1 && await authors.innerText() === '示例作者', 'authors should use the author span');
   assert(await keyPoint.count() === 1 && (await keyPoint.innerText()).includes('原文不会被改动'), 'key point should use the key span');
   const titleStyle = await title.evaluate((node) => {
@@ -98,7 +98,7 @@ try {
   await page.evaluate(() => window.__dshPDFTest.remount());
   await page.waitForSelector('.pdfs-summary-text', { timeout: 5000 });
   assert(summaryRequests === requestCountBeforeRemount,
-    'switching away from PDF Studio and back must not regenerate the summary');
+    'switching away from LitStack and back must not regenerate the summary');
   assert((await page.locator('.pdfs-summary-text').innerText()).includes('示例文档'),
     'summary should still be visible after the sidebar round trip');
   assert(await page.locator('.pdfs-tool-btn[aria-pressed]').count() === 5 && await page.locator('.pdfs-tool-btn[title*="选字"]').count() === 0,

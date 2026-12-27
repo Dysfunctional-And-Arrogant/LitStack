@@ -1,16 +1,16 @@
 {
   "name": "@local/dsh-pdf-studio",
-  "version": "0.12.1",
+  "version": "0.12.2",
   "type": "module",
-  "description": "文献知识库 — 在 DeepSeek Harness 中管理本地文献、Markdown 笔记与文章总结，并阅读、批注和保存 PDF。",
+  "description": "文献栈 — 在 DeepSeek Harness 中管理本地文献、Markdown 笔记与文章总结，并阅读、批注和保存 PDF。",
   "license": "MIT",
-  "homepage": "https://github.com/Dysfunctional-And-Arrogant/dsh-pdf-studio#readme",
+  "homepage": "https://github.com/Dysfunctional-And-Arrogant/LitStack#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Dysfunctional-And-Arrogant/dsh-pdf-studio.git"
+    "url": "git+https://github.com/Dysfunctional-And-Arrogant/LitStack.git"
   },
   "bugs": {
-    "url": "https://github.com/Dysfunctional-And-Arrogant/dsh-pdf-studio/issues"
+    "url": "https://github.com/Dysfunctional-And-Arrogant/LitStack/issues"
   },
   "keywords": [
     "dsh",
@@ -47,7 +47,8 @@
     "assets/**",
     "docs/**",
     "scripts/**",
-    "README.md"
+    "README.md",
+    "screenshots.json"
   ],
   "scripts": {
     "build": "node build.mjs",

@@ -1,4 +1,4 @@
-// Shared geometry helpers for PDF Studio. All geometry is expressed in PDF
+// Shared geometry helpers for LitStack. All geometry is expressed in PDF
 // user space: x grows to the right and y grows upward (origin bottom-left).
 
 export const ROTATIONS = [0, 90, 180, 270];

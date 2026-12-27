@@ -14,9 +14,9 @@ test('wrapText wraps Chinese at character boundaries', () => {
 });
 
 test('wrapText keeps whole English words and drops separator spaces', () => {
-  const lines = wrapText('PDF Studio makes room for long words', approximateMeasurePx, 20, 200);
+  const lines = wrapText('LitStack makes room for long words', approximateMeasurePx, 20, 200);
   assert.ok(lines.length > 1);
-  assert.equal(lines.join(' ').replace(/\s+/g, ' '), 'PDF Studio makes room for long words');
+  assert.equal(lines.join(' ').replace(/\s+/g, ' '), 'LitStack makes room for long words');
   for (const line of lines) {
     assert.ok((approximateMeasurePx(line) / 100) * 20 <= 200.01);
   }

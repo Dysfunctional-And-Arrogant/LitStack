@@ -61,7 +61,7 @@ export function createSummaryQueue({
         .then(
           (value) => ({ value }),
           (error) => {
-            console.warn('[PDF Studio] 文章总结队列任务失败：', error);
+            console.warn('[LitStack] 文章总结队列任务失败：', error);
             return { value: null };
           },
         )

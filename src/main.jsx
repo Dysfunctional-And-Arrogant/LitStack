@@ -46,7 +46,7 @@ class PdfStudioBoundary extends React.Component {
         <div className="pdfs-root">
           <div className="pdfs-boot" role="alert">
             <div className="pdfs-boot-mark pdfs-boot-mark-error">!</div>
-            <strong className="pdfs-boot-title">文献知识库遇到了一点问题</strong>
+            <strong className="pdfs-boot-title">文献栈遇到了一点问题</strong>
             <p>{this.state.error?.message || '界面渲染失败。'}</p>
             <button type="button" className="pdfs-btn pdfs-btn-primary" onClick={() => this.setState({ error: null })}>
               重新载入界面
@@ -142,7 +142,7 @@ export function apply(ctx) {
         .then(() => { if (active) stop(); })
         .catch((error) => {
           // Keep listening: a later list update can retry a transient failure.
-          console.warn('[PDF Studio] 取消归档 PDF 会话失败：', error);
+          console.warn('[LitStack] 取消归档 PDF 会话失败：', error);
         })
         .finally(() => { restoring = false; });
     };
@@ -150,7 +150,7 @@ export function apply(ctx) {
     try {
       unsubscribe = list.subscribe(onChange);
     } catch (error) {
-      console.warn('[PDF Studio] 无法监听 PDF 会话状态：', error);
+      console.warn('[LitStack] 无法监听 PDF 会话状态：', error);
       return;
     }
     provisionalSessions.set(sessionId, stop);
@@ -206,10 +206,10 @@ export function apply(ctx) {
           await uiWorkspace.archiveSession(sessionId, { stopActivity: true });
           watchProvisionalSession(sessions, uiWorkspace, sessionId);
         } catch (error) {
-          console.warn('[PDF Studio] 暂存空白 PDF 会话失败：', error);
+          console.warn('[LitStack] 暂存空白 PDF 会话失败：', error);
         }
       } else {
-        console.warn('[PDF Studio] DSH 工作区服务不支持归档，无法保护空白 PDF 会话。');
+        console.warn('[LitStack] DSH 工作区服务不支持归档，无法保护空白 PDF 会话。');
       }
     }
 
@@ -217,9 +217,9 @@ export function apply(ctx) {
       try {
         const prefix = String(titlePrefix || '').trim();
         const result = await reference.binding.session.rename(prefix ? `${prefix} · ${title}` : title);
-        if (result && result.ok === false) console.warn('[PDF Studio] 会话改名失败：', result.error);
+        if (result && result.ok === false) console.warn('[LitStack] 会话改名失败：', result.error);
       } catch (error) {
-        console.warn('[PDF Studio] 会话改名失败：', error);
+        console.warn('[LitStack] 会话改名失败：', error);
       }
     }
     return { sessionId, reference };
@@ -235,7 +235,7 @@ export function apply(ctx) {
       await uiWorkspace.archiveSession(sessionId, { stopActivity: true });
       return { ok: true, wasBlank };
     } catch (error) {
-      console.warn('[PDF Studio] 关闭 PDF 会话失败：', error);
+      console.warn('[LitStack] 关闭 PDF 会话失败：', error);
       return { ok: false, wasBlank };
     }
   };
@@ -251,7 +251,7 @@ export function apply(ctx) {
           name: 'sidebar.panellist',
           id: PANEL_ID,
           order: 5,
-          label: () => '文献知识库',
+          label: () => '文献栈',
           locale: '',
         },
         (owner) => React.createElement(SidebarIcon, owner || {}),

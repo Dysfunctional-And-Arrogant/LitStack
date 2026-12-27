@@ -257,7 +257,7 @@ try {
   await addMarkup('wavy');
   await chooseColor('#16a34a');
 
-  await dragSelectSpan('PDF STUDIO');
+  await dragSelectSpan('LITSTACK');
   await addMarkup('strike');
   assert((await page.locator('.pdfs-markup-kinds button[aria-pressed="true"]').innerText()).trim() === '删除线', 'strike kind should be selected');
   await chooseColor('#7c3aed');
@@ -332,7 +332,7 @@ try {
   const commented = textMarkupAnnotations.find((annotation) => annotation.subtype === 'Highlight');
   assert(commented?.contentsObj?.str === comment, 'the highlight comment was not stored in /Contents');
   assert(commented?.quadPoints?.length >= 8, 'the saved highlight has no /QuadPoints');
-  assert(commented?.titleObj?.str === 'PDF Studio', 'the saved highlight should carry the document author');
+  assert(commented?.titleObj?.str === 'LitStack', 'the saved highlight should carry the document author');
 
   step('the saved PDF still exposes selectable text and survives a fresh page reload');
   const bytes = new Uint8Array(await fs.readFile(outPath));
@@ -340,7 +340,7 @@ try {
   const savedDoc = await savedLoadingTask.promise;
   const savedText = (await (await savedDoc.getPage(1)).getTextContent()).items.map((item) => item.str).join(' ');
   await savedLoadingTask.destroy();
-  assert(savedText.includes('这是一份用于体验 PDF 工作室的示例文档'), 'source text should remain selectable after save');
+  assert(savedText.includes('这是一份用于体验 文献栈的示例文档'), 'source text should remain selectable after save');
   await page.goto(base + '/');
   await page.waitForSelector('.pdfs-welcome');
 

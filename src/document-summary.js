@@ -1,6 +1,6 @@
 // Client-side helpers for the document-wide AI summary shown in the select
 // panel. The PDF text is extracted locally; only that text excerpt is sent to
-// the local PDF Studio host route, which asks the configured DSH model.
+// the local LitStack host route, which asks the configured DSH model.
 
 export const MAX_SUMMARY_INPUT_CHARS = 48000;
 

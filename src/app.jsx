@@ -123,7 +123,7 @@ function splitNames(fileName, count) {
 }
 
 function safePdfStem(value) {
-  return String(value || '文献知识库').replace(/[\\/:*?"<>|]+/g, '_').replace(/\.pdf$/i, '').trim().slice(0, 80) || '文献知识库';
+  return String(value || '文献栈').replace(/[\\/:*?"<>|]+/g, '_').replace(/\.pdf$/i, '').trim().slice(0, 80) || '文献栈';
 }
 
 function downloadPdfBytes(bytes, fileName) {
@@ -281,7 +281,7 @@ function describeError(error) {
     return 'PDF 渲染引擎没有加载成功，请刷新页面后重试。';
   }
   if (/Failed to fetch|NetworkError|Load failed/i.test(raw)) {
-    return '无法连接到 文献知识库的本地服务，请确认 DSH 正在运行。';
+    return '无法连接到 文献栈的本地服务，请确认 DSH 正在运行。';
   }
   return raw || '发生未知错误。';
 }
@@ -300,7 +300,7 @@ function Welcome({ meta, onOpenPath, onPickLocal, error, onDismissError }) {
       <div className="pdfs-welcome-glow pdfs-welcome-glow-b" aria-hidden="true" />
       <div className="pdfs-welcome-inner">
         <div className="pdfs-welcome-copy">
-          <div className="pdfs-eyebrow"><span className="pdfs-eyebrow-dot" />文献知识库</div>
+          <div className="pdfs-eyebrow"><span className="pdfs-eyebrow-dot" />文献栈</div>
           <h1>把 PDF 变成<br /><em>你的工作稿。</em></h1>
           <p className="pdfs-welcome-lede">
             打开、批注、整理页面，再保存为一份真正可分享的 PDF。
@@ -699,7 +699,7 @@ export default function App({ agentHost } = {}) {
         } catch (error) {
           // A PubMed outage must not trap the PDF: keep its existing metadata
           // and still run the article summary. A later reload can retry lookup.
-          console.warn('[PDF Studio] 自动补全文献信息失败，继续生成文章总结：', error);
+          console.warn('[LitStack] 自动补全文献信息失败，继续生成文章总结：', error);
         }
         if (libraryRef.current?.id !== libraryId) return null;
       }
@@ -735,7 +735,7 @@ export default function App({ agentHost } = {}) {
     } catch (error) {
       if (libraryRef.current?.id === libraryId) {
         setSummaryJobs((prev) => ({ ...prev, [key]: { status: 'error', message: describeError(error) } }));
-        console.warn('[PDF Studio] 自动生成文章总结失败：', error);
+        console.warn('[LitStack] 自动生成文章总结失败：', error);
       }
       return null;
     } finally {
@@ -856,7 +856,7 @@ export default function App({ agentHost } = {}) {
         });
       } catch (error) {
         if (error?.name !== 'AbortError') {
-          console.warn('[PDF Studio] 无法同步当前 PDF 会话上下文：', error);
+          console.warn('[LitStack] 无法同步当前 PDF 会话上下文：', error);
         }
       }
     })();
@@ -922,7 +922,7 @@ export default function App({ agentHost } = {}) {
     try {
       const response = await fetch(API_ROOT + '/meta', { cache: 'no-store' });
       const body = await response.json().catch(() => ({}));
-      if (!response.ok || !body.ok) throw new Error(body.error || '文献知识库的本地服务没有响应。');
+      if (!response.ok || !body.ok) throw new Error(body.error || '文献栈的本地服务没有响应。');
       setMeta(body);
       setBootState('ready');
     } catch (error) {
@@ -940,8 +940,8 @@ export default function App({ agentHost } = {}) {
   // first visible page, while text annotation already needs them ready here.
   useEffect(() => {
     if (bootState !== 'ready' || typeof document === 'undefined' || !document.fonts?.load) return;
-    document.fonts.load('400 16px "PDF Studio Noto"').catch(() => {});
-    document.fonts.load('700 16px "PDF Studio Noto"').catch(() => {});
+    document.fonts.load('400 16px "LitStack Noto"').catch(() => {});
+    document.fonts.load('700 16px "LitStack Noto"').catch(() => {});
   }, [bootState]);
 
   // The library module is a separate ~2 MB fetch. Load it after the welcome
@@ -1183,9 +1183,9 @@ export default function App({ agentHost } = {}) {
       void detachAgentDocumentContext(closingAgentSessionId);
       try {
         Promise.resolve(agentHostRef.current?.archiveAgentSession?.(closingAgentSessionId))
-          .catch((error) => console.warn('[PDF Studio] 关闭 PDF 会话失败：', error));
+          .catch((error) => console.warn('[LitStack] 关闭 PDF 会话失败：', error));
       } catch (error) {
-        console.warn('[PDF Studio] 关闭 PDF 会话失败：', error);
+        console.warn('[LitStack] 关闭 PDF 会话失败：', error);
       }
     }
     destroyPdfLater(target.pdfDoc);
@@ -2487,8 +2487,8 @@ export default function App({ agentHost } = {}) {
       source.setAuthor('');
       source.setSubject('');
       source.setKeywords([]);
-      source.setCreator('DSH 文献知识库（脱敏副本）');
-      source.setProducer('DSH 文献知识库');
+      source.setCreator('DSH 文献栈（脱敏副本）');
+      source.setProducer('DSH 文献栈');
       const rasterScale = 2;
       const replacements = [];
       for (let index = 0; index < currentEdit.pages.length; index += 1) {
@@ -2965,7 +2965,7 @@ export default function App({ agentHost } = {}) {
         {styleTag}
         <div className="pdfs-boot" role="status">
           <div className="pdfs-boot-mark pdfs-boot-mark-studio"><StudioIcon size={58} /></div>
-          <div className="pdfs-boot-title">文献知识库</div>
+          <div className="pdfs-boot-title">文献栈</div>
           <span className="pdfs-spinner" aria-hidden="true" />
           <p>正在准备知识库与编辑器…</p>
         </div>
@@ -2979,7 +2979,7 @@ export default function App({ agentHost } = {}) {
         {styleTag}
         <div className="pdfs-boot" role="alert">
           <div className="pdfs-boot-mark pdfs-boot-mark-error"><Icon name="alert" size={26} /></div>
-          <div className="pdfs-boot-title">没能连接到 文献知识库</div>
+          <div className="pdfs-boot-title">没能连接到 文献栈</div>
           <p>{bootError}</p>
           <button type="button" className="pdfs-btn pdfs-btn-primary" onClick={() => void loadMeta()}>
             <Icon name="refresh" size={16} />重试
@@ -3032,7 +3032,7 @@ export default function App({ agentHost } = {}) {
           <header className="pdfs-topbar">
             <div className="pdfs-brand">
               <span className="pdfs-brand-mark"><StudioIcon size={31} /></span>
-              <span className="pdfs-brand-name">文献知识库</span>
+              <span className="pdfs-brand-name">文献栈</span>
             </div>
             <span className="pdfs-topbar-sep" aria-hidden="true" />
             <div className="pdfs-workspace-summary" title={doc.path || doc.name}>

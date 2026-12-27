@@ -53,7 +53,7 @@ function paragraph(page, text, x, y, size, maxWidth, color = ink, leading = 1.65
 
 function footer(page, n, label) {
   page.drawLine({ start: { x: 56, y: 54 }, end: { x: W - 56, y: 54 }, thickness: 0.7, color: rgb(0.855, 0.843, 0.812) });
-  put(page, 'PDF STUDIO   /   ' + label, 56, 36, 8.5, muted, { characterSpacing: 0.8 });
+  put(page, 'LITSTACK   /   ' + label, 56, 36, 8.5, muted, { characterSpacing: 0.8 });
   put(page, String(n).padStart(2, '0'), W - 77, 34, 11, blue);
 }
 
@@ -62,14 +62,14 @@ function footer(page, n, label) {
   const p = doc.addPage([W, H]);
   p.drawRectangle({ x: 0, y: 0, width: W, height: H, color: paper });
   p.drawRectangle({ x: 56, y: H - 130, width: 28, height: 54, color: amber });
-  put(p, 'PDF STUDIO', 96, H - 98, 10, blue, { characterSpacing: 2.2 });
+  put(p, 'LITSTACK', 96, H - 98, 10, blue, { characterSpacing: 2.2 });
   put(p, '阅读与批注', 96, H - 124, 11, muted, { characterSpacing: 1.3 });
 
   put(p, '让每一页', 56, 620, 44, ink);
   put(p, '都成为工作稿。', 56, 560, 44, blue);
   p.drawLine({ start: { x: 56, y: 532 }, end: { x: 164, y: 532 }, thickness: 3, color: amber });
 
-  paragraph(p, '这是一份用于体验 PDF 工作室的示例文档。你可以直接在上面添加文字、手写笔迹、荧光标记和形状；也可以旋转、重排、复制或删除页面，再把结果保存成一份真正的 PDF。', 56, 490, 13.5, 440, muted, 1.8);
+  paragraph(p, '这是一份用于体验 文献栈的示例文档。你可以直接在上面添加文字、手写笔迹、荧光标记和形状；也可以旋转、重排、复制或删除页面，再把结果保存成一份真正的 PDF。', 56, 490, 13.5, 440, muted, 1.8);
 
   p.drawRectangle({ x: 56, y: 286, width: 483, height: 112, color: rgb(0.902, 0.929, 0.996), borderColor: rgb(0.71, 0.8, 0.992), borderWidth: 0.8 });
   put(p, '本地编辑，不上传', 78, 365, 14, blue);
@@ -149,8 +149,8 @@ function footer(page, n, label) {
 }
 
 // Make the document visible in file metadata, not just its PDF properties.
-doc.setTitle('PDF 工作室 · 示例文档');
-doc.setAuthor('PDF Studio');
+doc.setTitle('文献栈 · 示例文档');
+doc.setAuthor('LitStack');
 doc.setSubject('多页中文示例，用于批注、页面整理与保存测试');
 doc.setKeywords(['PDF', '批注', '示例']);
 const bytes = await doc.save();
