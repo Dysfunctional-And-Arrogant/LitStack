@@ -12,6 +12,12 @@ import {
 } from '../external-open.js';
 import {
   WINDOWS_ASSOCIATION_PROGIDS,
+  WINDOWS_FILE_ASSOCIATIONS,
+  WINDOWS_REGISTERED_APPLICATION,
+  WINDOWS_ASSOCIATION_FRIENDLY_NAME,
+  windowsBuildNumber,
+  windowsDefaultAppsSettingsUri,
+  windowsFileAssociationsNeedPrompt,
   scheduleWindowsFileAssociations,
 } from '../scripts/windows/associations.mjs';
 
@@ -60,4 +66,46 @@ test('automatic file-association setup is limited to the Electron host and has s
   // Unit tests run with plain Node; schedule must be a no-op there and never
   // touch the current Windows default applications.
   assert.equal(scheduleWindowsFileAssociations(), false);
+});
+
+test('Windows 10 and 11 use the correct system Default Apps UI without hash writes', async () => {
+  assert.equal(windowsBuildNumber('10.0.19045.0'), 19045);
+  assert.equal(windowsBuildNumber('10.0.26300.10251'), 26300);
+  assert.equal(windowsBuildNumber('not-a-version'), 0);
+  assert.equal(windowsDefaultAppsSettingsUri(19045), 'ms-settings:defaultapps');
+  assert.equal(
+    windowsDefaultAppsSettingsUri(22000),
+    'ms-settings:defaultapps?registeredAppUser=LitStack.LiteratureKnowledgeBase',
+  );
+  assert.equal(
+    windowsDefaultAppsSettingsUri(26300),
+    'ms-settings:defaultapps?registeredAppUser=LitStack.LiteratureKnowledgeBase',
+  );
+  assert.equal(WINDOWS_REGISTERED_APPLICATION, 'LitStack.LiteratureKnowledgeBase');
+  assert.equal(WINDOWS_ASSOCIATION_FRIENDLY_NAME, 'LitStack 文献栈');
+  assert.deepEqual(WINDOWS_FILE_ASSOCIATIONS, {
+    '.pdf': 'DshPdfStudio.PDFDocument',
+    '.ris': 'DshPdfStudio.CitationFile',
+    '.nbib': 'DshPdfStudio.CitationFile',
+    '.nb': 'DshPdfStudio.CitationFile',
+    '.bib': 'DshPdfStudio.CitationFile',
+    '.enw': 'DshPdfStudio.CitationFile',
+    '.ciw': 'DshPdfStudio.CitationFile',
+    '.isi': 'DshPdfStudio.CitationFile',
+  });
+  assert.equal(windowsFileAssociationsNeedPrompt({ defaults: { '.pdf': 'MSEdgePDF' } }), true);
+  assert.equal(windowsFileAssociationsNeedPrompt({ defaults: { '.pdf': WINDOWS_ASSOCIATION_PROGIDS.pdf } }), false);
+  assert.equal(windowsFileAssociationsNeedPrompt(null), true);
+});
+
+test('Windows association script advertises capabilities and never calls the old SFTA default writer', async () => {
+  const script = await fsp.readFile(new URL('../scripts/windows/setup-file-associations.ps1', import.meta.url), 'utf8');
+  assert.match(script, /Software\\RegisteredApplications/);
+  assert.match(script, /Software\\LitStack\\Capabilities/);
+  assert.match(script, /ApplicationDescription/);
+  assert.match(script, /ApplicationIcon/);
+  assert.match(script, /FileAssociations/);
+  assert.match(script, /FriendlyAppName/);
+  assert.doesNotMatch(script, /Set-FTA|Remove-FTA/);
+  assert.doesNotMatch(script, /\bSFTA\.ps1\b/);
 });

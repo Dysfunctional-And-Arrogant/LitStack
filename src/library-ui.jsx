@@ -308,6 +308,8 @@ export function LibraryLauncher({
   const [dialog, setDialog] = useState(null);
   const [nativeBusy, setNativeBusy] = useState('');
   const [nativeError, setNativeError] = useState('');
+  const [settingsBusy, setSettingsBusy] = useState(false);
+  const [settingsNotice, setSettingsNotice] = useState('');
   const hasNativePicker = typeof window !== 'undefined'
     && typeof window.__DSH_DIRECTORY_PICKER__?.pick === 'function';
 
@@ -338,6 +340,25 @@ export function LibraryLauncher({
       setDialog(mode);
     }
   };
+
+  const openDefaultAppsSettings = useCallback(async () => {
+    if (settingsBusy) return;
+    setNativeError('');
+    setSettingsNotice('');
+    setSettingsBusy(true);
+    try {
+      const response = await fetch(`${API_ROOT}/file-associations/open-settings`, { method: 'POST' });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.ok) throw new Error(result?.error || '无法打开 Windows 默认应用设置。');
+      if (Number(result.build) < 22000) {
+        setSettingsNotice('Windows 10 没有 LitStack 专属页面：请在已打开的“默认应用”设置里找到“按文件类型指定默认应用”，为 .pdf 和引文扩展名选择「LitStack 文献栈」。');
+      }
+    } catch (err) {
+      setNativeError(errorText(err, '无法打开 Windows 默认应用设置。'));
+    } finally {
+      setSettingsBusy(false);
+    }
+  }, [settingsBusy]);
 
   return (
     <section className="pdfs-welcome pdfs-kb-home">
@@ -388,6 +409,15 @@ export function LibraryLauncher({
               新建时会打开 Windows 文件夹窗口；请先新建并命名一个文件夹，再选中它作为知识库。
             </p>
           ) : null}
+          {meta?.platform === 'win32' ? (
+            <p className="pdfs-welcome-drop-hint pdfs-default-app-hint">
+              LitStack 已登记为可选的文件处理程序。
+              <button type="button" className="pdfs-default-app-link" onClick={() => void openDefaultAppsSettings()} disabled={settingsBusy}>
+                {settingsBusy ? '正在打开系统设置…' : '在 Windows 中设为默认应用'}
+              </button>
+            </p>
+          ) : null}
+          {settingsNotice ? <p className="pdfs-welcome-drop-hint pdfs-default-app-hint" role="status">{settingsNotice}</p> : null}
         </div>
         <div className="pdfs-kb-home-art" aria-hidden="true">
           <div className="pdfs-kb-art-card pdfs-kb-art-card-back">

@@ -1,6 +1,13 @@
 import path from 'node:path';
 import fs from 'node:fs';
-import { setupWindowsFileAssociations, removeWindowsFileAssociations, windowsAssociationStateFile, defaultDshExecutable } from './associations.mjs';
+import {
+  setupWindowsFileAssociations,
+  removeWindowsFileAssociations,
+  getWindowsFileAssociationStatus,
+  openWindowsDefaultAppsSettings,
+  windowsAssociationStateFile,
+  defaultDshExecutable,
+} from './associations.mjs';
 
 const args = process.argv.slice(2);
 const action = args.find((arg) => !arg.startsWith('--')) || 'status';
@@ -19,8 +26,15 @@ try {
     const report = await removeWindowsFileAssociations();
     console.log(JSON.stringify(report, null, 2));
     process.exit(report.code === 0 ? 0 : 1);
+  } else if (action === 'open-settings') {
+    const report = await openWindowsDefaultAppsSettings();
+    console.log(JSON.stringify(report, null, 2));
+    process.exit(report.ok ? 0 : 1);
+  } else if (action === 'status') {
+    const status = await getWindowsFileAssociationStatus();
+    console.log(JSON.stringify(status, null, 2));
   } else {
-    console.log('用法: node scripts/windows/associations-cli.mjs setup [--dsh-exe <path>] | remove | status');
+    console.log('用法: node scripts/windows/associations-cli.mjs setup [--dsh-exe <path>] | remove | status | open-settings');
     try { console.log(fs.readFileSync(windowsAssociationStateFile(), 'utf8')); } catch { console.log('尚未安装 Windows 文件关联。'); }
   }
 } catch (error) {

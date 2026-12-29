@@ -9,7 +9,7 @@
 在一个本地 SQLite 知识库里导入、收藏 PDF 文献、Markdown 笔记和其他文件，按分组和标签整理，保存符合科研进展简报风格的文章总结并检索；Markdown 可直接在知识库里编辑、分栏和预览。知识库列表每页 25 条、滚动加载并只渲染可见行。分组 AI 对话会在每轮提问时从当前分组的 PDF 原文切片中检索证据，给出篇名、页码与短引用，而不是把整组文献或整篇全文塞给模型。也可以直接打开 PDF，用临时知识库完成批注、页面整理与保存，关闭页面后临时库自动删除。支持原文选字、高亮与评论、手写、文本框、形状、页面整理、书签、合并与拆分、表单与文字签名、PKCS#12 数字证书签名、评论审批、密码保护与不可恢复的脱敏副本，并在合并、拆分和页面重排时保留可映射的书签、表单域、附件与页内链接；可从空白页、图片、文本、Markdown 创建 PDF，或在 Windows 上用 Word/PPT 按原版式转换生成 PDF；在 Windows 上启用插件后，`.pdf`、`.ris`、`.nbib`、`.bib`、`.enw` 等常见文件可设为默认用知识库打开——PDF 只打开，引文才加入知识库。同时保留多标签与内嵌对话。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-22a06b.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.12.2-4f7cff.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-0.12.3-4f7cff.svg)](package.json)
 [![DSH plugin](https://img.shields.io/badge/DSH-local%20plugin-4b5563.svg)](cordis.patch.yml)
 
 [功能特性](#功能特性) · [本地知识库](#本地知识库) · [界面预览](#界面预览) · [隐私与数据边界](#隐私与数据边界) · [安装](#安装) · [开发与测试](#开发与测试)
@@ -25,7 +25,7 @@
 
 - **本地知识库与 Markdown 笔记**：从侧栏进入后，可以新建一个知识库并选择保存位置，也可以打开已有知识库。知识库可导入 PDF、Markdown、Word/Excel 等文件，并记录标题、作者、标签、分组、文件类型、大小、页数和时间；PDF 副本保存在 `pdfs/`，Markdown 保存在 `notes/`，其他文件保存在 `files/`。文件列表每页 **25 条**，滚动到底部继续加载，并且只渲染当前视口内的行；左侧可新建分组、把文件归组，切换分组时只加载和显示该组。Markdown 打开后可切换编辑、分栏和预览，支持自动保存、`Ctrl+S` 和 Tab 插入两个空格。列表支持按文件名、标题、作者、期刊、DOI、文章总结和标签检索。**打开 PDF 或 Markdown 后，属性面板右上角的 `<<<` 会返回知识库**：文档标签不会关闭，已渲染的 PDF 页面和笔记状态保留；回到列表后可以直接打开下一篇，再点详情里的打开按钮会直接切回原标签，不重新加载。
 - **文献详情与 PubMed 引用**：点击列表行或题名先显示右侧详情；标题、作者、期刊、发表时间、DOI、PMID、卷期页和文章总结统一在这里维护。详情里的“编辑信息”可改标题、作者和标签。导入文件时会自动判断是否为 PDF 或引用文献，并在后台队列中向 PubMed 匹配缺失字段；不再需要手动点“从 PubMed 匹配信息”。支持导入 PubMed 的 RIS、NBIB/MEDLINE、XML 引用；只有引文、没有 PDF 的记录用虚线框标识，不会伪造 PDF 或“打开 PDF”入口。**给仅引用记录补挂 PDF**：打开该记录详情，点虚线框里的「添加 PDF」，选择本机同篇 PDF；原记录的书目信息、标签和分组保持不变，随后自动生成文章总结并补入原文检索。
-- **从 Windows 直接打开 PDF 和引文文件**：启用插件后，Windows 的 `.pdf` 以及 `.ris`、`.nbib`、`.nb`、`.bib`、`.enw`、`.ciw`、`.isi` 的默认打开方式会设为「文献栈」（也可以手动运行 `npm run setup:file-associations`）。双击 PDF 只是在编辑器中打开，**不会**新建文献或写入当前知识库；双击引文文件则会加入知识库：已打开知识库时直接导入，尚未打开知识库时弹出「新建知识库 / 选择已有知识库」选择框，选好后再导入。外部打开请求先写入当前用户的本地队列，DSH 客户端会把它领走；没有 DSH 窗口时启动器会尝试唤起 DSH；只有普通 PDF 和已知引文扩展名会被接收。
+- **从 Windows 直接打开 PDF 和引文文件**：启用插件后，LitStack（文献栈）会向 Windows 登记为可选的 `.pdf` 以及 `.ris`、`.nbib`、`.nb`、`.bib`、`.enw`、`.ciw`、`.isi` 文件处理程序，**不会未经确认改写现有默认**。首次检测到默认程序不是 LitStack 时，会打开一次系统“默认应用”界面让你确认（Windows 11 直达 LitStack 页面，Windows 10 打开通用的“默认应用”并提示按文件类型选择）；以后也可以点首页的「在 Windows 中设为默认应用」或手动运行 `npm run setup:file-associations`。双击 PDF 只是在编辑器中打开，**不会**新建文献或写入当前知识库；双击引文文件则会加入知识库：已打开知识库时直接导入，尚未打开知识库时弹出「新建知识库 / 选择已有知识库」选择框，选好后再导入。外部打开请求先写入当前用户的本地队列，DSH 客户端会把它领走；没有 DSH 窗口时启动器会尝试唤起 DSH；只有普通 PDF 和已知引文扩展名会被接收。
 - **多标签与连续长卷**：同时打开多个 PDF，每个标签保留自己的路径、页面顺序、批注、选中对象、工具样式和 60 步撤销历史。页面沿连续长卷排列，采用固定页面槽位和按需 PDFium 渲染，支持 25%–400% 缩放与跨页选字；点击内部链接跳页，`Ctrl`/`⌘` + 点击外部链接在新标签打开。
 - **原文选字与四种文字标记**：用 PDFium 字符几何索引按真实字形范围拖选，可跨页。选区工具栏提供**高亮、下划线、波浪线、删除线**；标记作为 PDF 原生注释写入，带 12 色、不透明度、线条粗细和评论。多行选区按各页文本基线归并，下划线不会整段“拍平”。
 - **自由批注**：文本框、自由画笔、半透明荧光笔、矩形和椭圆。文字框可改宽度、字号、粗细与颜色；形状可移动、缩放、旋转；画笔支持多段重绘。文本标记位置固定在原文字上，避免拖动后与原文脱节。
@@ -51,7 +51,7 @@
 2. **打开知识库**：同样使用 Windows 文件夹选择窗口，选中一个包含 `library.sqlite` 的已有目录，继续使用其中文献与摘要。
 3. **直接打开 PDF**：保留原来的打开方式。若尚未打开知识库，会先创建一个位于系统临时目录下的临时知识库并把 PDF 导入其中；关闭最后一个临时文档或页面退出时，该临时目录会被清理。需要保留修改时，请用“保存/另存为”写到自己的文件。
 
-启用插件后，Windows 的 PDF 和常见引文扩展名还会默认用「文献栈」打开。外部双击 PDF 只打开文件，不加入知识库；外部双击引文文件则加入知识库。没有已打开的知识库时，会弹出选择框，让你新建一个知识库或选择已有知识库来接收这条引文。文件关联默认只写入当前本机用户（`HKCU`），旧选择备份在 `%LOCALAPPDATA%\DSH-PDF-Studio\association-backup.json`；如要恢复，运行 `npm run remove:file-associations`。
+启用插件后，Windows 的 PDF 和常见引文扩展名还会在“默认应用”里登记「LitStack 文献栈」作为可选处理程序。外部双击 PDF 只打开文件，不加入知识库；外部双击引文文件则加入知识库。没有已打开的知识库时，会弹出选择框，让你新建一个知识库或选择已有知识库来接收这条引文。新建/更新安装后，若你的默认打开方式还不是 LitStack，插件会打开一次 Windows“默认应用”界面供你确认；它不会直接改写默认选择。以后可点首页的「在 Windows 中设为默认应用」。所有登记只写入当前本机用户（`HKCU`）；如要移除 LitStack 自己的登记，运行 `npm run remove:file-associations`，这不会改动其它程序的默认关联。
 
 知识库工作区一次打开一个知识库。左侧是“全部文献 / 未分组 / 自建分组”的导航，每个分组右侧显示文献计数。**全部文献**是汇总所有文献的虚拟分组，新导入的文献同时计入“全部文献”和“未分组”；把文献移到其他分组后，它仍属于“全部文献”，但不再计入“未分组”。中间是按 25 条分页、虚拟滚动加载的列表。未选中文献时，右侧显示当前分组的 **AI 对话**；点击列表行或题名后，右侧切为**文献详情**，点右上角的 `关闭详情页` 或 `<<<` 返回分组对话。这里不会立即打开 PDF：
 
@@ -169,7 +169,7 @@ npm run build
 
 - **Client（`src/main.jsx` → `client.js`）**：React 界面、知识库首页与工作区、连续长卷、选区与属性面板、多标签及草稿。知识库界面位于 `src/library-ui.jsx`，Markdown 编辑器与预览位于 `src/markdown-editor.jsx`、`src/markdown.js`、`src/markdown-preview.jsx`；单篇与当前分组的 Agent 对话位于 `src/agent-dock.jsx`、`src/group-agent-dock.jsx`，PubMed→总结合并队列与内存预算位于 `src/app.jsx`、`src/summary-queue.js`、`src/memory-budget.js`。通过 DSH 的 `window.__ModuleLoader__` 插件机制加载；`build.mjs` 用 esbuild 打包。
 - **Host（`index.js` / `host.js` / `library.js` / `rag.js` / `rag-discovery.js` / `rag-embedding.js` / `office-convert.js` / `sign-pdf.js`）**：注册 DSH 插件入口、本地 PDF 文件 API、知识库 API、摘要、分组原文索引与 Agent 检索上下文；`library.js` 使用 Node 内置 SQLite 管理知识库目录、文献记录、标签、文章总结与 RAG 表。`rag.js` 负责按页切块、SQLite FTS5 trigram、向量读取与融合；`rag-discovery.js` 负责检索方式判断、多探针融合、方法族抽取提示与 JSON 校验；`rag-embedding.js` 调用可选云端 embedding。`office-convert.js` 通过本机 Word/PowerPoint COM 做版式转换；`sign-pdf.js` 解析 PKCS#12、生成 CMS/PKCS#7 分离签名并嵌入 PDF。`index.js` 在 DSH 的 `agent/pre-step` 钩子中为当前用户问题临时追加检索证据。`/api/pdf-studio/*` 只服务本机 loopback，并校验 Host 头。
-- **Windows 文件关联**：`scripts/windows/setup-file-associations.ps1` 为当前用户注册「文献栈」ProgID（PDF 与引文文件各一个）并设置文件默认程序；`file-open-launcher.ps1` 把被双击文件的路径写入 `%LOCALAPPDATA%\DSH-PDF-Studio\open-queue` 后唤醒 DSH，`external-open.js` 负责请求队列，客户端通过 `/api/pdf-studio/external-open/next` 领取请求。`index.js` 在 Electron 宿主启动后自动尝试一次关联安装（有状态标记，相同位置不重复改）；`associations-cli.mjs` 可供手动安装或移除。它使用 [PS-SFTA](https://github.com/DanysysTeam/PS-SFTA) 的 UserChoice 哈希实现，仅支持 Windows。
+- **Windows 文件关联**：`scripts/windows/setup-file-associations.ps1` 只在 `HKCU\Software\LitStack\Capabilities` 登记 `ApplicationName`、`ApplicationDescription`、`ApplicationIcon` 与 `FileAssociations`，再写入 `HKCU\Software\RegisteredApplications\LitStack.LiteratureKnowledgeBase`；它还给 PDF 与引文两个 ProgID 的 `shell\open` 设置 `FriendlyAppName=LitStack 文献栈`。**不直接写 `UserChoice`/`UserChoiceLatest`，不计算哈希，也不关闭 UCPD**。首次需要时，`associations.mjs` 通过系统 URI 打开默认应用界面让用户确认：Windows 11（build 22000+）为 `ms-settings:defaultapps?registeredAppUser=LitStack.LiteratureKnowledgeBase`，Windows 10 降级到 `ms-settings:defaultapps`。`file-open-launcher.ps1` 把被双击文件的路径写入 `%LOCALAPPDATA%\DSH-PDF-Studio\open-queue` 后唤醒 DSH，`external-open.js` 负责请求队列，客户端通过 `/api/pdf-studio/external-open/next` 领取请求。`index.js` 在 Electron 宿主启动后按版本 2 的状态标记只登记一次/处理首次提示，`associations-cli.mjs` 可手动 `setup`、`status`、`open-settings` 或 `remove`，仅支持 Windows 10/11。
 - **渲染与文字几何**：`@hyzyla/pdfium` 的 WASM 在独立 Worker 中栅格化页面、提取每个字符的矩形，因此文字索引不阻塞主线程。渲染缓存按像素预算做 LRU，页面槽位保持尺寸稳定。
 - **读取与写出**：`pdfjs-dist` 用于链接、元数据、已有注释回读与导出协同；`pdf-lib` + `@pdf-lib/fontkit` 写出页面、文字与批注，嵌入随仓库提供的 Noto Sans SC（已精简 GSUB 表）。文字标记以 PDF 原生注释写入，其他批注以页面内容流绘制。`src/pdf-structure.js` 在页面复制、合并、拆分与脱敏时复制并重新映射书签、顶层 AcroForm 字段、嵌入式附件和页内链接；`@cantoo/pdf-lib` 写 AES-256 加密，`@signpdf/*` + `node-forge` 写证书签名。
 - **AI**：全文摘要由 host 转发给当前 DSH 默认模型，只使用按页首尾截断的文本摘录；单篇 Agent 仍用该文档的文本摘录。分组 Agent 只接收按用户问题检索出的原文分块与页码，检索证据通过 `agent/pre-step` 临时追加，不持久写入对话历史；Agent 会话通过 DSH 的会话接口按标签独立维护。
@@ -188,7 +188,7 @@ npm run build
 - 知识库一次打开一个本地库；可导入 PDF、Markdown 和其他格式文件。Markdown 支持编辑、分栏和预览；Word、Excel 等其他文件目前只保存库内副本与基本信息，不在内嵌编辑器中打开。普通搜索框按文件名、标题、作者、期刊、DOI、文章总结与标签查询；PDF 正文检索目前只用于分组 AI 对话，不是独立的全库全文搜索页。没有跨库管理或多人同步。删除知识库目录会连同其中的文件副本、文章总结与 RAG 索引一起删除，请自行备份。PubMed 匹配是可选联网能力：断网、NCBI 限流或没有匹配时会保留已有信息并提示，不会把不确定的数据写入数据库。
 - 切出侧栏重挂载后可恢复标签和草稿；完整刷新/重启页面不会恢复未保存草稿。关闭标签前若存在未保存修改会提醒，仍请养成手动保存的习惯。
 - 辅助技术下的批注编辑与键盘可访问性尚不完整；当前只在 Windows/Edge 自动化上验证。
-- Windows 文件关联只修改当前用户的 PDF 及已知引文扩展名（`.ris`、`.nbib`、`.nb`、`.bib`、`.enw`、`.ciw`、`.isi`），会替换你之前的默认打开方式；安装前会备份原选择，并在写入前确认文件路径存在。更换插件安装位置后，重新启用插件会再次注册；如要移除，运行 `npm run remove:file-associations`。其他系统没有默认关联注册，仍可手动用插件打开 PDF 或拖入文件。外部文件按完整路径处理，文件本身不会被修改；PDF 外部打开不自动加入任何知识库。
+- Windows 文件关联只登记当前用户的 LitStack 可选处理程序（`.pdf`、`.ris`、`.nbib`、`.nb`、`.bib`、`.enw`、`.ciw`、`.isi`），默认程序由 Windows 设置界面中的用户确认决定，不会直接覆盖 EndNote、Edge 等已有选择。Windows 10 的通用“默认应用”界面不提供 LitStack 专属链接，需按界面提示进入“按文件类型指定默认应用”；自动化验证只覆盖了 Windows 10 的当前构建，Windows 11 的专属 URI 尚无本机实测。更换插件安装位置后会重新登记候选；如要移除 LitStack 自己的登记，运行 `npm run remove:file-associations`。其他系统没有默认关联注册，仍可手动用插件打开 PDF 或拖入文件。外部文件按完整路径处理，文件本身不会被修改；PDF 外部打开不自动加入任何知识库。
 
 ## 开发与测试
 
@@ -205,7 +205,7 @@ npm run test:ui:office  # Windows/Microsoft Office：Word 与 PowerPoint 保版�
 npm run test:ui:external-open  # 外部 PDF/引文打开、新建/选择知识库和直接导入
 ```
 
-Windows 默认文件关联会修改当前用户的 `.pdf` 与已知引文扩展名；安装命令为 `npm run setup:file-associations`，移除为 `npm run remove:file-associations`。如果在 DSH 提供的终端外运行，且自动找不到 DSH，可用 `-- --dsh-exe "D:\Deepseek Harness\DeepSeek Harness.exe"` 指定。
+Windows 文件关联设置命令为 `npm run setup:file-associations`（只登记候选，不直接改默认），查看实际关联可运行 `node scripts/windows/associations-cli.mjs status`，在系统界面确认可运行 `node scripts/windows/associations-cli.mjs open-settings`，移除为 `npm run remove:file-associations`。如果在 DSH 提供的终端外运行，且自动找不到 DSH，可用 `-- --dsh-exe "D:\Deepseek Harness\DeepSeek Harness.exe"` 指定。
 
 UI 回归测试通过 `tests/ui-harness.mjs` 启动本地夹具，再由各 `tests/e2e-*.mjs` 使用 Playwright Core 驱动 Edge。浏览器不在默认 PATH 时，可通过 `PDF_STUDIO_BROWSER` 指定可执行文件。测试脚本、可选数据集和调试方法见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
 
@@ -219,7 +219,6 @@ UI 回归测试通过 `tests/ui-harness.mjs` 启动本地夹具，再由各 `tes
 - **PDFium / @hyzyla/pdfium**：MIT 及第三方声明，见 [docs/licenses/hyzyla-pdfium-LICENSE.md](docs/licenses/hyzyla-pdfium-LICENSE.md) 与 [THIRD_PARTY_NOTICES.md](docs/licenses/hyzyla-pdfium-THIRD_PARTY_NOTICES.md)。
 - **pdf-lib**：MIT，见 [docs/licenses/pdf-lib-LICENSE.md](docs/licenses/pdf-lib-LICENSE.md)；**@pdf-lib/fontkit**：MIT；**@cantoo/pdf-lib**：MIT，见 [docs/licenses/cantoo-pdf-lib-LICENSE.md](docs/licenses/cantoo-pdf-lib-LICENSE.md)。
 - **@signpdf/* 4.1.0**：MIT，见 [docs/licenses/signpdf-LICENSE.md](docs/licenses/signpdf-LICENSE.md)；**node-forge 1.4.5**：按 `BSD-3-Clause OR GPL-2.0` 选用 BSD-3-Clause，见 [docs/licenses/node-forge-LICENSE.txt](docs/licenses/node-forge-LICENSE.txt)。
-- **PS-SFTA 1.2.0**：MIT，Danyfirex & Dany3j / Danysys，用于让 Windows 8–11 接受当前用户的 `UserChoice` 文件关联；见 [docs/licenses/ps-sfta-LICENSE.txt](docs/licenses/ps-sfta-LICENSE.txt)。仅在 Windows 文件关联脚本中调用。
 - **PDF.js（pdfjs-dist）**：Apache-2.0，见 [assets/pdfjs/LICENSE](assets/pdfjs/LICENSE)。
 
 文献栈（原显示名 LitStack）是独立的社区项目，不隶属于 DeepSeek。DeepSeek Harness 及相关名称为其权利人所有。

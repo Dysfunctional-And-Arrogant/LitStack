@@ -12,7 +12,6 @@ LitStack 的原创源代码以 [MIT License](LICENSE) 许可（Copyright © 2026
 | `@pdf-lib/fontkit` | 1.1.1 | MIT | 随 `client.js` 打包；npm 包的 `package.json` 标注 `license: MIT`。 |
 | `@signpdf/placeholder-pdf-lib`、`@signpdf/signer-p12`、`@signpdf/signpdf`、`@signpdf/utils` | 4.1.0 | MIT | 数字证书签名：添加签名占位、读取 PKCS#12 签名与生成 PKCS#7 签名；见 [docs/licenses/signpdf-LICENSE.md](docs/licenses/signpdf-LICENSE.md)。 |
 | `node-forge` | 1.4.5 | BSD-3-Clause（从 `BSD-3-Clause OR GPL-2.0` 中选用 BSD-3-Clause） | 在 host 端解析并解密 PKCS#12 证书、核对证书与私钥；见 [docs/licenses/node-forge-LICENSE.txt](docs/licenses/node-forge-LICENSE.txt)。 |
-| PS-SFTA | 1.2.0 | MIT（Danyfirex & Dany3j，Copyright 2022 Danysys） | Windows 8–11 的 UserChoice 文件关联写入：`scripts/windows/SFTA.ps1`；见 [docs/licenses/ps-sfta-LICENSE.txt](docs/licenses/ps-sfta-LICENSE.txt) 与 <https://github.com/DanysysTeam/PS-SFTA>。 |
 | `pdfjs-dist`（PDF.js） | 6.5.438 | Apache-2.0 | 见 [assets/pdfjs/LICENSE](assets/pdfjs/LICENSE)；CMaps、标准字体子目录有各自的 `LICENSE*` 文件。 |
 | Noto Sans SC（随仓库提供的精简字体） | 见字体文件 | SIL Open Font License 1.1 | 见 [assets/fonts/LICENSE.txt](assets/fonts/LICENSE.txt)；字体文件位于 `assets/fonts/`。已移除未使用的 GSUB 表以缩小产物。 |
 | React / React DOM | 18.x（由 DSH 提供，`client.js` 外部化不打包） | MIT | 运行时由 DSH 宿主注入；对应 npm 包内附 LICENSE。 |

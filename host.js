@@ -14,6 +14,10 @@ import { convertOfficeToPdf } from './office-convert.js';
 import { parseMultipartFormData, signPdfWithP12 } from './sign-pdf.js';
 import { takeExternalOpenRequest } from './external-open.js';
 import {
+  getWindowsFileAssociationStatus,
+  openWindowsDefaultAppsSettings,
+} from './scripts/windows/associations.mjs';
+import {
   getRagStatus, selectRagCandidates, indexRagDocument, searchRagFullText, buildRagContext, RAG_DEFAULT_LIMIT,
 } from './rag.js';
 import {
@@ -1365,6 +1369,17 @@ async function dispatch(req, res, context = {}) {
       return;
     }
     sendJson(res, 200, { ok: true, request });
+    return;
+  }
+  if (action === '/file-associations/status') {
+    if (method !== 'GET') throw new HttpError(405, 'METHOD_NOT_ALLOWED', '此接口只接受 GET。');
+    sendJson(res, 200, { ok: true, status: await getWindowsFileAssociationStatus() });
+    return;
+  }
+  if (action === '/file-associations/open-settings') {
+    if (method !== 'POST') throw new HttpError(405, 'METHOD_NOT_ALLOWED', '此接口只接受 POST。');
+    const result = await openWindowsDefaultAppsSettings();
+    sendJson(res, 200, result);
     return;
   }
   if (action === '/browse') {

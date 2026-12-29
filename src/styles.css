@@ -289,6 +289,12 @@
 .pdfs-welcome-lede { max-width: 485px; margin: 0 0 25px; color: var(--pdfs-text2); font-size: 13.5px; line-height: 1.92; }
 .pdfs-welcome-actions { display: flex; flex-wrap: wrap; gap: 9px; }
 .pdfs-welcome-drop-hint { margin-top: 15px; color: var(--pdfs-text3); font-size: 11px; }
+.pdfs-default-app-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.pdfs-default-app-link {
+  padding: 0; border: 0; background: none; color: var(--pdfs-accent-ink);
+  font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+}
+.pdfs-default-app-link:disabled { cursor: default; opacity: .55; text-decoration: none; }
 .pdfs-welcome-error {
   display: flex; align-items: flex-start; gap: 8px;
   max-width: 470px;

@@ -2,6 +2,15 @@
 
 本项目按日期记录对用户可见的变化；版本号遵循语义化版本。
 
+## [0.12.3] - 2026-12-29
+
+### 修复
+
+- **Windows 10/11 文件关联改为登记可选处理程序**：不再运行 PS-SFTA 的 `Set-FTA`，不再直接写 `UserChoice` / `UserChoiceLatest` 或计算受保护哈希。只写当前用户的 `HKCU\Software\LitStack\Capabilities`、`HKCU\Software\RegisteredApplications\LitStack.LiteratureKnowledgeBase` 与 PDF / 引文两个 ProgID，并为处理器写入 `FriendlyAppName=LitStack 文献栈`。
+- **默认应用由用户确认**：首次检测到 `.pdf` 的实际默认不是 LitStack 时，打开一次 Windows 默认应用设置。Windows 11（build 22000+）使用 `ms-settings:defaultapps?registeredAppUser=LitStack.LiteratureKnowledgeBase`；Windows 10 降级为 `ms-settings:defaultapps`，并在首页提示按文件类型选择。已有默认不会被自动覆盖；不自动弹出的情况仍可从首页「在 Windows 中设为默认应用」进入。
+- **幂等与迁移**：状态升级为 `formatVersion: 2`，保存 capabilities 已登记、首次提示发生过、安装路径与显式移除标记。旧版状态会触发一次新登记；重装换路径会重新登记；用户执行 `remove` 后不自动重登。`associations-cli.mjs` 新增真实 `status` 与 `open-settings` 命令，`/api/pdf-studio/file-associations/status` 与 `/open-settings` 供界面使用。
+- 验证：新增 Windows 10/11 URI 分支、能力登记与“不使用旧 SFTA 写入器”的单元测试；当前 Windows 10 构建上实际登记后可由 `AssocQueryString` 读出 LitStack 的两个 ProgID。未移除任何既有默认，也未覆盖其它文件类型。
+
 ## [0.12.2] - 2026-12-27
 
 ### 名称
@@ -19,7 +28,7 @@
 ### 新增
 
 - **正式图标换成「双书签」极简版**：一枚线框书签在后、一枚实心书签在前的 `#242C2A` 近黑图形叠在 `#F5F3EF` 浅暖白圆角底上；侧栏、知识库工作区、Markdown 笔记、启动加载画面及插件 `icon.svg` 全部统一，Windows 文件关联/桌面文件图标使用同一徽标的透明多尺寸 `assets/icon.ico`。同日早些时候曾短暂采用蓝黑版「问书气泡」，后按用户最终选择改为本图标。
-- **Windows 默认打开 PDF 与引文文件**：插件首次在 DSH Desktop 加载时（每用户、每个安装位置一次）会注册「文献栈」的 PDF 与引文 ProgID，并把 `.pdf`、`.ris`、`.nbib`、`.nb`、`.bib`、`.enw`、`.ciw`、`.isi` 设为当前用户的默认打开方式；手动安装/移除命令为 `npm run setup:file-associations` / `npm run remove:file-associations`。旧的默认程序选择保存在 `%LOCALAPPDATA%\DSH-PDF-Studio\association-backup.json`；`setup` 使用 PS-SFTA 处理 Windows 10/11 的 UserChoice。文件双击由本机启动器写入 `%LOCALAPPDATA%\DSH-PDF-Studio\open-queue`，DSH 客户端领取并按顺序处理。
+- **Windows 文件关联初版**：增加注册 PDF / 引文 ProgID 与双击文件的本地启动队列（`npm run setup:file-associations` / `npm run remove:file-associations`）。该版的直接 `UserChoice` 写入已被 0.12.3 的“可选处理程序登记 + 系统 UI 确认”完全取代。
 - **双击文件的不同含义**：外部 PDF 只作为普通临时文档打开，不加入任何知识库；外部引文文件则导入当前知识库。还没有打开知识库时会弹出选择框，询问「新建知识库」或「选择已有知识库」，选定后自动加入这条引文并显示在列表里。知识库已打开时直接导入；关闭知识库后重新外部打开引文仍会走选择框。支持新增 BibTeX、EndNote（`.enw`）与 Web of Science（`.ciw` / `.isi` 文本）导出；RIS、NBIB、PubMed XML 行为保持。
 
 ### 测试
